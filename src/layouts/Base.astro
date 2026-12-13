@@ -24,7 +24,7 @@ const year = new Date().getFullYear();
     {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
     <meta name="theme-color" content="#1E3B2F" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/fraunces-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin />
     <SEO {...props} />
     <slot name="head" />
   </head>
@@ -38,17 +38,17 @@ const year = new Date().getFullYear();
         <nav class="nav-desktop" aria-label="Hoofdmenu">
           <ul>
             {site.nav.map((i) => (
-              <li><a href={i.href} aria-current={path.startsWith(i.href) ? 'page' : undefined}>{i.label}</a></li>
+              <li><a href={i.href} aria-current={path === i.href ? 'page' : undefined}>{i.label}</a></li>
             ))}
           </ul>
         </nav>
-        <a class="btn btn-small header-cta" href="/offerte-aanvragen/">Offerte aanvragen</a>
+        <a class="btn btn-small header-cta" href="/offerte-aanvragen/">Plan een kennismaking</a>
         <details class="nav-mobile">
           <summary aria-label="Menu openen"><span></span><span></span><span></span></summary>
           <nav aria-label="Mobiel menu">
             <ul>
               {site.nav.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
-              <li><a class="btn" href="/offerte-aanvragen/">Offerte aanvragen</a></li>
+              <li><a class="btn" href="/offerte-aanvragen/">Plan een kennismaking</a></li>
               <li><a href={`tel:${b.phoneHref}`}>Bel {b.phone}</a></li>
             </ul>
           </nav>
@@ -60,17 +60,25 @@ const year = new Date().getFullYear();
       <div class="container footer-grid">
         <div>
           <img src="/brand/logo-dark.svg" alt="Bakx Renovaties" width="260" height="50" loading="lazy" />
-          <p>Tuinaanleg, timmerwerk en renovatie in heel {b.region}. Met een eigen team, van eerste gesprek tot oplevering.</p>
+          <p>Tuinen op maat voor villa's en grote woningen in {b.region}. Uitgevoerd door ons eigen team.</p>
         </div>
         <div>
-          <h2>Diensten</h2>
+          <h2>Tuinen</h2>
           <ul>
-            <li><a href="/tuinaanleg/">Tuinaanleg</a></li>
-            <li><a href="/tuinaanleg/bestrating-en-terrassen/">Bestrating en terrassen</a></li>
+            <li><a href="/tuinaanleg/">Tuinaanleg op maat</a></li>
+            <li><a href="/tuinaanleg/bestrating-en-terrassen/">Terrassen en bestrating</a></li>
             <li><a href="/tuinaanleg/overkappingen-en-schuttingen/">Overkappingen en schuttingen</a></li>
             <li><a href="/tuinaanleg/gazon-en-kunstgras/">Gazon en kunstgras</a></li>
-            <li><a href="/timmerwerk/">Timmerwerk</a></li>
-            <li><a href="/renovatie/">Renovatie en overige klussen</a></li>
+            <li><a href="/timmerwerk/">Maatwerk in hout</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Bakx</h2>
+          <ul>
+            <li><a href="/projecten/">Projecten</a></li>
+            <li><a href="/werkwijze/">Werkwijze</a></li>
+            <li><a href="/over-ons/">Over ons</a></li>
+            <li><a href="/overige-diensten/">Overige diensten</a></li>
           </ul>
         </div>
         <div>

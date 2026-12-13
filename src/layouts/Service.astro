@@ -4,41 +4,36 @@ import CtaBand from '../components/CtaBand.astro';
 import Photo from '../components/Photo.astro';
 
 interface Props {
-  title: string;          // SEO title
-  description: string;    // SEO description
-  eyebrow: string;
-  heading: string;
-  intro: string;
-  includes: string[];
-  includesTitle?: string;
+  title: string; description: string; eyebrow: string; heading: string; intro: string;
+  includes: string[]; includesTitle?: string; body?: string;
   related?: { label: string; href: string }[];
   breadcrumb?: { label: string; href: string }[];
 }
-const { title, description, eyebrow, heading, intro, includes, includesTitle = 'Wat we voor je doen', related = [], breadcrumb = [] } = Astro.props;
+const { title, description, eyebrow, heading, intro, includes, includesTitle = 'Wat we voor je realiseren', related = [], breadcrumb = [] } = Astro.props;
 ---
 <Base title={title} description={description}>
   <section class="hero page-hero">
     <div class="container hero-content">
       {breadcrumb.length > 0 && (
-        <nav aria-label="Kruimelpad" class="eyebrow crumbs">
-          <a href="/">Home</a>{breadcrumb.map((c) => <> / <a href={c.href}>{c.label}</a></>)}
-        </nav>
+        <nav aria-label="Kruimelpad" class="crumbs"><a href="/">Home</a>{breadcrumb.map((c) => <> / <a href={c.href}>{c.label}</a></>)}</nav>
       )}
-      <span class="eyebrow eyebrow-block">{eyebrow}</span>
-      <h1>{heading}</h1>
+      <span class="eyebrow">{eyebrow}</span>
+      <h1 set:html={heading} />
       <p class="lead">{intro}</p>
-      <div class="btn-row"><a class="btn btn-sand" href="/offerte-aanvragen/">Offerte aanvragen</a></div>
+      <div class="btn-row"><a class="btn btn-sand" href="/offerte-aanvragen/">Plan een kennismaking</a></div>
     </div>
   </section>
 
   <section>
-    <div class="container grid grid-2">
+    <div class="container feature">
+      <Photo label="Projectfoto (volgt)" />
       <div>
+        <span class="eyebrow">Op maat</span>
         <h2>{includesTitle}</h2>
-        <ul class="ticks">{includes.map((i) => <li>{i}</li>)}</ul>
         <slot />
+        <ul>{includes.map((i) => <li>{i}</li>)}</ul>
+        <a class="link-arrow" href="/offerte-aanvragen/">Bespreek je plannen</a>
       </div>
-      <Photo label="Projectfoto (volgt)" wide />
     </div>
   </section>
 
@@ -47,10 +42,10 @@ const { title, description, eyebrow, heading, intro, includes, includesTitle = '
   {related.length > 0 && (
     <section class="bg-cream">
       <div class="container">
-        <h2>Ook interessant</h2>
-        <div class="grid grid-3">
-          {related.map((r) => <a class="card" href={r.href}><h3>{r.label}</h3><span class="more">Meer lezen →</span></a>)}
-        </div>
+        <div class="section-head"><span class="eyebrow">Meer van Bakx</span><h2>Ook interessant</h2></div>
+        <ul class="service-list">
+          {related.map((r) => <li><a href={r.href}><span>{r.label}</span><span>Bekijk</span></a></li>)}
+        </ul>
       </div>
     </section>
   )}

@@ -3,7 +3,9 @@
 Built on the Colossal Studios starter (Astro, static site, Netlify Forms). Brand: logo concept A, colour option 01 (Bosgroen & zand), font Manrope (self-hosted).
 
 ## Pages
-Home, Tuinaanleg (+ Bestrating en terrassen, Overkappingen en schuttingen, Gazon en kunstgras), Timmerwerk, Renovatie, Projecten, Werkwijze, Over ons, Offerte aanvragen (4-step form), Privacy, Algemene voorwaarden, Bedankt, 404.
+Home, Tuinaanleg (+ Terrassen en bestrating, Overkappingen en schuttingen, Gazon en kunstgras), Maatwerk in hout (/timmerwerk/), Overige diensten, Projecten, Werkwijze, Over ons, Kennismaking/offerte (4-step form), Privacy, Algemene voorwaarden, Bedankt, 404.
+
+Design v2 (luxury): Fraunces serif headings + Manrope body, sharp buttons, full-screen hero ready for a large photo.
 
 ## Before go-live (TODO)
 - [ ] Real project photos: replace every `<Photo>` placeholder (`src/components/Photo.astro`). Real photos only, with owner permission

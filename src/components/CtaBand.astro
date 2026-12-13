@@ -1,13 +1,12 @@
 ---
 interface Props { title?: string; text?: string; }
-const { title = 'Plannen voor je tuin?', text = 'Vertel ons wat je wilt. We komen gratis langs en je hebt binnen 3 werkdagen een offerte.' } = Astro.props;
+const { title = 'Laten we je tuin samen vormgeven', text = 'Plan een vrijblijvende kennismaking. We komen kosteloos langs en je ontvangt binnen 3 werkdagen een uitgewerkte offerte.' } = Astro.props;
 ---
-<section class="cta-band">
+<section class="cta">
   <div class="container">
-    <div>
-      <h2>{title}</h2>
-      <p>{text}</p>
-    </div>
-    <a class="btn" href="/offerte-aanvragen/">Offerte aanvragen</a>
+    <span class="eyebrow">Kennismaken</span>
+    <h2>{title}</h2>
+    <p>{text}</p>
+    <div class="btn-row"><a class="btn btn-sand" href="/offerte-aanvragen/">Plan een kennismaking</a></div>
   </div>
 </section>

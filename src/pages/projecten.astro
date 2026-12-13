@@ -2,29 +2,28 @@
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Photo from '../components/Photo.astro';
-// TODO: replace with real projects from the client (location, scope, duration, photos with owner permission)
-const projects = [1, 2, 3, 4, 5, 6];
+// TODO: real projects from the client (location, scope, duration, photos with owner permission)
+const projects = [
+  { t: 'Projectnaam', m: 'Plaats · Complete tuinaanleg' },
+  { t: 'Projectnaam', m: 'Plaats · Terras in natuursteen' },
+  { t: 'Projectnaam', m: 'Plaats · Overkapping op maat' },
+  { t: 'Projectnaam', m: 'Plaats · Tuin en schutting' },
+];
 ---
-<Base title="Projecten" description="Bekijk tuinen en projecten die Bakx Renovaties heeft gerealiseerd in Noord-Brabant: terrassen, overkappingen, complete tuinen en timmerwerk.">
+<Base title="Projecten" description="Tuinen en projecten die Bakx heeft gerealiseerd in Noord-Brabant: complete tuinen, terrassen in natuursteen en overkappingen op maat.">
   <section class="hero page-hero">
     <div class="container hero-content">
       <span class="eyebrow">Projecten</span>
-      <h1>Ons werk</h1>
-      <p class="lead">Een selectie van tuinen en projecten die we hebben opgeleverd in Noord-Brabant.</p>
+      <h1>Ons werk, <em>in beeld</em>.</h1>
+      <p class="lead">Een selectie van tuinen die we hebben gerealiseerd in Noord-Brabant.</p>
     </div>
   </section>
   <section>
-    <div class="container grid grid-3">
-      {projects.map((n) => (
-        <article class="card card-project">
-          <Photo label={`Project ${n} (foto volgt)`} />
-          <div class="card-body">
-            <h3>Projectnaam volgt</h3>
-            <p>Plaats · omschrijving van het werk · doorlooptijd</p>
-          </div>
-        </article>
+    <div class="container projects">
+      {projects.map((p) => (
+        <article class="project"><Photo label="Projectfoto (volgt)" /><h3>{p.t}</h3><p>{p.m}</p></article>
       ))}
     </div>
   </section>
-  <CtaBand title="Jouw tuin als volgende project?" />
+  <CtaBand title="Jouw tuin als volgend project?" />
 </Base>

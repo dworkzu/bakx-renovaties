@@ -5,7 +5,7 @@ export const site = {
   locale: 'nl_NL',
   lang: 'nl',
   description:
-    'Bakx Renovaties legt grote tuinen aan in Noord-Brabant: terrassen, bestrating, overkappingen en maatwerk timmerwerk. Gratis inspectie, offerte binnen 3 dagen.',
+    'Tuinen op maat voor villa\'s en grote woningen in Noord-Brabant. Terrassen in natuursteen, overkappingen en maatwerk in hout, uitgevoerd door ons eigen team.',
   defaultOgImage: '/images/og-default.jpg',
 
   business: {
@@ -26,8 +26,7 @@ export const site = {
 
   nav: [
     { label: 'Tuinaanleg', href: '/tuinaanleg/' },
-    { label: 'Timmerwerk', href: '/timmerwerk/' },
-    { label: 'Renovatie', href: '/renovatie/' },
+    { label: 'Maatwerk in hout', href: '/timmerwerk/' },
     { label: 'Projecten', href: '/projecten/' },
     { label: 'Werkwijze', href: '/werkwijze/' },
     { label: 'Over ons', href: '/over-ons/' },
