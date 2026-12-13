@@ -1,0 +1,14 @@
+---
+interface Props { name: string; widths: number[]; alt: string; class?: string; eager?: boolean; sizes?: string; }
+const { name, widths, alt, class: cls, eager = false, sizes = '100vw' } = Astro.props;
+// read dimensions from the largest file name convention: we pass aspect via CSS; width/height for CLS from largest
+const dims: Record<string, [number, number]> = {
+  'hero-2000': [2000, 1312], 'split-1200': [1200, 800], 'p1-1400': [1400, 919], 'p2-1000': [1000, 668],
+  'p3-1000': [1000, 1000], 'p4-1400': [1400, 934], 'p5-1400': [1400, 934], 'p6-1000': [1000, 667],
+};
+const big = Math.max(...widths);
+const [w, h] = dims[`${name}-${big}`] ?? [big, Math.round(big * 0.66)];
+const srcset = widths.map((x) => `/images/voorbeeld/${name}-${x}.webp ${x}w`).join(', ');
+---
+<img src={`/images/voorbeeld/${name}-${big}.webp`} srcset={srcset} sizes={sizes} alt={alt} width={w} height={h}
+  class={cls} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : 'auto'} />
