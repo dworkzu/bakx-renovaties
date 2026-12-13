@@ -1,0 +1,40 @@
+---
+import Service from '../../layouts/Service.astro';
+---
+<Service
+  title="Luxe tuinaanleg in Noord-Brabant"
+  description="Complete tuinaanleg voor villa's en grote tuinen in Noord-Brabant. Terrassen, bestrating, gazon, overkappingen en verlichting door één vast team. Gratis inspectie."
+  eyebrow="Tuinaanleg"
+  heading="Complete tuinaanleg voor grote tuinen"
+  intro="Van kale grond tot een tuin waar je elke dag van geniet. We realiseren complete tuinen voor villa's en grote woningen in heel Noord-Brabant, met één vast team en één aanspreekpunt."
+  includes={[
+    'Meedenken over indeling, materialen en budget',
+    'Grondwerk, egaliseren en afwatering',
+    'Terrassen, paden en opritten',
+    'Gazon of kunstgras',
+    'Beplanting en borders',
+    'Tuinverlichting en voorbereiding voor elektra',
+    'Overkappingen, veranda\'s en schuttingen',
+    'Maatwerk in hout: bankjes, plantenbakken, bergingen',
+  ]}
+  related={[
+    { label: 'Bestrating en terrassen', href: '/tuinaanleg/bestrating-en-terrassen/' },
+    { label: 'Overkappingen en schuttingen', href: '/tuinaanleg/overkappingen-en-schuttingen/' },
+    { label: 'Gazon en kunstgras', href: '/tuinaanleg/gazon-en-kunstgras/' },
+  ]}
+>
+  <p>Een tuin van deze omvang vraagt om een goede voorbereiding. Daarom beginnen we altijd met een gratis inspectie op locatie. Binnen 3 werkdagen heb je een gespecificeerde offerte met planning.</p>
+  <Fragment slot="after">
+    <section class="bg-green">
+      <div class="container">
+        <div class="section-head"><h2>Hoe een tuinproject verloopt</h2></div>
+        <ol class="steps">
+          <li><h3>Wensen en inspectie</h3><p>We bekijken de tuin, meten op en bespreken je wensen en budget.</p></li>
+          <li><h3>Offerte en planning</h3><p>Binnen 3 werkdagen een duidelijke offerte, met materialen en planning.</p></li>
+          <li><h3>Grondwerk en fundering</h3><p>De basis voor een tuin die jaren meegaat: afwatering, ophogen, funderen.</p></li>
+          <li><h3>Aanleg en oplevering</h3><p>Bestrating, groen en afwerking. We lopen samen alles na bij de oplevering.</p></li>
+        </ol>
+      </div>
+    </section>
+  </Fragment>
+</Service>

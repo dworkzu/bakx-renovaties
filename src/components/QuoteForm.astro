@@ -1,0 +1,180 @@
+---
+/**
+ * Multi-step quote form (Netlify Forms). All fields are in the static HTML so Netlify detects them.
+ * Without JavaScript it shows as one long form and still works.
+ */
+const choices = [
+  { v: 'Achtertuin', d: 'tuin' }, { v: 'Voortuin', d: 'tuin' }, { v: 'Complete tuin', d: 'tuin' },
+  { v: 'Bestrating / terras', d: 'bestrating' }, { v: 'Overkapping / veranda', d: 'overkapping' },
+  { v: 'Schutting / erfafscheiding', d: 'schutting' }, { v: 'Timmerwerk', d: 'timmerwerk' },
+  { v: 'Renovatie / overig', d: 'renovatie' },
+];
+const r = (name: string, opts: string[]) => opts.map((o) => ({ name, o }));
+---
+<form id="quote" class="quote" name="offerte" method="POST" action="/bedankt/" data-netlify="true" netlify-honeypot="website" novalidate>
+  <input type="hidden" name="form-name" value="offerte" />
+  <p class="hp" aria-hidden="true"><label>Niet invullen <input name="website" tabindex="-1" autocomplete="off" /></label></p>
+
+  <div class="progress js-only" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+  <p class="progress-label js-only" aria-live="polite">Stap <span data-step-num>1</span> van 4</p>
+
+  <!-- STEP 1 -->
+  <fieldset class="step active" data-step="1">
+    <legend>Waar kunnen we je mee helpen?</legend>
+    <p class="hint">Kies alles wat van toepassing is.</p>
+    <div class="tiles">
+      {choices.map((c) => (
+        <label class="tile"><input type="checkbox" name="werk" value={c.v} data-detail={c.d} /><span>{c.v}</span></label>
+      ))}
+    </div>
+  </fieldset>
+
+  <!-- STEP 2 -->
+  <fieldset class="step" data-step="2">
+    <legend>Vertel iets meer</legend>
+    <p class="hint">Een globale inschatting is genoeg. Weet je het niet? Sla het gerust over.</p>
+
+    <div class="detail" data-detail="tuin">
+      <h3>Hoe groot is de tuin ongeveer?</h3>
+      <div class="tiles">{['Tot 100 m²', '100 – 300 m²', '300 – 750 m²', 'Meer dan 750 m²'].map((o) => <label class="tile"><input type="radio" name="tuin_oppervlakte" value={o} /><span>{o}</span></label>)}</div>
+      <h3>Wat wil je in de tuin?</h3>
+      <div class="tiles">{['Terras', 'Bestrating / paden', 'Gazon', 'Kunstgras', 'Beplanting', 'Verlichting', 'Vijver / waterpartij', 'Overkapping', 'Schutting'].map((o) => <label class="tile"><input type="checkbox" name="tuin_onderdelen" value={o} /><span>{o}</span></label>)}</div>
+      <h3>Wat is de huidige situatie?</h3>
+      <div class="tiles">{['Bestaande tuin vernieuwen', 'Kale grond / nieuwbouw', 'Deels aanpassen'].map((o) => <label class="tile"><input type="radio" name="tuin_situatie" value={o} /><span>{o}</span></label>)}</div>
+    </div>
+
+    <div class="detail" data-detail="bestrating">
+      <h3>Wat wil je laten bestraten?</h3>
+      <div class="tiles">{['Terras', 'Oprit', 'Paden', 'Herstraten bestaand'].map((o) => <label class="tile"><input type="checkbox" name="bestrating_soort" value={o} /><span>{o}</span></label>)}</div>
+      <h3>Voorkeur materiaal</h3>
+      <div class="tiles">{['Keramische tegels', 'Natuursteen', 'Beton', 'Weet ik nog niet'].map((o) => <label class="tile"><input type="radio" name="bestrating_materiaal" value={o} /><span>{o}</span></label>)}</div>
+      <h3>Oppervlakte ongeveer</h3>
+      <div class="tiles">{['Tot 30 m²', '30 – 75 m²', '75 – 150 m²', 'Meer dan 150 m²'].map((o) => <label class="tile"><input type="radio" name="bestrating_oppervlakte" value={o} /><span>{o}</span></label>)}</div>
+    </div>
+
+    <div class="detail" data-detail="overkapping">
+      <h3>Wat voor overkapping?</h3>
+      <div class="tiles">{['Aan de woning', 'Vrijstaand', 'Tuinhuis / poolhouse', 'Weet ik nog niet'].map((o) => <label class="tile"><input type="radio" name="overkapping_type" value={o} /><span>{o}</span></label>)}</div>
+      <h3>Voorkeur materiaal</h3>
+      <div class="tiles">{['Hout', 'Aluminium', 'Combinatie', 'Weet ik nog niet'].map((o) => <label class="tile"><input type="radio" name="overkapping_materiaal" value={o} /><span>{o}</span></label>)}</div>
+    </div>
+
+    <div class="detail" data-detail="schutting">
+      <h3>Hoeveel meter ongeveer?</h3>
+      <div class="tiles">{['Tot 10 m', '10 – 25 m', '25 – 50 m', 'Meer dan 50 m'].map((o) => <label class="tile"><input type="radio" name="schutting_lengte" value={o} /><span>{o}</span></label>)}</div>
+      <h3>Voorkeur materiaal</h3>
+      <div class="tiles">{['Hout', 'Hout-beton', 'Composiet', 'Weet ik nog niet'].map((o) => <label class="tile"><input type="radio" name="schutting_materiaal" value={o} /><span>{o}</span></label>)}</div>
+    </div>
+
+    <div class="detail" data-detail="timmerwerk">
+      <h3>Timmerwerk</h3>
+      <div class="tiles">{['Buiten', 'Binnen'].map((o) => <label class="tile"><input type="checkbox" name="timmerwerk_waar" value={o} /><span>{o}</span></label>)}</div>
+      <label class="field">Wat wil je laten maken of repareren?<textarea name="timmerwerk_omschrijving" rows="3" maxlength="1500"></textarea></label>
+    </div>
+
+    <div class="detail" data-detail="renovatie">
+      <h3>Renovatie of overige klus</h3>
+      <div class="tiles">{['Badkamer', 'Toilet', 'Stucwerk', 'Schilderwerk', 'Anders'].map((o) => <label class="tile"><input type="checkbox" name="renovatie_soort" value={o} /><span>{o}</span></label>)}</div>
+      <label class="field">Korte omschrijving<textarea name="renovatie_omschrijving" rows="3" maxlength="1500"></textarea></label>
+    </div>
+  </fieldset>
+
+  <!-- STEP 3 -->
+  <fieldset class="step" data-step="3">
+    <legend>Budget en planning</legend>
+    <p class="hint">Zo kunnen we je direct een passend voorstel doen. Je zit nergens aan vast.</p>
+    <h3>Wat is je budget ongeveer?</h3>
+    <div class="tiles">{['Tot € 15.000', '€ 15.000 – 30.000', '€ 30.000 – 60.000', 'Meer dan € 60.000', 'Weet ik nog niet'].map((o) => <label class="tile"><input type="radio" name="budget" value={o} /><span>{o}</span></label>)}</div>
+    <h3>Wanneer wil je starten?</h3>
+    <div class="tiles">{['Zo snel mogelijk', 'Binnen 3 maanden', 'Binnen 6 maanden', 'Later / oriënterend'].map((o) => <label class="tile"><input type="radio" name="planning" value={o} /><span>{o}</span></label>)}</div>
+    <label class="field mt">Nog iets dat we moeten weten? (optioneel)<textarea name="opmerkingen" rows="3" maxlength="2000"></textarea></label>
+  </fieldset>
+
+  <!-- STEP 4 -->
+  <fieldset class="step" data-step="4">
+    <legend>Je gegevens</legend>
+    <p class="hint">We nemen binnen 1 werkdag contact op om de gratis inspectie in te plannen.</p>
+    <label class="field">Naam<input name="naam" type="text" required autocomplete="name" maxlength="100" /></label>
+    <div class="field-row">
+      <label class="field">Postcode<input name="postcode" type="text" required autocomplete="postal-code" maxlength="7" pattern="[1-9][0-9]{3}\s?[A-Za-z]{2}" /></label>
+      <label class="field">Huisnummer<input name="huisnummer" type="text" required maxlength="10" /></label>
+    </div>
+    <div class="field-row">
+      <label class="field">Straat<input name="straat" type="text" required autocomplete="address-line1" maxlength="100" /></label>
+      <label class="field">Plaats<input name="plaats" type="text" required autocomplete="address-level2" maxlength="60" /></label>
+    </div>
+    <div class="field-row">
+      <label class="field">Telefoon<input name="telefoon" type="tel" required autocomplete="tel" maxlength="20" /></label>
+      <label class="field">E-mail<input name="email" type="email" required autocomplete="email" maxlength="150" /></label>
+    </div>
+    <label class="consent-check"><input type="checkbox" name="privacy" value="akkoord" required /><span>Ik ga akkoord dat Bakx Renovaties mijn gegevens gebruikt om contact op te nemen over deze aanvraag, zoals beschreven in de <a href="/privacy/" target="_blank">privacyverklaring</a>.</span></label>
+  </fieldset>
+
+  <p class="form-error" data-error hidden role="alert"></p>
+  <div class="form-nav">
+    <button type="button" class="btn btn-ghost js-only" data-prev hidden>← Vorige</button>
+    <button type="button" class="btn js-only" data-next>Volgende →</button>
+    <button type="submit" class="btn" data-submit>Aanvraag versturen</button>
+  </div>
+</form>
+
+<script>
+  const form = document.getElementById('quote') as HTMLFormElement | null;
+  if (form) {
+    document.documentElement.classList.add('js');
+    const steps = Array.from(form.querySelectorAll<HTMLElement>('.step'));
+    const bars = Array.from(form.querySelectorAll<HTMLElement>('.progress span'));
+    const num = form.querySelector<HTMLElement>('[data-step-num]');
+    const prev = form.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const next = form.querySelector<HTMLButtonElement>('[data-next]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const err = form.querySelector<HTMLElement>('[data-error]')!;
+    const details = Array.from(form.querySelectorAll<HTMLElement>('.detail'));
+    const werk = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="werk"]'));
+    let i = 0;
+
+    const showError = (msg: string) => { err.textContent = msg; err.hidden = !msg; };
+    const syncDetails = () => {
+      const on = new Set(werk.filter((w) => w.checked).map((w) => w.dataset.detail));
+      details.forEach((d) => {
+        const show = on.has(d.dataset.detail);
+        d.hidden = !show;
+        if (!show) d.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea').forEach((el) => {
+          if (el instanceof HTMLInputElement && (el.type === 'checkbox' || el.type === 'radio')) el.checked = false; else el.value = '';
+        });
+      });
+    };
+    const render = () => {
+      steps.forEach((s, n) => s.classList.toggle('active', n === i));
+      bars.forEach((b, n) => b.classList.toggle('on', n <= i));
+      if (num) num.textContent = String(i + 1);
+      prev.hidden = i === 0;
+      next.hidden = i === steps.length - 1;
+      submit.hidden = i !== steps.length - 1;
+      showError('');
+    };
+    const validate = (): boolean => {
+      if (i === 0 && !werk.some((w) => w.checked)) { showError('Kies minimaal één optie.'); return false; }
+      const fields = Array.from(steps[i].querySelectorAll<HTMLInputElement>('input[required], textarea[required]'));
+      for (const f of fields) {
+        if (!f.checkValidity()) {
+          f.focus();
+          showError(f.type === 'checkbox' ? 'Ga akkoord met de privacyverklaring om te versturen.' : 'Vul alle velden correct in.');
+          return false;
+        }
+      }
+      return true;
+    };
+    const go = (to: number) => {
+      i = to; render();
+      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      steps[i].querySelector<HTMLElement>('legend')?.setAttribute('tabindex', '-1');
+      steps[i].querySelector<HTMLElement>('legend')?.focus({ preventScroll: true });
+    };
+    werk.forEach((w) => w.addEventListener('change', syncDetails));
+    next.addEventListener('click', () => { if (validate()) go(i + 1); });
+    prev.addEventListener('click', () => go(i - 1));
+    form.addEventListener('submit', (e) => { if (!validate()) e.preventDefault(); else submit.disabled = true; });
+    syncDetails(); render();
+  }
+</script>

@@ -1,0 +1,58 @@
+---
+import Base from './Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Photo from '../components/Photo.astro';
+
+interface Props {
+  title: string;          // SEO title
+  description: string;    // SEO description
+  eyebrow: string;
+  heading: string;
+  intro: string;
+  includes: string[];
+  includesTitle?: string;
+  related?: { label: string; href: string }[];
+  breadcrumb?: { label: string; href: string }[];
+}
+const { title, description, eyebrow, heading, intro, includes, includesTitle = 'Wat we voor je doen', related = [], breadcrumb = [] } = Astro.props;
+---
+<Base title={title} description={description}>
+  <section class="hero page-hero">
+    <div class="container hero-content">
+      {breadcrumb.length > 0 && (
+        <nav aria-label="Kruimelpad" class="eyebrow crumbs">
+          <a href="/">Home</a>{breadcrumb.map((c) => <> / <a href={c.href}>{c.label}</a></>)}
+        </nav>
+      )}
+      <span class="eyebrow eyebrow-block">{eyebrow}</span>
+      <h1>{heading}</h1>
+      <p class="lead">{intro}</p>
+      <div class="btn-row"><a class="btn btn-sand" href="/offerte-aanvragen/">Offerte aanvragen</a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container grid grid-2">
+      <div>
+        <h2>{includesTitle}</h2>
+        <ul class="ticks">{includes.map((i) => <li>{i}</li>)}</ul>
+        <slot />
+      </div>
+      <Photo label="Projectfoto (volgt)" wide />
+    </div>
+  </section>
+
+  <slot name="after" />
+
+  {related.length > 0 && (
+    <section class="bg-cream">
+      <div class="container">
+        <h2>Ook interessant</h2>
+        <div class="grid grid-3">
+          {related.map((r) => <a class="card" href={r.href}><h3>{r.label}</h3><span class="more">Meer lezen →</span></a>)}
+        </div>
+      </div>
+    </section>
+  )}
+  <CtaBand />
+</Base>

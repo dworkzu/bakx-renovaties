@@ -1,0 +1,42 @@
+---
+import { site } from '../site.config';
+const a = site.analytics;
+---
+{a && (
+  <div id="consent" class="consent" role="dialog" aria-live="polite" aria-label="Cookie-toestemming" hidden
+       data-src={a.scriptSrc} data-domain={a.domain}>
+    <p>
+      Wij gebruiken analytische cookies om de website te verbeteren. Lees meer in onze
+      <a href="/privacy/">privacyverklaring</a>.
+    </p>
+    <div class="consent-actions">
+      <button type="button" data-consent="deny" class="btn btn-secondary">Weigeren</button>
+      <button type="button" data-consent="accept" class="btn">Accepteren</button>
+    </div>
+  </div>
+)}
+{a && (
+  <script>
+    const KEY = 'consent-analytics-v1';
+    const box = document.getElementById('consent');
+    function load() {
+      if (!box) return;
+      const s = document.createElement('script');
+      s.defer = true;
+      s.src = box.dataset.src!;
+      s.dataset.domain = box.dataset.domain!;
+      document.head.appendChild(s);
+    }
+    const choice = localStorage.getItem(KEY);
+    if (choice === 'accept') load();
+    else if (!choice && box) box.hidden = false;
+    box?.querySelectorAll('button[data-consent]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const v = (btn as HTMLElement).dataset.consent!;
+        localStorage.setItem(KEY, v);
+        box.hidden = true;
+        if (v === 'accept') load();
+      }),
+    );
+  </script>
+)}

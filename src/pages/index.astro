@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Photo from '../components/Photo.astro';
+import { site } from '../site.config';
+const b = site.business;
+---
+<Base>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="eyebrow">Tuinaanleg in Noord-Brabant</span>
+        <h1>Een tuin die net zo goed is gebouwd als je huis.</h1>
+        <p class="lead">Bakx legt grote tuinen aan, van terras en bestrating tot overkapping en maatwerk in hout. Met een eigen team en duidelijke afspraken, van het eerste gesprek tot de oplevering.</p>
+        <div class="btn-row">
+          <a class="btn btn-sand" href="/offerte-aanvragen/">Offerte aanvragen</a>
+          <a class="btn btn-ghost-light" href={`tel:${b.phoneHref}`}>Bel {b.phone}</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <ul>
+          <li><span class="check">✓</span><div><strong>Gratis inspectie</strong>We komen langs en denken mee over de mogelijkheden.</div></li>
+          <li><span class="check">✓</span><div><strong>Offerte binnen 3 werkdagen</strong>Helder en gespecificeerd, zonder verrassingen achteraf.</div></li>
+          <li><span class="check">✓</span><div><strong>2 jaar garantie</strong>Op ons werk, volgens onze algemene voorwaarden.</div></li>
+          <li><span class="check">✓</span><div><strong>Eigen vakmensen</strong>Geen wisselende onderaannemers op je project.</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Wat we doen</span>
+        <h2>Alles voor je buitenruimte, uit één hand</h2>
+        <p class="lead">Onze focus ligt op complete tuinen. Daarnaast doen we timmerwerk en renovatie, met dezelfde aandacht voor detail.</p>
+      </div>
+      <div class="grid grid-3">
+        <a class="card card-feature" href="/tuinaanleg/"><span class="tag">Specialisme</span><h3>Tuinaanleg</h3><p>Complete tuinen voor villa's en grote woningen: grondwerk, bestrating, groen, verlichting en overkappingen.</p><span class="more">Bekijk tuinaanleg →</span></a>
+        <a class="card" href="/tuinaanleg/bestrating-en-terrassen/"><h3>Bestrating en terrassen</h3><p>Terrassen, opritten en paden in keramiek, natuursteen of beton, strak gelegd op een stevige fundering.</p><span class="more">Meer lezen →</span></a>
+        <a class="card" href="/tuinaanleg/overkappingen-en-schuttingen/"><h3>Overkappingen en schuttingen</h3><p>Veranda's, overkappingen en erfafscheidingen op maat, passend bij je huis en tuin.</p><span class="more">Meer lezen →</span></a>
+        <a class="card" href="/tuinaanleg/gazon-en-kunstgras/"><h3>Gazon en kunstgras</h3><p>Graszoden of kunstgras, met de juiste ondergrond en afwatering, zodat het jaren mooi blijft.</p><span class="more">Meer lezen →</span></a>
+        <a class="card" href="/timmerwerk/"><h3>Timmerwerk</h3><p>Maatwerk in hout, binnen en buiten: van tuinkasten en bergingen tot reparaties.</p><span class="more">Meer lezen →</span></a>
+        <a class="card" href="/renovatie/"><h3>Renovatie en overige klussen</h3><p>Binnenrenovatie, schilderwerk en onderhoud, door hetzelfde vertrouwde team.</p><span class="more">Meer lezen →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-cream">
+    <div class="container grid grid-2">
+      <div>
+        <span class="eyebrow">Waarom Bakx</span>
+        <h2>Betrouwbaar, vakkundig en duidelijk</h2>
+        <p>Een grote tuin is een flinke investering. Daarom werken we met heldere afspraken en een vast team, zodat je precies weet waar je aan toe bent.</p>
+        <ul class="ticks">
+          <li><strong>Betrouwbaar:</strong> we doen wat we afspreken, op het afgesproken moment.</li>
+          <li><strong>Kwaliteit:</strong> een goede fundering en nette afwerking, ook waar je het niet ziet.</li>
+          <li><strong>Duidelijke afspraken:</strong> een gespecificeerde offerte en één vast aanspreekpunt.</li>
+        </ul>
+        <a class="btn btn-ghost" href="/werkwijze/">Zo werken we</a>
+      </div>
+      <Photo label="Foto: team aan het werk (volgt)" wide />
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Projecten</span>
+        <h2>Recent opgeleverd</h2>
+      </div>
+      <div class="grid grid-3">
+        <Photo label="Project 1 (foto volgt)" />
+        <Photo label="Project 2 (foto volgt)" />
+        <Photo label="Project 3 (foto volgt)" />
+      </div>
+      <div class="btn-row"><a class="btn btn-ghost" href="/projecten/">Alle projecten</a></div>
+    </div>
+  </section>
+
+  <section class="bg-green">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow eyebrow-sand">Werkwijze</span>
+        <h2>Van idee tot oplevering in 4 stappen</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>Kennismaking</h3><p>Je belt of vult het offerteformulier in. We bespreken je wensen.</p></li>
+        <li><h3>Gratis inspectie</h3><p>We komen langs, meten op en denken mee over de mogelijkheden.</p></li>
+        <li><h3>Offerte binnen 3 werkdagen</h3><p>Een duidelijke, gespecificeerde offerte met planning.</p></li>
+        <li><h3>Uitvoering en oplevering</h3><p>Ons eigen team voert het werk uit. Je krijgt 2 jaar garantie.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

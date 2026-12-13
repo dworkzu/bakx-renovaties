@@ -1,0 +1,45 @@
+---
+import { site } from '../site.config';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+}
+const { title, description = site.description, image = site.defaultOgImage, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Tuinaanleg en renovatie in Noord-Brabant`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImage = new URL(image, site.url).href;
+const b = site.business;
+const jsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': b.type,
+  name: site.name,
+  url: site.url,
+  image: ogImage,
+  logo: new URL('/brand/logo.svg', site.url).href,
+  telephone: b.phoneHref,
+  email: b.email,
+  areaServed: b.areaServed.map((name) => ({ '@type': 'State', name })),
+  address: b.address
+    ? { '@type': 'PostalAddress', streetAddress: b.address.street, postalCode: b.address.postalCode, addressLocality: b.address.city, addressCountry: 'NL' }
+    : { '@type': 'PostalAddress', addressLocality: b.city, addressRegion: b.region, addressCountry: 'NL' },
+  openingHours: b.openingHours,
+};
+if (site.socials.length) jsonLd.sameAs = site.socials;
+---
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content={site.locale} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

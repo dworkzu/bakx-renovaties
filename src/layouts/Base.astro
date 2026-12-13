@@ -1,0 +1,94 @@
+---
+import SEO from '../components/SEO.astro';
+import CookieConsent from '../components/CookieConsent.astro';
+import { site } from '../site.config';
+import '../styles/global.css';
+
+interface Props { title?: string; description?: string; image?: string; noindex?: boolean; }
+const props = Astro.props;
+const extra = site.analytics ? ` ${site.analytics.origin}` : '';
+const csp = [
+  "default-src 'self'", `script-src 'self'${extra}`, "style-src 'self'", "img-src 'self' data:",
+  "font-src 'self'", `connect-src 'self'${extra}`, "form-action 'self'", "base-uri 'self'",
+  "object-src 'none'", 'upgrade-insecure-requests',
+].join('; ');
+const path = Astro.url.pathname;
+const b = site.business;
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
+    <meta name="theme-color" content="#1E3B2F" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <SEO {...props} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Naar inhoud</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="logo" aria-label="Bakx Renovaties, naar home">
+          <img src="/brand/logo.svg" alt="Bakx Renovaties" width="300" height="58" />
+        </a>
+        <nav class="nav-desktop" aria-label="Hoofdmenu">
+          <ul>
+            {site.nav.map((i) => (
+              <li><a href={i.href} aria-current={path.startsWith(i.href) ? 'page' : undefined}>{i.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <a class="btn btn-small header-cta" href="/offerte-aanvragen/">Offerte aanvragen</a>
+        <details class="nav-mobile">
+          <summary aria-label="Menu openen"><span></span><span></span><span></span></summary>
+          <nav aria-label="Mobiel menu">
+            <ul>
+              {site.nav.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
+              <li><a class="btn" href="/offerte-aanvragen/">Offerte aanvragen</a></li>
+              <li><a href={`tel:${b.phoneHref}`}>Bel {b.phone}</a></li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <img src="/brand/logo-dark.svg" alt="Bakx Renovaties" width="260" height="50" loading="lazy" />
+          <p>Tuinaanleg, timmerwerk en renovatie in heel {b.region}. Met een eigen team, van eerste gesprek tot oplevering.</p>
+        </div>
+        <div>
+          <h2>Diensten</h2>
+          <ul>
+            <li><a href="/tuinaanleg/">Tuinaanleg</a></li>
+            <li><a href="/tuinaanleg/bestrating-en-terrassen/">Bestrating en terrassen</a></li>
+            <li><a href="/tuinaanleg/overkappingen-en-schuttingen/">Overkappingen en schuttingen</a></li>
+            <li><a href="/tuinaanleg/gazon-en-kunstgras/">Gazon en kunstgras</a></li>
+            <li><a href="/timmerwerk/">Timmerwerk</a></li>
+            <li><a href="/renovatie/">Renovatie en overige klussen</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href={`tel:${b.phoneHref}`}>{b.phone}</a></li>
+            <li><a href={`mailto:${b.email}`}>{b.email}</a></li>
+            <li>{b.address ? `${b.address.street}, ${b.address.postalCode} ${b.address.city}` : `${b.city}, ${b.region}`}</li>
+            {b.kvk && <li>KvK {b.kvk}</li>}
+            {b.btw && <li>Btw {b.btw}</li>}
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© {year} {site.legalName}</span>
+        <span><a href="/privacy/">Privacyverklaring</a> · <a href="/algemene-voorwaarden/">Algemene voorwaarden</a></span>
+      </div>
+    </footer>
+    <CookieConsent />
+  </body>
+</html>

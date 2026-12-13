@@ -1,0 +1,6 @@
+---
+// Placeholder until real project photos arrive. Replace with <img> (real photos only, no AI images).
+interface Props { label?: string; wide?: boolean; }
+const { label = 'Projectfoto volgt', wide = false } = Astro.props;
+---
+<div class:list={['photo', { 'photo-wide': wide }]} role="img" aria-label={label}><span>{label}</span></div>
