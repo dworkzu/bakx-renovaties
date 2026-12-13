@@ -4,7 +4,7 @@ import CookieConsent from '../components/CookieConsent.astro';
 import { site } from '../site.config';
 import '../styles/global.css';
 
-interface Props { title?: string; description?: string; image?: string; noindex?: boolean; }
+interface Props { title?: string; description?: string; image?: string; noindex?: boolean; overlay?: boolean; }
 const props = Astro.props;
 const extra = site.analytics ? ` ${site.analytics.origin}` : '';
 const csp = [
@@ -13,6 +13,7 @@ const csp = [
   "object-src 'none'", 'upgrade-insecure-requests',
 ].join('; ');
 const path = Astro.url.pathname;
+const overlay = !!props.overlay;
 const b = site.business;
 const year = new Date().getFullYear();
 ---
@@ -26,14 +27,16 @@ const year = new Date().getFullYear();
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/fraunces-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin />
     <SEO {...props} />
+    <script src="/js/header.js" is:inline></script>
     <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#main">Naar inhoud</a>
-    <header class="site-header">
+    <header class:list={['site-header', { 'is-overlay': overlay }]}>
       <div class="container header-inner">
         <a href="/" class="logo" aria-label="Bakx Renovaties, naar home">
-          <img src="/brand/logo.svg" alt="Bakx Renovaties" width="300" height="58" />
+          <img class="logo-default" src="/brand/logo.svg" alt="Bakx Renovaties" width="455" height="120" />
+          {overlay && <img class="logo-light" src="/brand/logo-dark.svg" alt="" width="455" height="120" />}
         </a>
         <nav class="nav-desktop" aria-label="Hoofdmenu">
           <ul>
@@ -47,10 +50,12 @@ const year = new Date().getFullYear();
           <summary aria-label="Menu openen"><span></span><span></span><span></span></summary>
           <nav aria-label="Mobiel menu">
             <ul>
-              {site.nav.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
-              <li><a class="btn" href="/offerte-aanvragen/">Plan een kennismaking</a></li>
-              <li><a href={`tel:${b.phoneHref}`}>Bel {b.phone}</a></li>
+              {site.nav.map((i) => <li><a href={i.href} aria-current={path === i.href ? 'page' : undefined}>{i.label}</a></li>)}
             </ul>
+            <div class="nav-mobile-foot">
+              <a class="btn btn-sand" href="/offerte-aanvragen/">Plan een kennismaking</a>
+              <a class="nav-mobile-tel" href={`tel:${b.phoneHref}`}>Of bel {b.phone}</a>
+            </div>
           </nav>
         </details>
       </div>
