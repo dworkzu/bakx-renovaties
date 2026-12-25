@@ -1,21 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
-import Photo from '../components/Photo.astro';
+import PageHero from '../components/PageHero.astro';
+const crumbs = [{ label: 'Over ons' }];
 ---
-<Base title="Over ons" description="Maak kennis met Matthijs Bakx en het team van Bakx Renovaties uit Oosterhout. Tuinen op maat voor villa's en grote woningen in Noord-Brabant.">
-  <section class="hero page-hero">
-    <div class="container hero-content">
-      <span class="eyebrow">Over ons</span>
-      <h1>Vakmanschap met <em>een vast gezicht</em>.</h1>
-      <p class="lead">Bakx is opgericht door Matthijs Bakx. Vanuit Oosterhout realiseren we met een eigen team tuinen in heel Noord-Brabant.</p>
-    </div>
-  </section>
+<Base title="Over ons en onze werkwijze" description="Maak kennis met Matthijs Bakx uit Oosterhout en lees hoe we werken: kosteloos bezoek, offerte binnen 3 werkdagen en 2 jaar garantie op het werk." crumbs={crumbs}>
+  <PageHero kop="huis-met-tuinpad" crumbs={crumbs} heading="Vakmanschap met <em>een vast gezicht</em>." lead="Bakx is opgericht door Matthijs Bakx. Vanuit Oosterhout renoveren we huizen en tuinen in Breda, Tilburg en de rest van Noord-Brabant." />
   <section>
-    <div class="container feature">
-      <Photo label="Foto van Matthijs en het team (volgt)" />
-      <div>
-        <span class="eyebrow">Waar we voor staan</span>
+    {/* TODO: portrait of Matthijs and the team */}
+    <div class="container feature-text">
+      <div class="max-w-3xl">
         <h2>Doen wat we zeggen</h2>
         <p>Klanten kiezen voor ons omdat ze weten waar ze aan toe zijn. Geen vage beloftes, maar een duidelijke offerte, een vaste planning en een afwerking waar we zelf trots op zijn.</p>
         <ul>
@@ -24,7 +18,27 @@ import Photo from '../components/Photo.astro';
           <li>Duidelijk: één vast aanspreekpunt</li>
           <li>Eigen team: vakmensen die we kennen en vertrouwen</li>
         </ul>
-        <!-- TODO: keurmerken/certificaten only after client confirms with proof -->
+        {/* TODO: keurmerken/certificaten only after client confirms with proof */}
+      </div>
+    </div>
+  </section>
+  <section class="bg-deep scroll-mt-16" id="werkwijze">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">Werkwijze</span><h2>Duidelijk, <em>van begin tot eind</em></h2><p>Je weet vooraf wat we doen, wat het kost en wanneer we klaar zijn.</p></div>
+      <ol class="process">
+        <li><h3>Kennismaking</h3><p>Bel ons of vul het formulier in. We nemen zo snel mogelijk contact met je op.</p></li>
+        <li><h3>Bezoek op locatie</h3><p>Kosteloos en vrijblijvend. We bekijken de situatie en bespreken wensen, stijl en budget.</p></li>
+        <li><h3>Uitgewerkte offerte</h3><p>Binnen 3 werkdagen, gespecificeerd per onderdeel, met materialen en planning.</p></li>
+        <li><h3>Uitvoering en oplevering</h3><p>Door ons eigen team. Bij de oplevering lopen we alles samen na. Je krijgt 2 jaar garantie.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section class="bg-cream">
+    <div class="container">
+      <div class="values">
+        <div><h3>Alleen op offerte</h3><p>Elke opdracht begint met een uitgewerkte offerte. Zo voorkom je verrassingen.</p></div>
+        <div><h3>Meerwerk vooraf</h3><p>Wijzigingen bespreken we altijd vooraf en leggen we schriftelijk vast.</p></div>
+        <div><h3>Garantie</h3><p>2 jaar op het uitgevoerde werk. De voorwaarden staan in onze <a href="/algemene-voorwaarden/">algemene voorwaarden</a>.</p></div>
       </div>
     </div>
   </section>

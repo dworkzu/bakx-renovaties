@@ -1,19 +1,27 @@
 ---
 import SEO from '../components/SEO.astro';
 import CookieConsent from '../components/CookieConsent.astro';
+import { groepen, pad } from '../data/diensten';
 import { site } from '../site.config';
 import '../styles/global.css';
+import '../styles/tailwind.css';
 
-interface Props { title?: string; description?: string; image?: string; noindex?: boolean; overlay?: boolean; }
+interface Props { title?: string; description?: string; photos?: { src: string; name: string; width: number; height: number }[]; noindex?: boolean; service?: { name: string; type: string }; crumbs?: { label: string; href?: string }[]; faq?: { q: string; a: string }[]; /** Page has the request form: allows the Cloudflare spam check */ form?: boolean; }
 const props = Astro.props;
 const extra = site.analytics ? ` ${site.analytics.origin}` : '';
+const cf = props.form && import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ? ' https://challenges.cloudflare.com' : '';
 const csp = [
-  "default-src 'self'", `script-src 'self'${extra}`, "style-src 'self'", "img-src 'self' data:",
+  "default-src 'self'", `script-src 'self'${extra}${cf}`, `frame-src ${cf ? cf.trim() : "'none'"}`, "style-src 'self'", "img-src 'self' data:",
   "font-src 'self'", `connect-src 'self'${extra}`, "form-action 'self'", "base-uri 'self'",
   "object-src 'none'", 'upgrade-insecure-requests',
 ].join('; ');
 const path = Astro.url.pathname;
-const overlay = !!props.overlay;
+const nav: { label: string; href: string; sub?: { label: string; href: string }[] }[] = [
+  ...groepen.map((g) => ({ label: g.label, href: `/${g.slug}/`, sub: g.diensten.map((d) => ({ label: d.label, href: pad(g, d) })) })),
+  { label: 'Projecten', href: '/projecten/' },
+  { label: 'Over ons', href: '/over-ons/' },
+];
+const current = (href: string) => (path === href ? 'page' : path.startsWith(href) ? 'true' : undefined);
 const b = site.business;
 const year = new Date().getFullYear();
 ---
@@ -32,16 +40,22 @@ const year = new Date().getFullYear();
   </head>
   <body>
     <a class="skip" href="#main">Naar inhoud</a>
-    <header class:list={['site-header', { 'is-overlay': overlay }]}>
+    <header class="site-header is-overlay">
       <div class="container header-inner">
         <a href="/" class="logo" aria-label="Bakx Renovaties, naar home">
           <img class="logo-default" src="/brand/logo.svg" alt="Bakx Renovaties" width="455" height="120" />
-          {overlay && <img class="logo-light" src="/brand/logo-dark.svg" alt="" width="455" height="120" />}
+          <img class="logo-light" src="/brand/logo-dark.svg" alt="" width="455" height="120" />
         </a>
         <nav class="nav-desktop" aria-label="Hoofdmenu">
           <ul>
-            {site.nav.map((i) => (
-              <li><a href={i.href} aria-current={path === i.href ? 'page' : undefined}>{i.label}</a></li>
+            {nav.map((i) => (
+              <li class:list={{ 'has-sub': i.sub }}>
+                <a href={i.href} aria-current={current(i.href)}>{i.label}</a>
+                {i.sub && (
+                  <button type="button" class="sub-toggle" aria-expanded="false" aria-label={`Submenu ${i.label}`}></button>
+                  <ul class="sub">{i.sub.map((x) => <li><a href={x.href} aria-current={current(x.href)}>{x.label}</a></li>)}</ul>
+                )}
+              </li>
             ))}
           </ul>
         </nav>
@@ -50,7 +64,12 @@ const year = new Date().getFullYear();
           <summary aria-label="Menu openen"><span></span><span></span><span></span></summary>
           <nav aria-label="Mobiel menu">
             <ul>
-              {site.nav.map((i) => <li><a href={i.href} aria-current={path === i.href ? 'page' : undefined}>{i.label}</a></li>)}
+              {nav.map((i) => (
+                <li>
+                  <a href={i.href} aria-current={current(i.href)}>{i.label}</a>
+                  {i.sub && <ul class="sub">{i.sub.map((x) => <li><a href={x.href} aria-current={current(x.href)}>{x.label}</a></li>)}</ul>}
+                </li>
+              ))}
             </ul>
             <div class="nav-mobile-foot">
               <a class="btn btn-sand" href="/offerte-aanvragen/">Plan een kennismaking</a>
@@ -64,26 +83,22 @@ const year = new Date().getFullYear();
     <footer class="site-footer">
       <div class="container footer-grid">
         <div>
-          <img src="/brand/logo.svg" alt="Bakx Renovaties" width="260" height="50" loading="lazy" />
-          <p>Tuinen op maat voor villa's en grote woningen in {b.region}. Uitgevoerd door ons eigen team.</p>
+          <img src="/brand/logo.svg" alt="Bakx Renovaties" width="455" height="120" loading="lazy" />
+          <p>Renovatie en tuinaanleg in {b.cities.slice(0, -1).join(', ')}, {b.cities.at(-1)} en omgeving. Van badkamer tot complete tuin.</p>
         </div>
-        <div>
-          <h2>Tuinen</h2>
-          <ul>
-            <li><a href="/tuinaanleg/">Tuinaanleg op maat</a></li>
-            <li><a href="/tuinaanleg/bestrating-en-terrassen/">Terrassen en bestrating</a></li>
-            <li><a href="/tuinaanleg/overkappingen-en-schuttingen/">Overkappingen en schuttingen</a></li>
-            <li><a href="/tuinaanleg/gazon-en-kunstgras/">Gazon en kunstgras</a></li>
-            <li><a href="/timmerwerk/">Maatwerk in hout</a></li>
-          </ul>
-        </div>
+        {groepen.map((g) => (
+          <div>
+            <h2><a href={`/${g.slug}/`}>{g.label}</a></h2>
+            <ul>{g.diensten.map((d) => <li><a href={pad(g, d)}>{d.label}</a></li>)}</ul>
+          </div>
+        ))}
         <div>
           <h2>Bakx</h2>
           <ul>
             <li><a href="/projecten/">Projecten</a></li>
-            <li><a href="/werkwijze/">Werkwijze</a></li>
+            <li><a href="/over-ons/#werkwijze">Werkwijze</a></li>
             <li><a href="/over-ons/">Over ons</a></li>
-            <li><a href="/overige-diensten/">Overige diensten</a></li>
+            {site.socials.map((x) => <li><a href={x.href} rel="noopener">{x.label}</a></li>)}
           </ul>
         </div>
         <div>

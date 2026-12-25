@@ -1,0 +1,31 @@
+---
+import Picture from './Picture.astro';
+import { widthsOf, type Project } from '../data/projects';
+interface Props { project: Project; heading?: 'h2' | 'h3'; full?: boolean; }
+const { project: p, heading: H = 'h2', full = false } = Astro.props;
+const dir = `projecten/${p.slug}`;
+const [lead, ...rest] = p.photos;
+const extra = full ? rest : rest.slice(0, 1);
+---
+<article id={p.slug} class="scroll-mt-28">
+  {lead && <Picture dir={dir} name={lead.name} widths={widthsOf(lead)} ratio={lead.ratio} alt={lead.alt} sizes="(max-width: 1248px) 100vw, 1168px" class="reveal block" />}
+  <div class="mt-8 grid gap-x-20 gap-y-8 md:grid-cols-2">
+    <div class:list={{ 'md:col-span-2': extra.length % 2 === 0 }}>
+      <H class="project-title">{p.title}</H>
+      {p.place && <p class="text-muted">{p.place}</p>}
+      <p class="max-w-lg text-muted">{p.text}</p>
+      <slot />
+    </div>
+    {extra.map((f) => <Picture dir={dir} name={f.name} widths={widthsOf(f)} ratio={f.ratio} alt={f.alt} sizes="(max-width: 768px) 100vw, 544px" class="reveal block" />)}
+  </div>
+  {p.pairs?.map(({ before, after }) => (
+    <div class="mt-8 grid gap-4 sm:grid-cols-2">
+      {[['Voor', before], ['Na', after]].map(([label, f]) => typeof f === 'object' && (
+        <figure class="m-0">
+          <Picture dir={dir} name={f.name} widths={widthsOf(f)} ratio={f.ratio} alt={f.alt} sizes="(max-width: 640px) 100vw, 576px" class="pair" />
+          <figcaption class="mt-3 font-semibold text-deep">{String(label)}</figcaption>
+        </figure>
+      ))}
+    </div>
+  ))}
+</article>

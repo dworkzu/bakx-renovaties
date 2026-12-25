@@ -1,0 +1,46 @@
+/* Homepage: full-screen photo with the title on the left and the request form on the right */
+.h-hero { position: relative; isolation: isolate; min-height: max(100svh, 48rem); display: grid; align-items: center; padding: 0; background: var(--deep); color: #fff; }
+.h-hero-photo { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: var(--deep); }
+.h-hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.h-hero-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 15, 11, .55) 0%, rgba(8, 15, 11, 0) 22%), linear-gradient(90deg, rgba(8, 15, 11, .78) 0%, rgba(8, 15, 11, .55) 40%, rgba(8, 15, 11, .15) 75%), linear-gradient(0deg, rgba(8, 15, 11, .7) 0%, rgba(8, 15, 11, 0) 45%); }
+.h-label { position: absolute; right: 1rem; bottom: .6rem; z-index: 1; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, .8); }
+.h-hero-grid { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 29rem; gap: clamp(2rem, 4vw, 4.5rem); align-items: center; padding-top: 7rem; padding-bottom: 2.75rem; }
+.h-hero h1 { color: #fff; font-size: clamp(2.4rem, 4.1vw, 3.9rem); text-wrap: balance; }
+.h-hero h1 em { white-space: nowrap; }
+.h-hero h1 em, .h-hero .eyebrow { color: var(--sand); }
+.h-hero .lead { color: rgba(255, 255, 255, .85); }
+.h-hero .hero-facts { margin-top: 2.5rem; }
+@media (min-width: 1025px) { .h-to-form { display: none; } .h-hero .hero-facts div { flex-basis: 9rem; } }
+
+/* Request form: a white panel next to the title, compact so every step fits on one screen */
+.h-card { scroll-margin-top: 6rem; background: #fff; color: var(--ink); padding: 1.75rem 1.75rem 1.25rem; display: flex; flex-direction: column; min-height: 37rem; }
+.h-card .quote { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: none; margin: 0; padding: 0; border: 0; }
+.h-card .progress { margin-bottom: .9rem; }
+.h-card .progress-label { margin: 0 0 .9rem; font-size: .72rem; }
+.h-card fieldset { margin-bottom: 1.1rem; }
+.h-card .step-title { font-size: 1.65rem; }
+.h-card legend { font-size: .72rem; letter-spacing: .1em; margin-bottom: .55rem; }
+.h-card .hint { margin-bottom: .9rem; font-size: .9rem; }
+.h-card .tiles { grid-template-columns: 1fr 1fr; gap: .5rem; }
+.h-card .tile span { min-height: 3rem; padding: .45rem .8rem; font-size: .92rem; }
+.h-card .field { margin-bottom: .75rem; }
+.h-card .field input, .h-card .field textarea { padding: .6rem .75rem; }
+.h-card .field-row { gap: 0 .75rem; }
+.h-card .consent-check { font-size: .84rem; line-height: 1.5; margin: .25rem 0 .75rem; }
+.h-card .form-nav { margin-top: auto; padding-top: 1rem; }
+.h-card .form-nav .btn { padding: .9rem 1.25rem; letter-spacing: .1em; }
+/* Steps with many questions scroll inside the panel, so the photo and title stay in place. The contact step shows every field. */
+@media (min-width: 1025px) { .h-card .step:not(:has([name='privacy'])) { max-height: 27.5rem; overflow-y: auto; scrollbar-gutter: stable; scrollbar-width: thin; margin-right: -1rem; padding: 2px 1rem 2px 2px; margin-left: -2px; } }
+.h-call { margin: 1rem 0 0; font-size: .9rem; color: var(--muted); }
+.h-call a { color: var(--deep); font-weight: 600; }
+
+/* Tablet and phone: photo first, form directly below it */
+@media (max-width: 1024px) {
+  .h-hero { min-height: 0; grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+  .h-hero-grid { display: contents; }
+  .h-hero-photo { position: relative; inset: auto; grid-area: 1 / 1; }
+  .h-hero-copy { grid-area: 1 / 1; padding: 7rem clamp(1.25rem, 4vw, 2.5rem) 3rem; }
+  .h-card { margin: 0; padding: 2.5rem clamp(1.25rem, 4vw, 2.5rem) 2rem; min-height: 0; border-bottom: 1px solid var(--line); scroll-margin-top: 4.5rem; }
+}
+@media (max-width: 760px) { .h-hero-photo::after { background: linear-gradient(180deg, rgba(8, 15, 11, .72) 0%, rgba(8, 15, 11, .62) 60%, rgba(8, 15, 11, .82) 100%); } }
+@media (max-width: 480px) { .h-card .tile span { padding: .45rem .6rem; font-size: .88rem; } }

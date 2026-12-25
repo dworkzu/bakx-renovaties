@@ -1,38 +1,58 @@
 ---
+import { existsSync } from 'node:fs';
 import { site } from '../site.config';
 
 interface Props {
   title?: string;
   description?: string;
-  image?: string;
+  /** Bakx's own project photos on this page, never stock */
+  photos?: { src: string; name: string; width: number; height: number }[];
   noindex?: boolean;
+  /** Structured data for search engines and AI search. Only facts that are also visible on the page. */
+  service?: { name: string; type: string };
+  crumbs?: { label: string; href?: string }[];
+  faq?: { q: string; a: string }[];
 }
-const { title, description = site.description, image = site.defaultOgImage, noindex = false } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Tuinaanleg en renovatie in Noord-Brabant`;
+const { title, description = site.description, noindex = false, service, crumbs, faq, photos } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Renovatie en tuin in Oosterhout en Breda`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
-const ogImage = new URL(image, site.url).href;
+// Own preview image per page, made by scripts/social.mjs
+const card = `/images/social/${Astro.url.pathname.split('/').filter(Boolean).join('-')}.jpg`;
+const ogImage = new URL(existsSync(`public${card}`) ? card : site.defaultOgImage, site.url).href;
 const b = site.business;
-const jsonLd: Record<string, unknown> = {
-  '@context': 'https://schema.org',
-  '@type': b.type,
-  name: site.name,
-  url: site.url,
-  image: ogImage,
-  logo: new URL('/brand/logo.svg', site.url).href,
-  telephone: b.phoneHref,
-  email: b.email,
-  areaServed: b.areaServed.map((name) => ({ '@type': 'State', name })),
+const abs = (path: string) => new URL(path, site.url).href;
+const id = abs('/#bedrijf');
+const area = [...b.cities.map((name) => ({ '@type': 'City', name })), { '@type': 'State', name: b.region }];
+const graph: Record<string, unknown>[] = [{
+  '@type': b.type, '@id': id,
+  name: site.name, url: abs('/'), image: abs(site.projectPhoto), logo: abs('/brand/logo.svg'),
+  description: site.description, telephone: b.phoneHref, email: b.email, areaServed: area,
+  founder: { '@type': 'Person', name: b.owner },
   address: b.address
     ? { '@type': 'PostalAddress', streetAddress: b.address.street, postalCode: b.address.postalCode, addressLocality: b.address.city, addressCountry: 'NL' }
     : { '@type': 'PostalAddress', addressLocality: b.city, addressRegion: b.region, addressCountry: 'NL' },
-  openingHours: b.openingHours,
-};
-if (site.socials.length) jsonLd.sameAs = site.socials;
+  ...(b.openingHours.length && { openingHours: b.openingHours }),
+  ...(b.kvk && { identifier: { '@type': 'PropertyValue', propertyID: 'KvK', value: b.kvk } }),
+  ...(site.socials.length && { sameAs: site.socials.map((x) => x.href) }),
+}];
+if (Astro.url.pathname === '/') graph.push({ '@type': 'WebSite', '@id': abs('/#website'), name: site.name, url: abs('/'), inLanguage: site.lang, publisher: { '@id': id } });
+if (service) graph.push({ '@type': 'Service', name: service.name, serviceType: service.type, description, url: canonical, areaServed: area, provider: { '@id': id } });
+if (crumbs?.length) graph.push({
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ label: 'Home', href: '/' }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: c.href ? abs(c.href) : canonical })),
+});
+if (photos?.length) graph.push({
+  '@type': 'ImageGallery', name: title, url: canonical, publisher: { '@id': id },
+  image: photos.map((p) => ({ '@type': 'ImageObject', contentUrl: abs(p.src), name: p.name, width: p.width, height: p.height })),
+});
+if (faq?.length) graph.push({ '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+// "<" is written as \u003c so text can never close the script element
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 ---
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
-{noindex && <meta name="robots" content="noindex, nofollow" />}
+<meta name="robots" content={noindex ? 'noindex, nofollow' : 'max-image-preview:large'} />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={site.name} />
 <meta property="og:locale" content={site.locale} />
@@ -40,6 +60,11 @@ if (site.socials.length) jsonLd.sameAs = site.socials;
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={ogImage} />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={fullTitle} />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content={ogImage} />
 <link rel="sitemap" href="/sitemap-index.xml" />
-<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+<script type="application/ld+json" set:html={jsonLd} />

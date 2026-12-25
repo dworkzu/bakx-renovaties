@@ -5,8 +5,10 @@ export const site = {
   locale: 'nl_NL',
   lang: 'nl',
   description:
-    'Tuinen op maat voor villa\'s en grote woningen in Noord-Brabant. Terrassen in natuursteen, overkappingen en maatwerk in hout, uitgevoerd door ons eigen team.',
+    'Bakx Renovaties uit Oosterhout: renovatie en tuinaanleg in Breda, Tilburg en omgeving. Van badkamer tot complete tuin. Kosteloos bezoek op locatie.',
   defaultOgImage: '/images/og-default.jpg',
+  /** Photo of the company in the structured data: Bakx's own work, not stock */
+  projectPhoto: '/images/projecten/tuin-met-zwembad/tuin-met-zwembad-overzicht-1200.webp',
 
   business: {
     type: 'HomeAndConstructionBusiness',
@@ -16,20 +18,17 @@ export const site = {
     kvk: '', // TODO from client
     btw: '', // TODO from client
     region: 'Noord-Brabant',
+    owner: 'Matthijs Bakx',
     city: 'Oosterhout',
     address: null as null | { street: string; postalCode: string; city: string }, // TODO: which address may be shown
-    areaServed: ['Noord-Brabant'],
-    openingHours: ['Mo-Fr 07:30-17:00'], // TODO confirm
+    cities: ['Oosterhout', 'Breda', 'Tilburg'],
+    openingHours: [] as string[], // TODO from client, for example ['Mo-Fr 07:30-17:00']
   },
 
-  socials: [] as string[], // TODO: Facebook / Instagram URLs from current site
-
-  nav: [
-    { label: 'Tuinaanleg', href: '/tuinaanleg/' },
-    { label: 'Maatwerk in hout', href: '/timmerwerk/' },
-    { label: 'Projecten', href: '/projecten/' },
-    { label: 'Werkwijze', href: '/werkwijze/' },
-    { label: 'Over ons', href: '/over-ons/' },
+  // From the current website (25 December 2026)
+  socials: [
+    { label: 'Instagram', href: 'https://www.instagram.com/bakxrenovaties' },
+    { label: 'Facebook', href: 'https://www.facebook.com/share/1FJ51JY2AH/' }, // TODO: the page's own address instead of the share link
   ],
 
   analytics: null as null | { scriptSrc: string; domain: string; origin: string },

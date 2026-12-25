@@ -1,0 +1,9 @@
+---
+import Service from '../../layouts/Service.astro';
+import { groepen } from '../../data/diensten';
+export const getStaticPaths = () => {
+  const groep = groepen.find((g) => g.slug === 'tuin')!;
+  return groep.diensten.map((dienst) => ({ params: { dienst: dienst.slug }, props: { groep, dienst } }));
+};
+---
+<Service {...Astro.props} />
