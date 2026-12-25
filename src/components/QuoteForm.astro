@@ -1,66 +1,71 @@
 ---
-/** Request form in 5 steps: click what you want, contact details last. The server checks everything again: netlify/functions/aanvraag.mts */
-import { options, limits } from '../lib/aanvraag';
+/** Request form in 4 steps: click what you want, contact details last. The server checks everything again: netlify/functions/aanvraag.mts */
+import { details, options, limits } from '../lib/aanvraag';
 import { site } from '../site.config';
 const b = site.business;
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 const contact: { n: string; l: string; t: 'text' | 'tel' | 'email'; a: astroHTML.JSX.InputHTMLAttributes['autocomplete']; m: number }[] = [
   { n: 'naam', l: 'Naam', t: 'text', a: 'name', m: 100 },
+  { n: 'postcode', l: 'Postcode', t: 'text', a: 'postal-code', m: 7 },
+  { n: 'huisnummer', l: 'Huisnummer', t: 'text', a: 'off', m: 10 },
+  { n: 'straat', l: 'Straat', t: 'text', a: 'off', m: 100 },
+  { n: 'plaats', l: 'Plaats', t: 'text', a: 'address-level2', m: 60 },
   { n: 'telefoon', l: 'Telefoon', t: 'tel', a: 'tel', m: 20 },
   { n: 'email', l: 'E-mail', t: 'email', a: 'email', m: 150 },
-  { n: 'postcode', l: 'Postcode', t: 'text', a: 'postal-code', m: 7 },
-  { n: 'plaats', l: 'Woonplaats', t: 'text', a: 'address-level2', m: 60 },
 ];
 ---
 <form id="quote" class="quote" method="POST" action="/api/aanvraag" enctype="multipart/form-data" novalidate data-sitekey={siteKey}>
   <noscript><p>Dit formulier heeft JavaScript nodig. Bel <a href={`tel:${b.phoneHref}`}>{b.phone}</a> of mail <a href={`mailto:${b.email}`}>{b.email}</a>.</p></noscript>
   <p class="hp" aria-hidden="true"><label>Niet invullen <input name="website" tabindex="-1" autocomplete="off" /></label></p>
-  <div class="progress" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></div>
-  <p class="progress-label" aria-live="polite">Stap <span data-step-num>1</span> van 5</p>
+  <div class="progress" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+  <p class="progress-label" aria-live="polite">Stap <span data-step-num>1</span> van 4</p>
 
   <div class="step active">
-    <fieldset aria-describedby="e-werk">
-      <legend tabindex="-1">Wat wil je laten doen?</legend>
-      <p class="hint">Kies alles wat van toepassing is.</p>
+    <h3 class="step-title" tabindex="-1" id="t-werk">Waar kunnen we je mee helpen?</h3>
+    <p class="hint">Kies alles wat van toepassing is.</p>
+    <fieldset aria-labelledby="t-werk" aria-describedby="e-werk">
       <div class="tiles">{options.werk.map((o) => <label class="tile"><input type="checkbox" name="werk" value={o} /><span>{o}</span></label>)}</div>
       <p class="field-error" id="e-werk" data-for="werk" hidden></p>
     </fieldset>
   </div>
 
   <div class="step">
-    <fieldset aria-describedby="e-budget">
-      <legend tabindex="-1">Wat is je budget ongeveer?</legend>
-      <p class="hint">Zo kunnen we met je meedenken. Je zit nergens aan vast.</p>
-      <div class="tiles">{options.budget.map((o) => <label class="tile"><input type="radio" name="budget" value={o} /><span>{o}</span></label>)}</div>
-      <p class="field-error" id="e-budget" data-for="budget" hidden></p>
-    </fieldset>
+    <h3 class="step-title" tabindex="-1">Vertel iets meer</h3>
+    <p class="hint">Een globale inschatting is genoeg. Weet je het niet? Sla het gerust over.</p>
+    {details.map((d) => (
+      <div data-detail={d.werk.join('|')} hidden>
+        {d.questions.map((q) => q.opts ? (
+          <fieldset>
+            <legend>{q.label}</legend>
+            <div class="tiles">{q.opts.map((o) => <label class="tile"><input type={q.multi ? 'checkbox' : 'radio'} name={q.name} value={o} /><span>{o}</span></label>)}</div>
+          </fieldset>
+        ) : <label class="field">{q.label}<textarea name={q.name} rows="3" maxlength="1500"></textarea></label>)}
+      </div>
+    ))}
   </div>
 
   <div class="step">
-    <fieldset aria-describedby="e-planning">
-      <legend tabindex="-1">Wanneer wil je starten?</legend>
-      <div class="tiles">{options.planning.map((o) => <label class="tile"><input type="radio" name="planning" value={o} /><span>{o}</span></label>)}</div>
-      <p class="field-error" id="e-planning" data-for="planning" hidden></p>
-    </fieldset>
+    <h3 class="step-title" tabindex="-1">Budget en planning</h3>
+    <p class="hint">Zo kunnen we je direct een passend voorstel doen. Je zit nergens aan vast.</p>
+    {([['budget', 'Wat is je budget ongeveer?', options.budget], ['planning', 'Wanneer wil je starten?', options.planning]] as const).map(([n, l, opts]) => (
+      <fieldset aria-describedby={`e-${n}`}>
+        <legend>{l}</legend>
+        <div class="tiles">{opts.map((o) => <label class="tile"><input type="radio" name={n} value={o} /><span>{o}</span></label>)}</div>
+        <p class="field-error" id={`e-${n}`} data-for={n} hidden></p>
+      </fieldset>
+    ))}
+    <label class="field">Nog iets dat we moeten weten? (optioneel)<textarea name="omschrijving" rows="3" maxlength={limits.text} aria-describedby="e-omschrijving"></textarea></label>
+    <p class="field-error" id="e-omschrijving" data-for="omschrijving" hidden></p>
+    <label class="field">Foto's van de huidige situatie (optioneel)<input type="file" name="fotos" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="h-fotos e-fotos" /></label>
+    <p class="hint" id="h-fotos">Maximaal {limits.files} foto's in JPG, PNG of WebP. We maken ze kleiner voordat ze worden verstuurd.</p>
+    <ul class="files" data-files aria-live="polite"></ul>
+    <p class="field-error" id="e-fotos" data-for="fotos" hidden></p>
   </div>
 
   <div class="step">
-    <fieldset>
-      <legend tabindex="-1">Wil je nog iets toevoegen?</legend>
-      <p class="hint">Deze stap is optioneel.</p>
-      <label class="field">Korte omschrijving<textarea name="omschrijving" rows="3" maxlength={limits.text} aria-describedby="e-omschrijving"></textarea></label>
-      <p class="field-error" id="e-omschrijving" data-for="omschrijving" hidden></p>
-      <label class="field">Foto's van de huidige situatie<input type="file" name="fotos" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="h-fotos e-fotos" /></label>
-      <p class="hint" id="h-fotos">Maximaal {limits.files} foto's in JPG, PNG of WebP. We maken ze kleiner voordat ze worden verstuurd.</p>
-      <ul class="files" data-files aria-live="polite"></ul>
-      <p class="field-error" id="e-fotos" data-for="fotos" hidden></p>
-    </fieldset>
-  </div>
-
-  <div class="step">
-    <fieldset>
-      <legend tabindex="-1">Hoe kunnen we je bereiken?</legend>
-      <p class="hint">We nemen contact met je op om een kosteloos bezoek te plannen.</p>
+    <h3 class="step-title" tabindex="-1" id="t-gegevens">Je gegevens</h3>
+    <p class="hint">We nemen contact met je op om een kosteloos bezoek te plannen.</p>
+    <fieldset aria-labelledby="t-gegevens">
       <div class="field-row">
         {contact.map((f) => (
           <div class:list={{ wide: f.n === 'naam' }}>
@@ -77,8 +82,8 @@ const contact: { n: string; l: string; t: 'text' | 'tel' | 'email'; a: astroHTML
 
   <p class="form-error" data-error hidden role="alert"></p>
   <div class="form-nav">
-    <button type="button" class="btn btn-line" data-prev hidden>Vorige</button>
-    <button type="button" class="btn" data-next>Volgende</button>
+    <button type="button" class="btn btn-line" data-prev hidden>← Vorige</button>
+    <button type="button" class="btn" data-next>Volgende →</button>
     <button type="submit" class="btn" data-submit hidden>Aanvraag versturen</button>
   </div>
 </form>
@@ -91,7 +96,7 @@ const contact: { n: string; l: string; t: 'text' | 'tel' | 'email'; a: astroHTML
     const $ = <T extends HTMLElement>(s: string) => form.querySelector<T>(s)!;
     const steps = [...form.querySelectorAll<HTMLElement>('.step')];
     const bars = [...form.querySelectorAll<HTMLElement>('.progress span')];
-    const perStep: (Field | 'fotos')[][] = [['werk'], ['budget'], ['planning'], ['omschrijving', 'fotos'], ['naam', 'telefoon', 'email', 'postcode', 'plaats', 'privacy']];
+    const perStep: (Field | 'fotos')[][] = [['werk'], [], ['budget', 'planning', 'omschrijving', 'fotos'], ['naam', 'postcode', 'huisnummer', 'straat', 'plaats', 'telefoon', 'email', 'privacy']];
     const prev = $<HTMLButtonElement>('[data-prev]'), next = $<HTMLButtonElement>('[data-next]'), submit = $<HTMLButtonElement>('[data-submit]');
     const err = $('[data-error]'), list = $('[data-files]'), picker = $<HTMLInputElement>('[name="fotos"]');
     const label = submit.textContent;
@@ -121,7 +126,8 @@ const contact: { n: string; l: string; t: 'text' | 'tel' | 'email'; a: astroHTML
       i = to; render(); if (i === last) loadTurnstile();
       const { top } = form.getBoundingClientRect();
       if (top < 0 || top > innerHeight / 2) form.scrollIntoView({ block: 'start' });
-      steps[i].querySelector<HTMLElement>('legend')?.focus({ preventScroll: true });
+      steps[i].scrollTop = 0;
+      steps[i].querySelector<HTMLElement>('.step-title')?.focus({ preventScroll: true });
     };
     const checkStep = (n: number) => show({ ...validate(new FormData(form)).errors, fotos: photoError || undefined }, perStep[n]);
 
@@ -163,19 +169,20 @@ const contact: { n: string; l: string; t: 'text' | 'tel' | 'email'; a: astroHTML
       })();
     });
 
+    // Step 2 only shows questions about the work chosen in step 1
+    const syncDetails = () => {
+      const chosen = new FormData(form).getAll('werk').map(String);
+      form.querySelectorAll<HTMLElement>('[data-detail]').forEach((d) => { d.hidden = !d.dataset.detail!.split('|').some((w) => chosen.includes(w)); });
+    };
     // Clear a message as soon as the field is right again
     form.addEventListener('change', (e) => {
       const n = (e.target as HTMLInputElement).name as Field;
+      if (n === 'werk') syncDetails();
       const box = form.querySelector<HTMLElement>(`[data-for="${n}"]`);
       if (n in validate(new FormData(form)).errors || !box || box.hidden || (n as string) === 'fotos') return;
       show({}, [n]);
     });
     next.addEventListener('click', async () => { await preparing; if (checkStep(i)) go(i + 1); });
-    // Budget and planning: a click or tap on an answer goes straight to the next step. The arrow keys only select (detail is 0).
-    form.addEventListener('click', (e) => {
-      const el = e.target as HTMLInputElement, from = i;
-      if (el.type === 'radio' && e.detail > 0) setTimeout(() => { if (i === from) next.click(); }, 220);
-    });
     prev.addEventListener('click', () => go(i - 1));
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -194,6 +201,6 @@ const contact: { n: string; l: string; t: 'text' | 'tel' | 'email'; a: astroHTML
       if (widget) api()?.reset(widget);
       submit.disabled = false; submit.textContent = label;
     });
-    render();
+    syncDetails(); render();
   }
 </script>

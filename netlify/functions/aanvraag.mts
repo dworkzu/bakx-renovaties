@@ -21,7 +21,7 @@ export default async (req: Request, context?: { ip?: string }): Promise<Response
   try { form = await req.formData(); } catch { return fail(400, 'De aanvraag is niet goed aangekomen. Probeer het opnieuw.'); }
   if (form.get('website')) return json(200, { ok: true }); // honeypot: let the bot think it worked
 
-  const { data, errors } = validate(form);
+  const { data, answers, errors } = validate(form);
   const files = form.getAll('fotos').filter((f): f is File => typeof f !== 'string' && f.size > 0);
   const attachments: { filename: string; content: string }[] = [];
   if (files.length > limits.files) errors.fotos = `Voeg maximaal ${limits.files} foto's toe.`;
@@ -49,9 +49,10 @@ export default async (req: Request, context?: { ip?: string }): Promise<Response
       body: JSON.stringify({
         from, to: [to], reply_to: data.email, subject: `Nieuwe aanvraag: ${data.naam}, ${data.plaats}`, attachments,
         text: [
-          `Werk: ${data.werk.join(', ')}`, `Budget: ${data.budget}`, `Planning: ${data.planning}`, '',
-          `Naam: ${data.naam}`, `Telefoon: ${data.telefoon}`, `E-mail: ${data.email}`, `Postcode en plaats: ${data.postcode} ${data.plaats}`, '',
-          `Omschrijving:\n${data.omschrijving || '(niet ingevuld)'}`, '', `Foto's: ${attachments.length}`,
+          `Werk: ${data.werk.join(', ')}`, ...answers.map((a) => `${a.label.replace(/[?:]$/, '')}: ${a.value}`), '',
+          `Budget: ${data.budget}`, `Planning: ${data.planning}`, '',
+          `Naam: ${data.naam}`, `Telefoon: ${data.telefoon}`, `E-mail: ${data.email}`, `Adres: ${data.straat} ${data.huisnummer}, ${data.postcode} ${data.plaats}`, '',
+          `Opmerkingen:\n${data.omschrijving || '(niet ingevuld)'}`, '', `Foto's: ${attachments.length}`,
         ].join('\n'),
       }),
     });

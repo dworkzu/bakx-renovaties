@@ -26,7 +26,7 @@ export const site = {
 
   nav: [
     { label: 'Renovatie', href: '/renovatie/' },
-    { label: 'Tuinen', href: '/tuinaanleg/' },
+    { label: 'Tuinaanleg', href: '/tuinaanleg/' },
     { label: 'Maatwerk in hout', href: '/timmerwerk/' },
     { label: 'Projecten', href: '/projecten/' },
     { label: 'Werkwijze', href: '/werkwijze/' },

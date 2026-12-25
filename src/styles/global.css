@@ -191,9 +191,10 @@ section { padding: clamp(4.5rem, 10vw, 8.5rem) 0; }
 .progress span.on { background: var(--deep); }
 .progress-label { font-size: .76rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin: -1rem 0 1.75rem; }
 .quote fieldset { border: 0; padding: 0; margin: 0 0 2rem; min-width: 0; }
-.quote legend { font-family: var(--serif); font-weight: 300; font-size: clamp(1.6rem, 3vw, 2.1rem); color: var(--deep); margin-bottom: .4rem; padding: 0; line-height: 1.2; }
+.quote legend { font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; margin-bottom: .75rem; padding: 0; color: var(--ink); }
 .quote .hint { color: var(--muted); font-size: .95rem; margin: 0 0 1.25rem; }
-.quote h3 { font-family: var(--sans); font-size: .78rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; margin: 1.75rem 0 .75rem; color: var(--ink); }
+.quote .step-title { font-family: var(--serif); font-weight: 300; font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.2; letter-spacing: -.015em; text-transform: none; color: var(--deep); margin: 0 0 .4rem; }
+.step-title:focus { outline: none; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .6rem; }
 .tile { position: relative; }
 .tile input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
@@ -216,7 +217,6 @@ section { padding: clamp(4.5rem, 10vw, 8.5rem) 0; }
 .field-error { color: #9b2c2c; font-weight: 600; font-size: .92rem; margin: -.4rem 0 1rem; }
 .tiles + .field-error { margin-top: .75rem; }
 .quote [aria-invalid='true'] { border-color: #9b2c2c; }
-.quote legend:focus { outline: none; }
 .field-row .wide { grid-column: 1 / -1; }
 .field input[type='file'] { padding: .7rem; }
 .files { list-style: none; padding: 0; margin: 0; font-size: .95rem; color: var(--muted); overflow-wrap: anywhere; }
@@ -277,6 +277,15 @@ picture.block img { width: 100%; }
 @media (max-width: 560px) { .mosaic { grid-template-columns: 1fr; } .mosaic .tile-card.wide { grid-column: auto; aspect-ratio: 4 / 3; } }
 .small-project img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 .split-photo img { aspect-ratio: 4 / 3; object-fit: cover; }
+
+.monogram-split { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.monogram-split .mark { width: 100%; max-width: 22rem; opacity: .07; margin: 0 auto; }
+@media (max-width: 860px) { .monogram-split { grid-template-columns: 1fr; } .monogram-split .mark { max-width: 9rem; } }
+.hero-facts { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid rgba(255,255,255,.18); margin-top: 3rem; }
+.hero-facts div { flex: 1 1 12rem; padding: 1.25rem 1.5rem 0 0; font-size: .9rem; color: rgba(255,255,255,.75); }
+.hero-facts strong { display: block; font-family: var(--serif); font-weight: 300; font-size: 1.35rem; color: #fff; }
+.page-hero { min-height: auto; }
+.page-hero .hero-content { padding-top: clamp(5rem, 10vw, 8rem); }
 
 /* Sand footer with contour pattern */
 .site-footer { background: #dcc59a url('/images/topo.svg') center / 1200px auto repeat; color: #3a3326; }

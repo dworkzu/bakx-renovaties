@@ -8,14 +8,14 @@ Home, Tuinaanleg (+ Terrassen en bestrating, Overkappingen en schuttingen, Gazon
 Design: Fraunces serif headings + Manrope body, sharp buttons, full-screen hero.
 
 ## Homepage
-Hero image, Binnen/Buiten, projects, way of working, Matthijs and guarantee, request form. The hero, Binnen and Buiten images are a mood image, not Bakx's work: keep the "Sfeerimpressie" label (see `public/images/home/CREDITS.md`).
+Design of the demo PDF of 13 December 2026, chosen by Dino on 25 December, with the request form on the right of the opening screen. The opening photo is stock, not Bakx's work: keep the "Voorbeeldfoto" label (see `public/images/home/CREDITS.md`).
 The earlier 3D scroll story is complete in commit `64dbf5d`.
 
 ## Projects and photos
 Projects are in `src/data/projects.ts`, also before and after pairs. Make the photo files with `python3 scripts/photos.py project SLUG FOLDER` (removes GPS and other metadata). Real photos only.
 
 ## Request form
-4 steps: work, budget and planning, photos, contact details. `src/lib/aanvraag.ts` holds the rules, used in the browser and on the server. `netlify/functions/aanvraag.mts` checks everything again (origin, fields, photo type and size, honeypot, Turnstile, 5 requests per minute per visitor) and emails the request with Resend. Nothing is stored on the site.
+4 steps: work, questions about that work, budget and planning (optional text and photos), contact details. `src/lib/aanvraag.ts` holds the rules, used in the browser and on the server. `netlify/functions/aanvraag.mts` checks everything again (origin, fields, photo type and size, honeypot, Turnstile, 5 requests per minute per visitor) and emails the request with Resend. Nothing is stored on the site.
 It only works after the variables from `.env.example` are set in Netlify. Without them the form says that sending is not possible. Test: `npm test`.
 
 ## Styles
