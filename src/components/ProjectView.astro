@@ -15,7 +15,6 @@ const extra = full ? rest : rest.slice(0, 1);
       {p.place && <p class="text-muted">{p.place}</p>}
       <p class="max-w-lg text-muted">{p.text}</p>
       <slot />
-      {p.edited && <p class="text-sm text-muted">Foto's bewerkt: spullen weggehaald en kleuren bijgewerkt.</p>}
     </div>
     {extra.map((f) => <Picture dir={dir} name={f.name} widths={widthsOf(f)} ratio={f.ratio} alt={f.alt} sizes="(max-width: 768px) 100vw, 544px" class="reveal block" />)}
   </div>

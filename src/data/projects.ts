@@ -1,6 +1,7 @@
 /**
  * Real Bakx projects only, with permission from the homeowner. No stock photos, no generated images.
- * Photos: `python3 scripts/photos.py project SLUG FOLDER` prints each photo's name and ratio.
+ * Photos: only crop them and correct the light. No retouching and no AI enlargement (client's choice, 25 December 2026).
+ * `python3 scripts/photos.py project SLUG FOLDER` prints each photo's name and ratio.
  * Before and after: photograph both from the same spot if possible and add them to `pairs`.
  */
 /** `max`: width of the largest file, only when it is smaller than 1600 px */
@@ -19,20 +20,18 @@ export interface Project {
   featured?: boolean;
   /** One photo only: shown small at the bottom of the projects page */
   small?: boolean;
-  /** Photos were retouched: shows a note */
-  edited?: boolean;
 }
 
 // TODO from client, for every project: town, permission from the homeowner, and what exactly Bakx did.
 // The texts only describe what the photos show. No clear before and after pairs were in the first set of photos.
 export const projects: Project[] = [
   {
-    slug: 'tuin-met-zwembad', title: 'Tuin met zwembad', tag: 'Tuinen', featured: true, edited: true,
+    slug: 'tuin-met-zwembad', title: 'Tuin met zwembad', tag: 'Tuinen', featured: true,
     text: 'Een verhoogd zwembad met vlonder, een terras in lichte tegels en een ruim gazon, bij een huis met rieten kap.',
     photos: [
-      { name: 'overzicht', ratio: 1.5, alt: 'Gazon, terras met eettafel en zwembad achter een huis met rieten kap' },
-      { name: 'zwembad', ratio: 0.801, alt: 'Zwembad met houten vlonder en volwassen bomen' },
-      { name: 'huis', ratio: 0.8, alt: 'Glazen achtergevel met eettafel op het terras' },
+      { name: 'overzicht', ratio: 1.5, max: 1200, alt: 'Gazon, terras met eettafel en zwembad achter een huis met rieten kap' },
+      { name: 'zwembad', ratio: 0.8, max: 1200, alt: 'Zwembad met houten vlonder en volwassen bomen' },
+      { name: 'gazon', ratio: 0.8, max: 1200, alt: 'Ruim gazon met een strakke rand langs het grind en het zwembad op de achtergrond' },
       { name: 'terras', ratio: 0.815, max: 1200, alt: 'Terras in grote grijze tegels met een lange eettafel, uitkijkend op het gazon' },
       { name: 'grindpad', ratio: 0.852, max: 1200, alt: 'Slingerend pad van licht grind tussen de borders' },
     ],
