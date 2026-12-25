@@ -19,8 +19,6 @@ const r = (name: string, opts: string[]) => opts.map((o) => ({ name, o }));
   <div class="progress js-only" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
   <p class="progress-label js-only" aria-live="polite">Stap <span data-step-num>1</span> van 4</p>
 
-  <p class="from-cfg" data-from-cfg hidden>Je keuzes uit de configurator staan al ingevuld. Je kunt alles nog aanpassen.</p>
-
   <!-- STEP 1 -->
   <fieldset class="step active" data-step="1">
     <legend>Waar kunnen we je mee helpen?</legend>
@@ -122,7 +120,6 @@ const r = (name: string, opts: string[]) => opts.map((o) => ({ name, o }));
 </form>
 
 <script>
-  import { HANDOFF_KEY } from '../configurator/options';
   const form = document.getElementById('quote') as HTMLFormElement | null;
   if (form) {
     document.documentElement.classList.add('js');
@@ -179,16 +176,6 @@ const r = (name: string, opts: string[]) => opts.map((o) => ({ name, o }));
     next.addEventListener('click', () => { if (validate()) go(i + 1); });
     prev.addEventListener('click', () => go(i - 1));
     form.addEventListener('submit', (e) => { if (!validate()) e.preventDefault(); else submit.disabled = true; });
-    // Choices made in the configurator on the homepage (kept in this browser tab only)
-    try {
-      const saved = JSON.parse(sessionStorage.getItem(HANDOFF_KEY) ?? 'null') as { werk: string[]; tekst: string } | null;
-      const notes = form.querySelector<HTMLTextAreaElement>('textarea[name="opmerkingen"]');
-      if (saved && Array.isArray(saved.werk) && notes && !notes.value) {
-        werk.forEach((w) => { if (saved.werk.includes(w.value)) w.checked = true; });
-        notes.value = String(saved.tekst).slice(0, 1500); notes.rows = 8;
-        form.querySelector<HTMLElement>('[data-from-cfg]')!.hidden = false;
-      }
-    } catch { /* storage blocked */ }
     syncDetails(); render();
   }
 </script>

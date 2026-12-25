@@ -1,0 +1,58 @@
+/* Homepage: one photo, large type, a lot of space. Gold only in small lines. */
+.h-hero { position: relative; isolation: isolate; min-height: max(100svh, 38rem); display: flex; align-items: flex-end; padding: 0; background: #1b2a1c; color: #fff; overflow: hidden; }
+.h-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; z-index: -2; animation: h-settle 2.6s cubic-bezier(.2, .7, .2, 1) both; }
+.h-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(9, 18, 14, .5) 0, rgba(9, 18, 14, 0) 9rem), linear-gradient(0deg, rgba(9, 18, 14, .88) 0%, rgba(9, 18, 14, .7) 30%, rgba(9, 18, 14, 0) 60%); }
+@keyframes h-settle { from { transform: scale(1.05); } to { transform: none; } }
+.h-hero-copy { width: 100%; padding-bottom: clamp(2.25rem, 5vw, 4rem); }
+.h-hero h1 { color: #fff; font-size: clamp(2.35rem, 4.7vw, 5rem); line-height: 1.06; letter-spacing: -.025em; margin: 0; text-wrap: balance; }
+.h-hero h1 span { display: block; }
+.h-hero-foot { display: flex; justify-content: space-between; align-items: center; gap: 2rem 4rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); padding-top: clamp(1.25rem, 2vw, 1.75rem); border-top: 1px solid rgba(255, 255, 255, .3); }
+.h-hero-foot p { margin: 0; max-width: 34rem; font-size: 1.125rem; line-height: 1.6; }
+.h-btn-light { flex: none; background: #fff; border-color: #fff; color: var(--deep); }
+.h-btn-light:hover { background: var(--cream); }
+
+.h-intro { padding-bottom: clamp(3rem, 7vw, 6rem); }
+.h-statement { font-family: var(--serif); font-weight: 300; font-size: clamp(1.7rem, 3.5vw, 3.1rem); line-height: 1.28; letter-spacing: -.015em; color: var(--deep); max-width: 24em; margin: 0; text-wrap: pretty; }
+
+.h-duo { padding-top: 0; }
+.h-duo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 5vw, 5rem); }
+.h-duo article:nth-child(2) { margin-top: clamp(0rem, 10vw, 9rem); }
+.h-duo picture { display: block; overflow: hidden; }
+.h-duo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+.h-duo a:hover img { transform: scale(1.03); }
+.h-duo h2 { margin: 1.75rem 0 .6rem; }
+.h-duo p { color: var(--muted); max-width: 26rem; margin-bottom: 1.5rem; }
+
+.h-detail { padding: 0; }
+.h-detail img { width: 100%; height: clamp(18rem, 62vh, 44rem); object-fit: cover; object-position: 60% 50%; }
+.h-detail-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem clamp(1.5rem, 5vw, 5rem); padding-top: clamp(3.5rem, 7vw, 6.5rem); padding-bottom: clamp(4.5rem, 9vw, 8rem); }
+.h-detail-copy h2 { max-width: 12em; margin: 0; }
+.h-detail-copy p { color: var(--muted); max-width: 34rem; }
+
+.h-steps { background: var(--cream); }
+.h-steps ol { list-style: none; margin: clamp(2rem, 4vw, 3.5rem) 0 0; padding: 0; }
+.h-steps li { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem clamp(1.5rem, 5vw, 5rem); align-items: baseline; padding: clamp(1.4rem, 2.4vw, 2rem) 0; border-top: 1px solid #cdbf9f; }
+.h-steps li:last-child { border-bottom: 1px solid #cdbf9f; }
+.h-steps h3, .h-steps p { margin: 0; }
+.h-steps p { max-width: 34rem; color: #4c544f; }
+
+.h-form { background: var(--deep); color: #c9d3cc; scroll-margin-top: 4rem; }
+.h-form-grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+.h-form-copy h2 { color: #fff; }
+.h-contact { display: grid; gap: .35rem; justify-items: start; }
+.h-contact a { color: #fff; font-family: var(--serif); font-size: 1.4rem; font-weight: 300; text-decoration-color: var(--sand); overflow-wrap: anywhere; }
+.h-form .quote { width: 100%; max-width: none; margin: 0; border: 0; color: var(--ink); }
+.h-note { font-size: .85rem; color: var(--muted); margin-top: 0; margin-bottom: 0; padding-top: 1rem; padding-bottom: 1rem; }
+
+@media (max-width: 860px) {
+  .h-detail-copy, .h-form-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .h-hero img { object-position: 50% 100%; }
+  .h-hero::after { background: linear-gradient(180deg, rgba(9, 18, 14, .5) 0, rgba(9, 18, 14, 0) 8rem), linear-gradient(0deg, rgba(9, 18, 14, .9) 0%, rgba(9, 18, 14, .72) 48%, rgba(9, 18, 14, 0) 72%); }
+  .h-hero-foot { display: grid; justify-items: stretch; }
+  .h-hero-foot .btn { justify-content: center; }
+  .h-duo-grid, .h-steps li { grid-template-columns: 1fr; }
+  .h-duo-grid { gap: 3.5rem; }
+  .h-duo article:nth-child(2) { margin-top: 0; }
+}

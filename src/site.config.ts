@@ -5,7 +5,7 @@ export const site = {
   locale: 'nl_NL',
   lang: 'nl',
   description:
-    'Renovatie binnen én buiten in Noord-Brabant: van badkamer en maatwerk in hout tot complete tuin. Stel je huis en tuin samen en zie het verschil.',
+    'Renovatie binnen én buiten in Noord-Brabant: van badkamer en maatwerk in hout tot complete tuin. Kosteloos bezoek op locatie en een uitgewerkte offerte.',
   defaultOgImage: '/images/og-default.jpg',
 
   business: {

@@ -1,0 +1,14 @@
+---
+/** Homepage photos, made by scripts/home-photos.py (AVIF with WebP fallback). `portrait` is used on tall, narrow screens. */
+interface Props { name: string; widths: [number, number]; ratio: number; alt: string; sizes?: string; eager?: boolean; portrait?: { name: string; widths: [number, number] }; }
+const { name, widths, ratio, alt, sizes = '100vw', eager = false, portrait } = Astro.props;
+const set = (n: string, ws: number[], ext: string) => ws.map((w) => `/images/home/${n}-${w}.${ext} ${w}w`).join(', ');
+const tall = '(max-width: 860px) and (orientation: portrait)';
+const big = Math.max(...widths);
+---
+<picture>
+  {portrait && ['avif', 'webp'].map((e) => <source media={tall} type={`image/${e}`} srcset={set(portrait.name, portrait.widths, e)} sizes={sizes} />)}
+  <source type="image/avif" srcset={set(name, widths, 'avif')} sizes={sizes} />
+  <img src={`/images/home/${name}-${big}.webp`} srcset={set(name, widths, 'webp')} sizes={sizes} alt={alt}
+    width={big} height={Math.round(big / ratio)} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : 'auto'} />
+</picture>

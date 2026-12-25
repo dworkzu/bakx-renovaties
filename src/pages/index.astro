@@ -1,92 +1,82 @@
 ---
 import Base from '../layouts/Base.astro';
-import CtaBand from '../components/CtaBand.astro';
-import Img from '../components/Img.astro';
-import Configurator from '../components/Configurator.astro';
-// NOTE: photos in /images/voorbeeld are Unsplash stock for the design preview only. Replace with Bakx's own work before go-live.
-const projects = [
-  { img: 'p1', w: [1400, 800], wide: true, tag: 'Tuinen', t: 'Villatuin met zwembad', m: 'Voorbeeldfoto' },
-  { img: 'p2', w: [1000, 700], wide: false, tag: 'Overkapping', t: 'Buitenkamer met haard', m: 'Voorbeeldfoto' },
-  { img: 'p3', w: [1000, 700], wide: false, tag: 'Tuinen', t: 'Wellnesstuin met vlonder', m: 'Voorbeeldfoto' },
-  { img: 'p4', w: [1400, 800], wide: true, tag: 'Overkapping', t: 'Pergola met buitenkeuken', m: 'Voorbeeldfoto' },
-  { img: 'p5', w: [1400, 800], wide: true, tag: 'Tuinen', t: 'Moderne tuin met natuursteen', m: 'Voorbeeldfoto' },
-  { img: 'p6', w: [1000, 700], wide: false, tag: 'Bestrating', t: 'Daktuin met paden', m: 'Voorbeeldfoto' },
-];
+import HomePicture from '../components/HomePicture.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { site } from '../site.config';
+import '../styles/home.css';
+// NOTE: all photos on this page are one Unsplash photo (see public/images/home/CREDITS.md), used as mood images.
+// It is not Bakx's work. Replace it with a real project before go-live, and add a projects section once there are photos.
+const b = site.business;
 ---
 <Base overlay>
-  <Configurator />
-
-  <section>
-    <div class="container">
-      <div class="section-head">
-        <h2>Eén team voor <em>je hele huis</em></h2>
-        <p class="lead">Van een nieuwe badkamer tot een complete renovatie met tuin. Je hebt één vast aanspreekpunt en één planning.</p>
-      </div>
-      <div class="values">
-        <div><h3>Binnen</h3><p>Badkamer en toilet, stucwerk, schilderwerk en maatwerk in hout.</p><a class="link-arrow" href="/renovatie/">Bekijk renovatie</a></div>
-        <div><h3>Buiten</h3><p>Terras, gazon en groen, overkapping, schutting en verlichting.</p><a class="link-arrow" href="/tuinaanleg/">Bekijk tuinen</a></div>
-        <div><h3>Complete renovatie</h3><p>Huis en tuin in één traject, op elkaar afgestemd van plan tot oplevering.</p><a class="link-arrow" href="/offerte-aanvragen/">Bespreek je plannen</a></div>
+  <section class="h-hero">
+    <HomePicture name="hero" widths={[2400, 1600]} ratio={1.5} portrait={{ name: 'hero-staand', widths: [1080, 720] }}
+      alt="Moderne villa met glazen puien, houten overstek, terras, zwembad en gazon" eager />
+    <div class="container h-hero-copy">
+      <h1><span>Een huis verdient aandacht.</span> <span>Wij weten wat het nodig heeft.</span></h1>
+      <div class="h-hero-foot">
+        <p>Van een kleine verandering tot een complete metamorfose. Bakx brengt ideeën tot leven, binnen én buiten.</p>
+        <a class="btn h-btn-light" href="#kennismaking">Plan een kennismaking</a>
       </div>
     </div>
   </section>
 
-  <section class="bg-cream">
-    <div class="container split">
+  <section class="h-intro">
+    <div class="container">
+      <p class="h-statement">Een nieuwe badkamer, een terras dat klopt met het huis, of alles tegelijk. Wij renoveren woning en tuin als één geheel, met één team en één vast aanspreekpunt.</p>
+    </div>
+  </section>
+
+  <section class="h-duo">
+    <div class="container h-duo-grid">
+      <article>
+        <a href="/renovatie/" tabindex="-1" aria-hidden="true"><HomePicture name="binnen" widths={[1100, 640]} ratio={0.8} alt="" sizes="(max-width: 760px) 100vw, 46vw" /></a>
+        <h2>Binnen</h2>
+        <p>Badkamer en toilet, stucwerk, schilderwerk en maatwerk in hout.</p>
+        <a class="link-arrow" href="/renovatie/">Bekijk renovatie</a>
+      </article>
+      <article>
+        <a href="/tuinaanleg/" tabindex="-1" aria-hidden="true"><HomePicture name="buiten" widths={[1100, 640]} ratio={0.8} alt="" sizes="(max-width: 760px) 100vw, 46vw" /></a>
+        <h2>Buiten</h2>
+        <p>Terras, gazon en groen, overkapping, schutting en verlichting.</p>
+        <a class="link-arrow" href="/tuinaanleg/">Bekijk tuinen</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="h-detail">
+    <HomePicture name="detail" widths={[2400, 1200]} ratio={2.333} alt="Houten plafond onder een groot overstek met stalen kolom" />
+    <div class="container h-detail-copy">
+      <h2>Eerst goed kijken, dan pas bouwen</h2>
       <div>
-        <h2>Eerst goed kijken, <em>dan pas bouwen</em></h2>
-        <p>Elk huis vraagt om iets anders. Daarom komen we langs, luisteren we naar je plannen en kijken we wat er nodig is. Daarna krijg je een offerte die per onderdeel is uitgewerkt.</p>
-        <p>We werken met een vast team van vakmensen. Je weet dus wie er bij je thuis aan het werk is, binnen en buiten.</p>
-        <div class="btn-row"><a class="btn" href="/werkwijze/">Bekijk onze werkwijze</a></div>
+        <p>Elk huis vraagt om iets anders. Daarom komen we langs, luisteren we naar je plannen en kijken we wat er nodig is. Pas daarna maken we een offerte, uitgewerkt per onderdeel.</p>
+        <p>Je weet wie er bij je thuis aan het werk is. En de werkplek blijft netjes, ook halverwege.</p>
       </div>
-      <Img name="split" widths={[1200, 800]} alt="Strak aangelegd terras met hagen en natuurstenen muur" sizes="(max-width: 860px) 100vw, 55vw" />
     </div>
   </section>
 
-  <section class="bg-deep">
+  <section class="h-steps">
     <div class="container">
-      <div class="center-copy">
-        <span class="eyebrow">Vakkundig gebouwd, lang genieten</span>
-        <h2>Efficiënt, professioneel en <em>tot in detail</em> uitgevoerd</h2>
-        <p>Of het nu gaat om een badkamer, een overkapping of een complete renovatie: alles wordt uitgevoerd volgens afspraak. Met oog voor je omgeving, je privacy en een nette werkplek, ook tijdens de bouw.</p>
-      </div>
-      <div class="pillars">
-        <div><span class="tick" aria-hidden="true">✓</span><h3>Eén vast aanspreekpunt</h3><p>Van stucwerk tot terras: wij coördineren het traject en zorgen dat alles op elkaar aansluit.</p></div>
-        <div><span class="tick" aria-hidden="true">✓</span><h3>Vakmanschap</h3><p>Goede materialen en een stevige basis, voor werk dat jaren meegaat.</p></div>
-        <div><span class="tick" aria-hidden="true">✓</span><h3>Netjes werken</h3><p>We houden de werkplek schoon en overzichtelijk, zodat je thuis prettig blijft.</p></div>
-      </div>
+      <h2>Zo werken we</h2>
+      <ol>
+        <li><h3>Kennismaking</h3><p>Bel ons of vul het formulier in. We nemen contact met je op om af te spreken.</p></li>
+        <li><h3>Bezoek op locatie</h3><p>Kosteloos en vrijblijvend. We bespreken je wensen, stijl en budget.</p></li>
+        <li><h3>Uitgewerkte offerte</h3><p>Binnen 3 werkdagen na het bezoek, met materialen en planning.</p></li>
+        <li><h3>Uitvoering en oplevering</h3><p>We lopen het werk samen na. Je krijgt 2 jaar garantie op het uitgevoerde werk.</p></li>
+      </ol>
     </div>
   </section>
 
-  <section>
-    <div class="container">
-      <div class="section-head center">
-        <h2>Inspiratie <em>voor buiten</em></h2>
-        <p class="lead">Voorbeeldfoto's van stijlen en materialen. Foto's van ons eigen werk volgen.</p>
+  <section class="h-form" id="kennismaking">
+    <div class="container h-form-grid">
+      <div class="h-form-copy">
+        <h2>Vertel ons over je plannen</h2>
+        <p>Vier korte stappen, ongeveer 2 minuten. Je zit nergens aan vast.</p>
+        <p>Liever direct contact?</p>
+        <p class="h-contact"><a href={`tel:${b.phoneHref}`}>{b.phone}</a><a href={`mailto:${b.email}`}>{b.email}</a></p>
       </div>
-      <div class="mosaic">
-        {projects.map((p) => (
-          <a class:list={['tile-card', { wide: p.wide }]} href="/projecten/">
-            <Img name={p.img} widths={p.w} alt={p.t} sizes={p.wide ? '(max-width: 860px) 100vw, 66vw' : '(max-width: 860px) 50vw, 33vw'} />
-            <div class="tile-meta"><span class="badge">{p.tag}</span><h3>{p.t}</h3><p>{p.m}</p></div>
-          </a>
-        ))}
-      </div>
-      <div class="btn-row btn-row-center"><a class="btn btn-line" href="/projecten/">Bekijk projecten</a></div>
+      <QuoteForm />
     </div>
   </section>
-
-  <section class="bg-cream">
-    <div class="container monogram-split">
-      <img class="mark" src="/brand/mark.svg" alt="" width="300" height="350" loading="lazy" />
-      <div>
-        <span class="eyebrow">Zo realiseren we jouw wensen</span>
-        <h2>Duidelijkheid in elk detail, <em>van offerte tot oplevering</em></h2>
-        <p>Je weet bij ons precies waar je aan toe bent. Na een kosteloos bezoek op locatie ontvang je binnen 3 werkdagen een uitgewerkte offerte met planning. Tijdens de uitvoering houden we je op de hoogte, zodat je weet wat er gebeurt.</p>
-        <p>We voeren het werk uit zoals we het samen hebben besproken. Met vakmanschap dat je niet alleen ziet, maar ook merkt.</p>
-        <div class="btn-row"><a class="btn" href="/offerte-aanvragen/">Plan een kennismaking</a></div>
-      </div>
-    </div>
-  </section>
-
-  <CtaBand />
+  <p class="h-note container">De foto's op deze pagina zijn sfeerbeelden.</p>
 </Base>

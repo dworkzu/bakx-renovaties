@@ -289,8 +289,5 @@ section { padding: clamp(4.5rem, 10vw, 8.5rem) 0; }
 .bg-deep h1 em, .bg-deep h2 em, .bg-deep h3 em, .bg-deep .statement em { color: var(--sand); }
 @media (max-width: 520px) { .form-nav .btn { padding: 1rem 1.1rem; letter-spacing: .1em; } .form-nav [data-prev] { flex: none; } .form-nav [data-next], .form-nav [data-submit] { flex: 1 1 0; min-width: 0; white-space: normal; text-align: center; justify-content: center; } }
 
-.from-cfg { background: var(--cream); border-left: 3px solid var(--sand); padding: .9rem 1.1rem; font-size: .95rem; margin: 0 0 1.75rem; }
 .values .link-arrow { display: inline-block; margin-top: 1.25rem; }
-@media (min-width: 1181px) and (max-width: 1320px) { .header-inner { gap: 1.5rem; } .nav-desktop ul { gap: 1.35rem; } .nav-desktop a { letter-spacing: .1em; } }
-/* Sections below the first screen are laid out when they come near */
-main > section:not(:first-child), .site-footer { content-visibility: auto; contain-intrinsic-size: auto 48rem; }
+@media (min-width: 1181px) and (max-width: 1500px) { .header-inner { gap: 1.5rem; } .nav-desktop ul { gap: 1.35rem; } .nav-desktop a { letter-spacing: .1em; } }
