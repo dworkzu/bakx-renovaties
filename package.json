@@ -24,5 +24,10 @@
     "@lhci/cli": "^0.17.0",
     "@types/three": "^0.186.0",
     "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2"
   }
 }
