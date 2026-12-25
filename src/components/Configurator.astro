@@ -30,7 +30,7 @@ import '../styles/configurator.css';
     </div>
     <p class="cfg-status" data-status role="status"></p>
 
-    <div class="cfg-tools" data-tools>
+    <div class="cfg-tools" data-tools inert>
       <div class="cfg-seg" role="group" aria-label="Weergave">
         <button type="button" data-view="buiten" aria-pressed="true">Buiten</button><button type="button" data-view="binnen" aria-pressed="false">Binnen</button>
       </div>
@@ -42,7 +42,7 @@ import '../styles/configurator.css';
       <button type="button" class="cfg-handle" data-handle role="slider" aria-label="Schuif tussen nu en straks" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50"><span aria-hidden="true">‹ ›</span></button>
     </div>
 
-    <div class="cfg-panel" data-panel>
+    <div class="cfg-panel" data-panel inert>
       <h2 class="cfg-title">Nu <em>jouw huis</em></h2>
       <label class="cfg-range"><span>Oud</span><input type="range" min="0" max={order.length} step="1" value={order.length} data-range aria-label="Van oud naar nieuw" /><span>Nieuw</span></label>
       <fieldset class="cfg-styles">
@@ -54,7 +54,7 @@ import '../styles/configurator.css';
         <div class="cfg-cats">
           {zones.map((z) => (
             <div role="group" aria-label={z.label}><span class="cfg-zone">{z.label}</span>
-              {categories.filter((c) => c.zone === z.id).map((c) => <button type="button" data-cat={c.id} aria-pressed="false">{c.label}</button>)}
+              {categories.filter((c) => c.zone === z.id).map((c) => <button type="button" class="is-new" data-cat={c.id} aria-pressed="false">{c.label}</button>)}
             </div>
           ))}
         </div>
@@ -62,7 +62,7 @@ import '../styles/configurator.css';
           <fieldset class="cfg-options" data-options={c.id} hidden>
             <legend>{c.label}</legend>
             <div>{c.options.map((o, i) => (
-              <label><input type="radio" name={`cfg-${c.id}`} value={i} checked={i === 0} />
+              <label><input type="radio" name={`cfg-${c.id}`} value={i} checked={i === styles[0].state[c.id]} />
                 <span><svg viewBox="0 0 48 32" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="48" height="32" fill={o.swatch[0]} /><path d="M48 0v32H16z" fill={o.swatch[1]} /></svg>{o.label}</span></label>
             ))}</div>
           </fieldset>

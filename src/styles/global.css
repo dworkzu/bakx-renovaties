@@ -292,3 +292,5 @@ section { padding: clamp(4.5rem, 10vw, 8.5rem) 0; }
 .from-cfg { background: var(--cream); border-left: 3px solid var(--sand); padding: .9rem 1.1rem; font-size: .95rem; margin: 0 0 1.75rem; }
 .values .link-arrow { display: inline-block; margin-top: 1.25rem; }
 @media (min-width: 1181px) and (max-width: 1320px) { .header-inner { gap: 1.5rem; } .nav-desktop ul { gap: 1.35rem; } .nav-desktop a { letter-spacing: .1em; } }
+/* Sections below the first screen are laid out when they come near */
+main > section:not(:first-child), .site-footer { content-visibility: auto; contain-intrinsic-size: auto 48rem; }

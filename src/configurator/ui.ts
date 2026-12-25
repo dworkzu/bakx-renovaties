@@ -79,7 +79,6 @@ if (root) {
   const to = (s: number) => scrollTo({ top: root.offsetTop + s * stage.offsetHeight + 1 });
   navEls.forEach((b) => b.addEventListener('click', () => to(+b.dataset.to! + (+b.dataset.to! > 0 && +b.dataset.to! < chapters.length ? 0.3 : 0))));
   $('[data-skip]').addEventListener('click', (e) => { e.preventDefault(); to(chapters.length + 0.15); });
-  panel.inert = tools.inert = true;
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', () => { onScroll(); if (mode === 'free') viewer?.resize(cover()); });
 
@@ -129,5 +128,7 @@ if (root) {
   handle.addEventListener('pointerdown', (e) => { handle.setPointerCapture(e.pointerId); e.preventDefault(); handle.focus(); });
   handle.addEventListener('pointermove', (e) => { if (!handle.hasPointerCapture(e.pointerId)) return; const r = stage.getBoundingClientRect(); setCut((e.clientX - r.left) / r.width); });
   handle.addEventListener('keydown', (e) => { const d = { ArrowLeft: -0.05, ArrowDown: -0.05, ArrowRight: 0.05, ArrowUp: 0.05 }[e.key]; if (d) { e.preventDefault(); setCut(cut + d); } });
-  save(); render(); onScroll(); if (location.hash === '#samenstellen') to(chapters.length + 0.15);
+  // The HTML already shows the start state; only catch up when the browser restores a scroll position or form values
+  addEventListener('pageshow', () => setTimeout(() => { if (scrollY > 0) { onScroll(); render(); } save(); }, 0), { once: true });
+  if (location.hash === '#samenstellen') to(chapters.length + 0.15);
 }
