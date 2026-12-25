@@ -5,13 +5,13 @@ import { koppen, type Kop } from '../data/koppen';
 interface Crumb { label: string; href?: string }
 interface Props { kop: Kop; heading: string; eyebrow?: string; lead?: string; crumbs?: Crumb[]; cta?: boolean; /** Lower, for the form and the legal pages */ low?: boolean }
 const { kop, heading, eyebrow, lead, crumbs = [], cta = false, low = false } = Astro.props;
-const k: { alt: string; stock?: boolean; evening?: boolean; wide?: boolean; max?: number; staand?: number } = koppen[kop];
-const max = k.max ?? (k.stock ? 2000 : 1600);
+const k: { alt: string; stock?: boolean; evening?: boolean; max?: number; staand?: number } = koppen[kop];
+const max = k.max ?? 2000;
 const widths = max > 1200 ? [max, 1200] : [max];
 ---
 <section class:list={['hero page-hero', { low }]}>
   <div class:list={['hero-photo', { evening: k.evening }]}>
-    <Picture dir="koppen" name={kop} widths={widths} ratio={k.wide ? 1.778 : 1.6} portrait={{ name: `${kop}-staand`, widths: [k.staand ?? 840, 560] }} alt={k.alt} eager />
+    <Picture dir="koppen" name={kop} widths={widths} ratio={k.stock || kop === 'zwembad' ? 1.6 : 1.778} portrait={{ name: `${kop}-staand`, widths: [k.staand ?? 840, 560] }} alt={k.alt} eager />
     {k.stock && <span class="photo-label">Voorbeeldfoto</span>}
   </div>
   <div class="container hero-content">

@@ -40,7 +40,7 @@
 
 [[redirects]]
   from = "/timmerwerk/"
-  to = "/renovatie/timmerwerk/"
+  to = "/renovatie/binnentimmerwerk/"
   status = 301
 
 [[redirects]]
@@ -80,7 +80,7 @@
 
 [[redirects]]
   from = "/tuinaanleg/"
-  to = "/tuin/"
+  to = "/tuin/tuinaanleg/"
   status = 301
 
 [[redirects]]

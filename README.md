@@ -3,8 +3,8 @@
 Built on the Colossal Studios starter (Astro, static site with one Netlify Function). Brand: logo concept A, colour option 01 (Bosgroen & zand), font Manrope (self-hosted).
 
 ## Pages
-- Renovatie: overview, Badkamer en toilet, Stucwerk en wanden, Schilderwerk, Timmerwerk en kozijnen, Onderhoud en reparaties
-- Tuin: overview, Terras en bestrating, Overkapping en veranda, Schutting en erfafscheiding, Gazon en kunstgras
+- Renovatie: overview, Badkamer en toilet, Stucwerk en wanden, Schilderwerk, Binnentimmerwerk, Deuren en kozijnen, Onderhoud en reparaties
+- Tuin: overview, Tuinaanleg, Terras en bestrating, Overkapping en veranda, Schutting en erfafscheiding, Gazon en kunstgras
 - Projecten: overview and one page per project with more than one photo
 - Over ons (with the werkwijze), Offerte aanvragen (4-step form), Privacy, Algemene voorwaarden, Bedankt, 404
 
@@ -39,7 +39,7 @@ Logo tagline: `python3 scripts/logo-tagline.py "BINNEN · BUITEN · RENOVATIE"`
 - [ ] Processing agreements with Netlify, Resend and Cloudflare; retention period
 - [ ] KvK, BTW, official name and address in `src/site.config.ts`
 - [ ] Facebook page address (now a share link) and opening hours in `src/site.config.ts`
-- [ ] Real photos of indoor work: badkamer, stucwerk, schilderwerk, onderhoud, renovatie (now stock)
+- [ ] Real photos of indoor work: badkamer, stucwerk, schilderwerk, binnentimmerwerk, deuren en kozijnen, onderhoud, renovatie (now stock)
 - [ ] Confirm per service what Bakx does itself (see the includes in `src/data/diensten.ts`), also plumbing and electrical work in bathrooms
 - [ ] Remove `noindex` from privacy and voorwaarden (page and `astro.config.mjs`) when the final texts are in
 - [ ] Final privacy statement and terms (incl. guarantee conditions and bedenktijd) from client

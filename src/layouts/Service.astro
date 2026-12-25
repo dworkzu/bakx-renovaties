@@ -5,7 +5,7 @@ import CtaBand from '../components/CtaBand.astro';
 import PageHero from '../components/PageHero.astro';
 import Picture from '../components/Picture.astro';
 import ProjectTiles from '../components/ProjectTiles.astro';
-import { alle, pad, type Dienst, type Groep } from '../data/diensten';
+import { pad, type Dienst, type Groep } from '../data/diensten';
 import { projects, widthsOf } from '../data/projects';
 
 interface Props { groep: Groep; dienst: Dienst }
@@ -15,7 +15,7 @@ const href = pad(g, d);
 const [slug, name] = (d.photo ?? '').split('/');
 const img = projects.find((p) => p.slug === slug)?.photos.find((f) => f.name === name);
 const werk = projects.filter((p) => p.diensten.includes(href)).slice(0, 3);
-const ook = [...g.diensten.filter((x) => x !== d).map((x) => pad(g, x)), ...(d.ook ?? [])].map((h) => alle.find((x) => x.href === h)!);
+const ook = g.diensten.filter((x) => x !== d);
 const tint = overzicht || werk.length > 0; // keeps the section colours alternating
 const crumbs = overzicht ? [{ label: g.label }] : [{ label: g.label, href: `/${g.slug}/` }, { label: d.label }];
 ---
@@ -45,7 +45,19 @@ const crumbs = overzicht ? [{ label: g.label }] : [{ label: g.label, href: `/${g
     </section>
   )}
 
-  <slot />
+  {href === '/tuin/tuinaanleg/' && (
+    <section class="bg-deep">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Zo verloopt een tuinproject</span><h2>Van kale grond tot oplevering</h2></div>
+        <ol class="process">
+          <li><h3>Wensen en bezoek</h3><p>We bekijken de tuin, meten op en bespreken stijl, gebruik en budget.</p></li>
+          <li><h3>Offerte en planning</h3><p>Binnen 3 werkdagen, met materialen, prijs en planning per onderdeel.</p></li>
+          <li><h3>Grondwerk en fundering</h3><p>De basis voor een tuin die jaren meegaat: afwatering, ophogen, funderen.</p></li>
+          <li><h3>Aanleg en oplevering</h3><p>Bestrating, groen en afwerking. Bij de oplevering lopen we alles samen na.</p></li>
+        </ol>
+      </div>
+    </section>
+  )}
 
   {d.sections.length > 0 && (
     <section class:list={{ 'bg-cream': !overzicht }}>
@@ -76,7 +88,7 @@ const crumbs = overzicht ? [{ label: g.label }] : [{ label: g.label, href: `/${g
       <div class="container">
         <div class="section-head"><h2>Ook interessant</h2></div>
         <ul class="service-list">
-          {ook.map((x) => <li><a href={x.href}><span>{x.dienst.label}</span><span>{x.dienst.kort}</span></a></li>)}
+          {ook.map((x) => <li><a href={pad(g, x)}><span>{x.label}</span><span>{x.kort}</span></a></li>)}
         </ul>
       </div>
     </section>

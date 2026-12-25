@@ -25,8 +25,6 @@ export interface Dienst {
   includes: string[];
   sections: { title: string; paragraphs: string[] }[];
   faq: { q: string; a: string }[];
-  /** Related pages outside this group */
-  ook?: string[];
 }
 export interface Groep { slug: string; label: string; overzicht: Dienst; diensten: Dienst[] }
 
@@ -140,16 +138,41 @@ export const groepen: Groep[] = [
         ],
       },
       {
-        slug: 'timmerwerk', label: 'Timmerwerk en kozijnen', kort: 'Maatwerk in hout, deuren en houtrot',
-        title: 'Timmerwerk en maatwerk in hout in Breda',
-        description: 'Timmerwerk op maat in Breda, Oosterhout en omgeving: kasten, wanden, deuren en kozijnen, houtrot herstellen en bergingen of vlonders voor je tuin.',
-        eyebrow: 'Timmerwerk en maatwerk in hout',
+        slug: 'binnentimmerwerk', label: 'Binnentimmerwerk', kort: 'Kasten, wanden en aftimmeren op maat',
+        title: 'Binnentimmerwerk op maat in Breda',
+        description: 'Kast op maat, nieuwe wand of aftimmerwerk in Breda, Oosterhout of omgeving? We meten kosteloos op en sturen binnen 3 werkdagen een offerte.',
+        eyebrow: 'Binnentimmerwerk op maat',
         heading: 'Timmerwerk voor <em>precies deze plek</em>.',
-        intro: 'Een kast die de hele wand vult, een deur die weer goed sluit of een berging die in de tuin past. We maken en herstellen het op maat.',
-        kop: 'timmerwerk', photo: 'stadstuin-met-overkapping/zithoek',
-        includesTitle: 'Wat we maken en herstellen',
-        text: 'Timmerwerk binnen en buiten, van reparatie tot maatwerk.',
-        includes: ['Binnentimmerwerk: wanden, kasten, aftimmeren', 'Deuren en kozijnen afhangen en herstellen', 'Houtrot herstellen', 'Tuinbergingen en tuinkasten op maat', 'Vlonders, bankjes en plantenbakken'],
+        intro: 'Een kast die de hele wand vult, een wand die een kamer in tweeën deelt of plinten die netjes aansluiten. We maken het op maat voor jouw huis.',
+        kop: 'binnentimmerwerk',
+        includesTitle: 'Wat we maken',
+        text: 'Los timmerwerk of als onderdeel van een renovatie.',
+        includes: ['Kasten en planken op maat', 'Binnenwanden plaatsen', 'Aftimmeren van ramen, deuren en leidingen', 'Plinten en lijstwerk', 'Herstel van houtwerk in huis'],
+        sections: [
+          { title: 'Maatwerk of een standaardkast?', paragraphs: [
+            'Een standaardkast is voordeliger en snel geplaatst. Maatwerk is handig bij een schuine wand, een nis of een ruimte waar een gewone kast plek verspilt. Bij het bezoek bekijken we wat er past.',
+          ] },
+          { title: 'Eerst timmeren, dan stucen en schilderen', paragraphs: [
+            'Timmerwerk komt meestal vóór het stucwerk en het schilderwerk. Laat je meer doen, dan plannen we de onderdelen in de goede volgorde.',
+          ] },
+        ],
+        faq: [
+          kosten('timmerwerk op maat'),
+          { q: 'Welk materiaal is geschikt voor een kast op maat?', a: 'Vaak wordt MDF of multiplex gebruikt, omdat het vlak blijft en goed te schilderen is. Massief hout heeft een eigen tekening, maar werkt meer bij wisselende vochtigheid.' },
+          { q: 'Kan een nieuwe binnenwand overal komen?', a: 'Meestal wel. Let op licht, ventilatie, stopcontacten en verwarming in de nieuwe ruimte. Wil je juist een wand weghalen, laat dan eerst nagaan of die draagt.' },
+        ],
+      },
+      {
+        slug: 'deuren-en-kozijnen', label: 'Deuren en kozijnen', kort: 'Afhangen, herstellen en houtrot aanpakken',
+        title: 'Deuren en kozijnen herstellen in Breda',
+        description: 'Klemmende deur of houtrot in je kozijn? We hangen deuren af en herstellen kozijnen in Breda, Oosterhout en omgeving. Plan een kosteloos bezoek.',
+        eyebrow: 'Deuren en kozijnen',
+        heading: 'Deuren die sluiten, <em>kozijnen zonder rot</em>.',
+        intro: 'Een deur die klemt of tocht, of een kozijn met zachte plekken. We hangen deuren af en herstellen houten kozijnen, binnen en buiten.',
+        kop: 'deuren-en-kozijnen',
+        includesTitle: 'Wat we voor je doen',
+        text: 'Van één klemmende deur tot alle kozijnen van je huis.',
+        includes: ['Deuren afhangen en afstellen', 'Houten kozijnen herstellen', 'Houtrot verwijderen en herstellen', 'Aftimmeren rond deuren en ramen', 'Schilderwerk na het herstel'],
         sections: [
           { title: 'Herstellen of vervangen?', paragraphs: [
             'Een klemmende deur of een plek met houtrot betekent niet altijd dat alles nieuw moet. Is de schade beperkt, dan is herstellen vaak mogelijk. Is het hout over een groot deel aangetast, dan is vervangen verstandiger. We laten bij het bezoek zien wat we aantreffen.',
@@ -157,10 +180,9 @@ export const groepen: Groep[] = [
         ],
         faq: [
           { q: 'Hoe herken ik houtrot?', a: 'Het hout voelt zacht of brokkelig, de verf bladdert en er zijn vaak donkere plekken. Kijk vooral onderaan kozijnen en deuren, waar water blijft staan.' },
-          { q: 'Maken jullie ook kasten op maat?', a: 'Ja. We meten de ruimte op en bespreken de indeling, de houtsoort en de afwerking.' },
-          kosten('timmerwerk op maat'),
+          { q: 'Waarom klemt mijn deur?', a: 'Hout zet uit als het vochtig is. Ook verzakte scharnieren of te veel verflagen kunnen de oorzaak zijn. Soms is afstellen genoeg, soms moet er iets van de deur af.' },
+          kosten('een kozijn laten herstellen'),
         ],
-        ook: ['/tuin/overkapping/'],
       },
       {
         slug: 'onderhoud', label: 'Onderhoud en reparaties', kort: 'Kleine klussen en herstelwerk in huis',
@@ -188,25 +210,51 @@ export const groepen: Groep[] = [
   {
     slug: 'tuin', label: 'Tuin',
     overzicht: {
-      slug: '', label: 'Tuin', kort: 'Complete tuinaanleg in één traject',
-      title: 'Tuinaanleg in Breda en Oosterhout',
-      description: 'Tuin laten aanleggen in Breda, Oosterhout of omgeving? Van grondwerk en terras tot gazon, beplanting en overkapping. Eén aanspreekpunt en een kosteloos bezoek.',
-      eyebrow: 'Tuinaanleg in Breda, Oosterhout en omgeving',
-      heading: 'Een complete tuin, <em>in één traject</em>.',
-      intro: "Van een stadstuin tot de tuin van een villa: we realiseren het geheel, van grondwerk en afwatering tot terras, groen en verlichting. Alles op elkaar afgestemd, met één vast aanspreekpunt.",
+      slug: '', label: 'Tuin', kort: 'Van terras tot complete tuin',
+      title: 'Tuin, terras en overkapping in Breda',
+      description: 'Alles voor je tuin in Breda, Oosterhout en omgeving: tuinaanleg, terras, overkapping, schutting en gazon. Los of samen, met één vast aanspreekpunt.',
+      eyebrow: 'Je tuin in Breda, Oosterhout en omgeving',
+      heading: 'Buiten wonen, <em>tot in detail</em>.',
+      intro: 'Een nieuw terras, een overkapping of de hele tuin in één keer. We bekijken wat er bij je huis past en voeren het uit, met één vast aanspreekpunt.',
       kop: 'tuin', photo: 'tuin-met-zwembad/zwembad',
-      includesTitle: 'Wat we voor je realiseren',
-      text: 'Een goede tuin vraagt om voorbereiding. Daarom beginnen we met een bezoek op locatie. Binnen 3 werkdagen heb je een offerte die per onderdeel is uitgewerkt, met een realistische planning.',
-      includes: ['Meedenken over indeling, materialen en budget', 'Grondwerk, egaliseren en afwatering', 'Terrassen, paden en opritten', 'Gazon of kunstgras', 'Beplanting en borders', 'Tuinverlichting', "Overkappingen, veranda's en schuttingen", 'Maatwerk in hout: bankjes, plantenbakken, bergingen'],
-      sections: [],
+      includesTitle: 'Wat we voor je tuin doen',
+      text: 'Je kunt ons vragen voor één onderdeel of voor het geheel. Elk project begint met een kosteloos bezoek op locatie.',
+      includes: ['Complete tuinaanleg', 'Terrassen, paden en opritten', "Overkappingen en veranda's", 'Schuttingen en poorten', 'Gazon en kunstgras', 'Maatwerk in hout: vlonders, bankjes en plantenbakken'],
+      sections: [
+        { title: 'Alles tegelijk of stap voor stap', paragraphs: [
+          'Pak je de hele tuin aan, dan sluiten hoogtes, afwatering en materialen vanaf het begin op elkaar aan. Wil je het spreiden, begin dan met wat onder de grond zit: afwatering en kabels voor verlichting. Daarna volgen de bestrating, de bouw en als laatste het groen.',
+        ] },
+      ],
       faq: [
-        kosten('een tuin laten aanleggen'),
-        { q: 'Wat is een goed moment om een tuin aan te leggen?', a: 'Bestrating, overkappingen en schuttingen kunnen bijna het hele jaar, behalve bij vorst. Voor gazon en beplanting zijn het voor- en najaar het gunstigst.' },
-        { q: 'Kan ik mijn tuin in delen laten aanleggen?', a: 'Ja. Maak dan wel eerst een plan voor het geheel. Dan liggen afwatering en kabels voor verlichting er al op de goede plek voor de volgende stap.' },
-        { q: 'In welke regio leggen jullie tuinen aan?', a: 'We werken vanuit Oosterhout, vooral in Breda, Tilburg en de rest van Noord-Brabant.' },
+        { q: 'Wat komt eerst, het terras of de overkapping?', a: 'De fundering van de overkapping komt eerst, daarna de bestrating eromheen. Zo hoef je geen tegels meer open te halen.' },
+        { q: 'Kunnen jullie huis en tuin samen aanpakken?', a: 'Ja. We doen ook renovaties. Dan plannen we het zware werk aan het huis eerst en de tuin daarna, zodat nieuw werk niet beschadigt.' },
+        { q: 'In welke regio werken jullie?', a: 'We werken vanuit Oosterhout, vooral in Breda, Tilburg en de rest van Noord-Brabant.' },
       ],
     },
     diensten: [
+      {
+        slug: 'tuinaanleg', label: 'Tuinaanleg', kort: 'Complete tuinaanleg in één traject',
+        title: 'Tuinaanleg in Breda en Oosterhout',
+        description: 'Tuin laten aanleggen in Breda, Oosterhout of omgeving? Van grondwerk en terras tot gazon, beplanting en overkapping. Eén aanspreekpunt en een kosteloos bezoek.',
+        eyebrow: 'Tuinaanleg in Breda, Oosterhout en omgeving',
+        heading: 'Een complete tuin, <em>in één traject</em>.',
+        intro: "Van een stadstuin tot de tuin van een villa: we realiseren het geheel, van grondwerk en afwatering tot terras, groen en verlichting. Alles op elkaar afgestemd, met één vast aanspreekpunt.",
+        kop: 'tuinaanleg', photo: 'tuin-met-vijver/overdag',
+        includesTitle: 'Wat we voor je realiseren',
+        text: 'Een goede tuin vraagt om voorbereiding. Daarom beginnen we met een bezoek op locatie. Binnen 3 werkdagen heb je een offerte die per onderdeel is uitgewerkt, met een realistische planning.',
+        includes: ['Meedenken over indeling, materialen en budget', 'Grondwerk, egaliseren en afwatering', 'Terrassen, paden en opritten', 'Gazon of kunstgras', 'Beplanting en borders', 'Tuinverlichting', "Overkappingen, veranda's en schuttingen", 'Maatwerk in hout: bankjes, plantenbakken, bergingen'],
+        sections: [
+          { title: 'Eerst het plan, dan de schep', paragraphs: [
+            'We kijken waar de zon staat, waar je wilt zitten en waar regenwater naartoe kan. Daarna kies je materialen en groen die bij je huis en je onderhoud passen. Zo weet je vooraf wat je krijgt en hoef je tijdens het werk minder te wijzigen.',
+          ] },
+        ],
+        faq: [
+          kosten('een tuin laten aanleggen'),
+          { q: 'Wat is een goed moment om een tuin aan te leggen?', a: 'Bestrating, overkappingen en schuttingen kunnen bijna het hele jaar, behalve bij vorst. Voor gazon en beplanting zijn het voor- en najaar het gunstigst.' },
+          { q: 'Kan ik mijn tuin in delen laten aanleggen?', a: 'Ja. Maak dan wel eerst een plan voor het geheel. Dan liggen afwatering en kabels voor verlichting er al op de goede plek voor de volgende stap.' },
+          { q: 'In welke regio leggen jullie tuinen aan?', a: 'We werken vanuit Oosterhout, vooral in Breda, Tilburg en de rest van Noord-Brabant.' },
+        ],
+      },
       {
         slug: 'bestrating', label: 'Terras en bestrating', kort: 'Terrassen, opritten en paden',
         title: 'Terras en bestrating in Breda en Oosterhout',
@@ -250,7 +298,6 @@ export const groepen: Groep[] = [
           { q: 'Is een overkapping aan huis beter dan vrijstaand?', a: 'Aan huis loop je droog van binnen naar buiten, maar er komt minder licht in de kamer erachter. Vrijstaand kies je zelf de plek met de meeste zon of schaduw.' },
           { q: 'Kan er verlichting in de overkapping?', a: 'Ja. Geef het op tijd aan, dan werken we de kabels weg in de constructie.' },
         ],
-        ook: ['/renovatie/timmerwerk/'],
       },
       {
         slug: 'schutting', label: 'Schutting en erfafscheiding', kort: 'Rust, privacy en een nette erfgrens',
