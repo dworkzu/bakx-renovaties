@@ -10,7 +10,7 @@ from PIL import Image
 OUT = Path(__file__).resolve().parent.parent / 'public/images/home'
 SHOTS = {  # name: (source, crop box, output widths)
     'hero': ('hero', (0, 0, 1, 1), (2400, 1600)),
-    'hero-staand': ('hero-staand', (0, 0, 1, 1), (1080, 720)),
+    'hero-staand': ('hero-staand', (0, 0, 1, 1), (1080, 760)),
     'binnen': ('hero', (0.655, 0.2, 0.92, 0.697), (1100, 640)),
     'buiten': ('tuin', (0, 0, 1, 1), (1100, 640)),
 }
@@ -37,6 +37,7 @@ for name, (source, box, widths) in SHOTS.items():
     crop = src.crop([round(v * d) for v, d in zip(box, (src.width, src.height) * 2)])
     for w in widths:
         im = grade(crop.resize((w, round(w * crop.height / crop.width)), Image.LANCZOS))
-        im.save(OUT / f'{name}-{w}.webp', quality=78, method=5)
-        im.save(OUT / f'{name}-{w}.avif', quality=55, speed=6)
+        phone = name == 'hero-staand'  # first image on phones: keep it light, half of it sits under the dark overlay
+        im.save(OUT / f'{name}-{w}.webp', quality=66 if phone else 78, method=5)
+        im.save(OUT / f'{name}-{w}.avif', quality=44 if phone else 55, speed=4)
         print(name, im.size)
