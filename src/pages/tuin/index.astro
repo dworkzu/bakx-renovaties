@@ -1,0 +1,18 @@
+---
+import Service from '../../layouts/Service.astro';
+import { groepen } from '../../data/diensten';
+const groep = groepen.find((g) => g.slug === 'tuin')!;
+---
+<Service groep={groep} dienst={groep.overzicht}>
+  <section class="bg-deep">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">Zo verloopt een tuinproject</span><h2>Van kale grond tot oplevering</h2></div>
+      <ol class="process">
+        <li><h3>Wensen en bezoek</h3><p>We bekijken de tuin, meten op en bespreken stijl, gebruik en budget.</p></li>
+        <li><h3>Offerte en planning</h3><p>Binnen 3 werkdagen, met materialen, prijs en planning per onderdeel.</p></li>
+        <li><h3>Grondwerk en fundering</h3><p>De basis voor een tuin die jaren meegaat: afwatering, ophogen, funderen.</p></li>
+        <li><h3>Aanleg en oplevering</h3><p>Bestrating, groen en afwerking. Bij de oplevering lopen we alles samen na.</p></li>
+      </ol>
+    </div>
+  </section>
+</Service>

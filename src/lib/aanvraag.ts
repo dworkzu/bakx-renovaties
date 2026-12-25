@@ -1,6 +1,6 @@
 /** Rules for the request form. Used by the browser and by the server (netlify/functions/aanvraag.mts). */
 export const options = {
-  werk: ['Achtertuin', 'Voortuin', 'Complete tuin', 'Bestrating / terras', 'Overkapping / veranda', 'Schutting / erfafscheiding', 'Timmerwerk', 'Renovatie / overig'],
+  werk: ['Complete renovatie', 'Badkamer / toilet', 'Stuc- of schilderwerk', 'Timmerwerk', 'Tuin aanleggen', 'Terras / bestrating', 'Overkapping / veranda', 'Schutting / erfafscheiding', 'Gazon / kunstgras', 'Onderhoud / overig'],
   budget: ['Tot € 15.000', '€ 15.000 – 30.000', '€ 30.000 – 60.000', 'Meer dan € 60.000', 'Weet ik nog niet'],
   planning: ['Zo snel mogelijk', 'Binnen 3 maanden', 'Binnen 6 maanden', 'Later / oriënterend'],
 } as const;
@@ -8,12 +8,24 @@ export const options = {
 /** Step 2: optional questions, shown for the work chosen in step 1. `multi`: more than one answer. No `opts`: free text. */
 export interface Question { name: string; label: string; opts?: readonly string[]; multi?: boolean }
 export const details: { id: string; werk: readonly string[]; questions: readonly Question[] }[] = [
-  { id: 'tuin', werk: ['Achtertuin', 'Voortuin', 'Complete tuin'], questions: [
+  { id: 'renovatie', werk: ['Complete renovatie'], questions: [
+    { name: 'renovatie_onderdelen', label: 'Wat wil je laten renoveren?', multi: true, opts: ['Badkamer', 'Toilet', 'Wanden / plafonds', 'Schilderwerk', 'Timmerwerk', 'Tuin'] },
+    { name: 'renovatie_omschrijving', label: 'Korte omschrijving' },
+  ] },
+  { id: 'badkamer', werk: ['Badkamer / toilet'], questions: [
+    { name: 'badkamer_ruimte', label: 'Welke ruimte?', multi: true, opts: ['Badkamer', 'Toilet'] },
+    { name: 'badkamer_oppervlakte', label: 'Hoe groot is de ruimte ongeveer?', opts: ['Tot 4 m²', '4 – 8 m²', 'Meer dan 8 m²', 'Weet ik nog niet'] },
+  ] },
+  { id: 'afwerking', werk: ['Stuc- of schilderwerk'], questions: [
+    { name: 'afwerking_soort', label: 'Wat moet er gebeuren?', multi: true, opts: ['Stucwerk', 'Schilderwerk binnen', 'Schilderwerk buiten'] },
+    { name: 'afwerking_omschrijving', label: 'Om welke ruimtes of delen gaat het?' },
+  ] },
+  { id: 'tuin', werk: ['Tuin aanleggen'], questions: [
     { name: 'tuin_oppervlakte', label: 'Hoe groot is de tuin ongeveer?', opts: ['Tot 100 m²', '100 – 300 m²', '300 – 750 m²', 'Meer dan 750 m²'] },
     { name: 'tuin_onderdelen', label: 'Wat wil je in de tuin?', multi: true, opts: ['Terras', 'Bestrating / paden', 'Gazon', 'Kunstgras', 'Beplanting', 'Verlichting', 'Vijver / waterpartij', 'Overkapping', 'Schutting'] },
     { name: 'tuin_situatie', label: 'Wat is de huidige situatie?', opts: ['Bestaande tuin vernieuwen', 'Kale grond / nieuwbouw', 'Deels aanpassen'] },
   ] },
-  { id: 'bestrating', werk: ['Bestrating / terras'], questions: [
+  { id: 'bestrating', werk: ['Terras / bestrating'], questions: [
     { name: 'bestrating_soort', label: 'Wat wil je laten bestraten?', multi: true, opts: ['Terras', 'Oprit', 'Paden', 'Herstraten bestaand'] },
     { name: 'bestrating_materiaal', label: 'Voorkeur materiaal bestrating', opts: ['Keramische tegels', 'Natuursteen', 'Beton', 'Weet ik nog niet'] },
     { name: 'bestrating_oppervlakte', label: 'Oppervlakte ongeveer', opts: ['Tot 30 m²', '30 – 75 m²', '75 – 150 m²', 'Meer dan 150 m²'] },
@@ -30,9 +42,12 @@ export const details: { id: string; werk: readonly string[]; questions: readonly
     { name: 'timmerwerk_waar', label: 'Waar is het timmerwerk?', multi: true, opts: ['Buiten', 'Binnen'] },
     { name: 'timmerwerk_omschrijving', label: 'Wat wil je laten maken of repareren?' },
   ] },
-  { id: 'renovatie', werk: ['Renovatie / overig'], questions: [
-    { name: 'renovatie_soort', label: 'Wat wil je laten renoveren?', multi: true, opts: ['Complete renovatie', 'Badkamer', 'Toilet', 'Stucwerk', 'Schilderwerk', 'Anders'] },
-    { name: 'renovatie_omschrijving', label: 'Korte omschrijving' },
+  { id: 'gazon', werk: ['Gazon / kunstgras'], questions: [
+    { name: 'gazon_soort', label: 'Echt gras of kunstgras?', opts: ['Graszoden', 'Kunstgras', 'Weet ik nog niet'] },
+    { name: 'gazon_oppervlakte', label: 'Hoeveel gras ongeveer?', opts: ['Tot 50 m²', '50 – 150 m²', 'Meer dan 150 m²'] },
+  ] },
+  { id: 'overig', werk: ['Onderhoud / overig'], questions: [
+    { name: 'overig_omschrijving', label: 'Welke klussen heb je?' },
   ] },
 ];
 

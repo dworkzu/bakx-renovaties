@@ -1,54 +1,82 @@
 ---
+/** Service page, filled from src/data/diensten.ts */
 import Base from './Base.astro';
 import CtaBand from '../components/CtaBand.astro';
+import PageHero from '../components/PageHero.astro';
 import Picture from '../components/Picture.astro';
+import ProjectTiles from '../components/ProjectTiles.astro';
+import { alle, pad, type Dienst, type Groep } from '../data/diensten';
 import { projects, widthsOf } from '../data/projects';
 
-interface Props {
-  title: string; description: string; eyebrow: string; heading: string; intro: string;
-  includes: string[]; includesTitle?: string; body?: string;
-  related?: { label: string; href: string }[];
-  breadcrumb?: { label: string; href: string }[];
-  /** 'project-slug/photo-name' from src/data/projects.ts */
-  photo?: string;
-}
-const { title, description, eyebrow, heading, intro, includes, includesTitle = 'Wat we voor je realiseren', related = [], breadcrumb = [], photo } = Astro.props;
-const [slug, name] = (photo ?? '').split('/');
+interface Props { groep: Groep; dienst: Dienst }
+const { groep: g, dienst: d } = Astro.props;
+const overzicht = !d.slug;
+const href = pad(g, d);
+const [slug, name] = (d.photo ?? '').split('/');
 const img = projects.find((p) => p.slug === slug)?.photos.find((f) => f.name === name);
+const werk = projects.filter((p) => p.diensten.includes(href)).slice(0, 3);
+const ook = [...g.diensten.filter((x) => x !== d).map((x) => pad(g, x)), ...(d.ook ?? [])].map((h) => alle.find((x) => x.href === h)!);
+const tint = overzicht || werk.length > 0; // keeps the section colours alternating
+const crumbs = overzicht ? [{ label: g.label }] : [{ label: g.label, href: `/${g.slug}/` }, { label: d.label }];
 ---
-<Base title={title} description={description}>
-  <section class="hero page-hero">
-    <div class="container hero-content">
-      {breadcrumb.length > 0 && (
-        <nav aria-label="Kruimelpad" class="crumbs"><a href="/">Home</a>{breadcrumb.map((c) => <> / <a href={c.href}>{c.label}</a></>)}</nav>
-      )}
-      {breadcrumb.length === 0 && <span class="eyebrow">{eyebrow}</span>}
-      <h1 set:html={heading} />
-      <p class="lead">{intro}</p>
-      <div class="btn-row"><a class="btn btn-sand" href="/offerte-aanvragen/">Plan een kennismaking</a></div>
-    </div>
-  </section>
+<Base title={d.title} description={d.description} service={{ name: d.title, type: d.label }} crumbs={crumbs} faq={d.faq}>
+  <PageHero kop={d.kop} eyebrow={d.eyebrow} heading={d.heading} lead={d.intro} crumbs={crumbs} cta />
 
   <section>
     <div class:list={['container', { feature: img }]}>
       {img && <Picture dir={`projecten/${slug}`} name={img.name} widths={widthsOf(img)} ratio={img.ratio} alt={img.alt} sizes="(max-width: 860px) 100vw, 50vw" />}
-      <div class:list={["feature-text", { "max-w-3xl": !img }]}>
-        <h2>{includesTitle}</h2>
-        <slot />
-        <ul>{includes.map((i) => <li>{i}</li>)}</ul>
+      <div class:list={['feature-text', { 'max-w-3xl': !img }]}>
+        <h2>{d.includesTitle}</h2>
+        <p>{d.text}</p>
+        <ul>{d.includes.map((i) => <li>{i}</li>)}</ul>
         <a class="link-arrow" href="/offerte-aanvragen/">Bespreek je plannen</a>
       </div>
     </div>
   </section>
 
-  <slot name="after" />
-
-  {related.length > 0 && (
+  {overzicht && (
     <section class="bg-cream">
+      <div class="container">
+        <div class="section-head"><h2>{g.label} per onderdeel</h2></div>
+        <ul class="service-list">
+          {g.diensten.map((x) => <li><a href={pad(g, x)}><span>{x.label}</span><span>{x.kort}</span></a></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <slot />
+
+  {d.sections.length > 0 && (
+    <section class:list={{ 'bg-cream': !overzicht }}>
+      <div class="container advice">
+        {d.sections.map((s) => <div><h2>{s.title}</h2>{s.paragraphs.map((p) => <p>{p}</p>)}</div>)}
+      </div>
+    </section>
+  )}
+
+  {werk.length > 0 && (
+    <section>
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Uit onze projecten</span><h2>Zo ziet het eruit</h2></div>
+        <ProjectTiles projects={werk} wide={werk.length === 2 ? [0] : []} />
+      </div>
+    </section>
+  )}
+
+  <section class:list={{ 'bg-cream': tint }}>
+    <div class="container">
+      <div class="section-head"><h2>Veelgestelde vragen</h2></div>
+      <div class="faq">{d.faq.map((f) => <div><h3>{f.q}</h3><p>{f.a}</p></div>)}</div>
+    </div>
+  </section>
+
+  {!overzicht && (
+    <section class:list={{ 'bg-cream': !tint }}>
       <div class="container">
         <div class="section-head"><h2>Ook interessant</h2></div>
         <ul class="service-list">
-          {related.map((r) => <li><a href={r.href}><span>{r.label}</span><span>Bekijk</span></a></li>)}
+          {ook.map((x) => <li><a href={x.href}><span>{x.dienst.label}</span><span>{x.dienst.kort}</span></a></li>)}
         </ul>
       </div>
     </section>

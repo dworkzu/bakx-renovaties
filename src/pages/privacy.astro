@@ -1,18 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
 import { site } from '../site.config';
 const b = site.business;
 // Draft. Bakx must check and approve this text. <mark> = information we still need. Keep in step with netlify/functions/aanvraag.mts.
+// TODO: remove noindex here and in astro.config.mjs when the final text is in
 ---
-<Base title="Privacyverklaring" description="Hoe Bakx Renovaties omgaat met je persoonsgegevens: wat we vragen, waarom, hoe lang we het bewaren en welke rechten je hebt.">
+<Base title="Privacyverklaring" description="Hoe Bakx Renovaties omgaat met je persoonsgegevens: wat we vragen, waarom, hoe lang we het bewaren en welke rechten je hebt." noindex>
+  <PageHero kop="algemeen" heading="Privacyverklaring" low />
   <section>
     <div class="container prose">
-      <h1>Privacyverklaring</h1>
       <p><strong>Concept.</strong> Bakx Renovaties controleert deze tekst nog. Gemarkeerde delen worden aangevuld.</p>
       <h2>Wie zijn wij</h2>
       <p>{site.legalName} in {b.city} is verantwoordelijk voor je gegevens op deze website. {b.kvk ? `KvK ${b.kvk}.` : <mark>KvK-nummer en adres volgen.</mark>} Vragen? Mail <a href={`mailto:${b.email}`}>{b.email}</a> of bel <a href={`tel:${b.phoneHref}`}>{b.phone}</a>.</p>
       <h2>Welke gegevens we vragen</h2>
-      <p>In het aanvraagformulier vragen we het soort werk, je budget en planning, je naam, telefoonnummer, e-mailadres, adres. Een omschrijving en foto's zijn optioneel. Voordat foto's worden verstuurd, maken we ze kleiner en verwijderen we verborgen gegevens zoals de locatie.</p>
+      <p>In het aanvraagformulier vragen we het soort werk, je budget en planning, je naam, telefoonnummer, e-mailadres en adres. Extra vragen over het werk, een omschrijving en foto's zijn optioneel. Voordat foto's worden verstuurd, maken we ze kleiner en verwijderen we verborgen gegevens zoals de locatie.</p>
       <h2>Waarom</h2>
       <p>We gebruiken deze gegevens om contact met je op te nemen, een bezoek te plannen en een offerte te maken. Dat is nodig om op jouw verzoek stappen te zetten vóór een overeenkomst. We gebruiken ze niet voor reclame en verkopen ze niet.</p>
       <h2>Wie de gegevens verwerkt</h2>

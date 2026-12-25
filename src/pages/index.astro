@@ -2,16 +2,16 @@
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Picture from '../components/Picture.astro';
+import ProjectTiles from '../components/ProjectTiles.astro';
 import QuoteForm from '../components/QuoteForm.astro';
-import { projects, widthsOf } from '../data/projects';
+import { projects } from '../data/projects';
 import { site } from '../site.config';
 import '../styles/home.css';
 // The opening photo is stock (see public/images/home/CREDITS.md): keep the "Voorbeeldfoto" label. All other photos are Bakx's own work.
 const b = site.business;
 const featured = projects.filter((p) => p.featured).slice(0, 6);
-const wide = [0, 3, 4];
 ---
-<Base overlay form>
+<Base form>
   <section class="h-hero">
     <div class="h-hero-photo">
       <Picture dir="home" name="hero" widths={[2000, 1200]} ratio={1.524} portrait={{ name: 'hero-staand', widths: [1000, 760] }} alt="Villa met een grote, verzorgde tuin" eager />
@@ -19,7 +19,7 @@ const wide = [0, 3, 4];
     </div>
     <div class="container h-hero-grid">
       <div class="h-hero-copy">
-        <span class="eyebrow">Binnen, buiten en renovatie</span>
+        <p class="eyebrow">Renovatie en tuinaanleg in Oosterhout, Breda en omgeving</p>
         <h1>Een huis verdient aandacht. Wij weten wat <em>je huis</em> nodig heeft.</h1>
         <p class="lead">Van een kleine verandering tot een complete metamorfose. Bakx brengt ideeën tot leven, binnen en buiten!</p>
         <div class="btn-row">
@@ -44,10 +44,10 @@ const wide = [0, 3, 4];
     <div class="container split">
       <div>
         <span class="eyebrow">Vakkundige realisatie</span>
-        <h2>Exclusieve tuinaanleg, <em>van eerste gesprek</em> tot oplevering</h2>
-        <p>We werken met een vast team van vakmensen. Mensen die weten hoe je een terras in natuursteen strak legt, een overkapping waterpas plaatst en een tuin aanlegt die er na jaren nog net zo goed uitziet.</p>
-        <p>Grondwerk, afwatering, bestrating, groen, verlichting en houtwerk: wij coördineren het hele traject. Eén team, één planning, één aanspreekpunt.</p>
-        <div class="btn-row"><a class="btn" href="/projecten/">Bekijk projecten</a></div>
+        <h2>Je huis en tuin, <em>van eerste gesprek</em> tot oplevering</h2>
+        <p>Bakx Renovaties is het bedrijf van Matthijs Bakx uit Oosterhout. Binnen doen we <a href="/renovatie/badkamer/">badkamers en toiletten</a>, <a href="/renovatie/stucwerk/">stucwerk</a>, <a href="/renovatie/schilderwerk/">schilderwerk</a> en <a href="/renovatie/timmerwerk/">timmerwerk</a>.</p>
+        <p>Buiten leggen we complete tuinen aan, met <a href="/tuin/bestrating/">terras en bestrating</a>, <a href="/tuin/gazon/">gazon</a>, een <a href="/tuin/overkapping/">overkapping</a> of een <a href="/tuin/schutting/">schutting</a>. Eén team, één planning, één aanspreekpunt.</p>
+        <div class="btn-row"><a class="btn" href="/renovatie/">Renovatie</a><a class="btn btn-line" href="/tuin/">Tuin</a></div>
       </div>
       <Picture dir="projecten/tuin-met-pergola" name="verlichting" widths={[1600, 800]} ratio={1.449} alt="Tuin in de avond met verlichting langs het pad, gras en een vlonder" sizes="(max-width: 860px) 100vw, 55vw" class="split-photo" />
     </div>
@@ -58,11 +58,11 @@ const wide = [0, 3, 4];
       <div class="center-copy">
         <span class="eyebrow">Vakkundig gebouwd, lang genieten</span>
         <h2>Efficiënt, professioneel en <em>tot in detail</em> uitgevoerd</h2>
-        <p>Of het nu gaat om afwatering, maatwerk bestrating, verlichting of een overkapping op maat: alles wordt uitgevoerd volgens afspraak. Met oog voor je omgeving, je privacy en een nette werkplek, ook tijdens de bouw.</p>
+        <p>Of het nu gaat om een badkamer, strak stucwerk, een terras of een overkapping op maat: alles wordt uitgevoerd volgens afspraak. Met oog voor je huis, je privacy en een nette werkplek, ook tijdens de bouw.</p>
       </div>
       <div class="pillars">
-        <div><span class="tick" aria-hidden="true">✓</span><h3>Eén vast aanspreekpunt</h3><p>Van grondwerk tot groen: wij coördineren het traject en zorgen dat alles op elkaar aansluit.</p></div>
-        <div><span class="tick" aria-hidden="true">✓</span><h3>Vakmanschap</h3><p>Goede materialen en een stevige basis, voor een tuin die jaren meegaat.</p></div>
+        <div><span class="tick" aria-hidden="true">✓</span><h3>Eén vast aanspreekpunt</h3><p>Van sloopwerk tot de laatste afwerking: wij coördineren het traject en zorgen dat alles op elkaar aansluit.</p></div>
+        <div><span class="tick" aria-hidden="true">✓</span><h3>Vakmanschap</h3><p>Goede materialen en een stevige basis, voor een huis en tuin die jaren meegaan.</p></div>
         <div><span class="tick" aria-hidden="true">✓</span><h3>Netjes werken</h3><p>We houden de werkplek schoon en overzichtelijk, zodat je thuis prettig blijft.</p></div>
       </div>
     </div>
@@ -75,15 +75,7 @@ const wide = [0, 3, 4];
         <h2>Projecten <em>waar we trots op zijn</em></h2>
         <p class="lead">Ruimte, rust en vakmanschap. Een selectie van tuinen die we hebben gerealiseerd.</p>
       </div>
-      <div class="mosaic">
-        {featured.map((p, i) => (
-          <a class:list={['tile-card', { wide: wide.includes(i) }]} href={`/projecten/#${p.slug}`}>
-            <Picture dir={`projecten/${p.slug}`} name={p.photos[0].name} widths={widthsOf(p.photos[0])} ratio={p.photos[0].ratio} alt={p.photos[0].alt}
-              sizes={wide.includes(i) ? '(max-width: 560px) 100vw, 66vw' : '(max-width: 560px) 100vw, (max-width: 860px) 50vw, 33vw'} />
-            <div class="tile-meta"><span class="badge">{p.tag}</span><h3>{p.title}</h3>{p.place && <p>{p.place}</p>}</div>
-          </a>
-        ))}
-      </div>
+      <ProjectTiles projects={featured} wide={[0, 3, 4]} />
       <div class="btn-row btn-row-center"><a class="btn btn-line" href="/projecten/">Alle projecten</a></div>
     </div>
   </section>
@@ -94,8 +86,8 @@ const wide = [0, 3, 4];
       <div>
         <span class="eyebrow">Zo realiseren we jouw wensen</span>
         <h2>Duidelijkheid in elk detail, <em>van offerte tot oplevering</em></h2>
-        <p>Je weet bij ons precies waar je aan toe bent. Na een kosteloos bezoek op locatie ontvang je binnen 3 werkdagen een uitgewerkte offerte met planning. Tijdens de uitvoering houden we je op de hoogte, zodat je weet wat er buiten gebeurt.</p>
-        <p>Je tuin wordt gerealiseerd zoals we hem samen hebben besproken. Met vakmanschap dat je niet alleen ziet, maar ook merkt zodra je buiten stapt.</p>
+        <p>Je weet bij ons precies waar je aan toe bent. Na een kosteloos bezoek op locatie ontvang je binnen 3 werkdagen een uitgewerkte offerte met planning. Tijdens de uitvoering houden we je op de hoogte, zodat je weet wat er gebeurt.</p>
+        <p>We voeren het werk uit zoals we het samen hebben besproken. Met vakmanschap dat je niet alleen ziet, maar ook merkt, binnen en buiten.</p>
         <div class="btn-row"><a class="btn" href="#kennismaking">Plan een kennismaking</a></div>
       </div>
     </div>

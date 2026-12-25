@@ -7,7 +7,7 @@ import { site } from './src/site.config.ts';
 export default defineConfig({
   site: site.url,
   trailingSlash: 'always',
-  integrations: [sitemap({ filter: (page) => !page.includes('/bedankt/') })],
+  integrations: [sitemap({ filter: (page) => !/\/(bedankt|privacy|algemene-voorwaarden)\//.test(page) })],
   build: {
     // Keep CSS/JS in external files so the strict Content-Security-Policy works
     inlineStylesheets: 'never',

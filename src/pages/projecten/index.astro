@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProjectView from '../../components/ProjectView.astro';
+import Picture from '../../components/Picture.astro';
+import { hasPage, projectHref, projects, widthsOf } from '../../data/projects';
+---
+<Base title="Projecten: tuinen, terrassen en overkappingen" description="Bekijk projecten van Bakx in Noord-Brabant: complete tuinen, terrassen, overkappingen en opritten, met foto's van het resultaat." crumbs={[{ label: 'Projecten' }]}>
+  <PageHero kop="projecten" eyebrow="Projecten" heading="Ons werk, <em>in beeld</em>." lead="Tuinen, terrassen en overkappingen die we hebben gerealiseerd." />
+  <section>
+    <div class="container grid gap-32">
+      {projects.filter(hasPage).map((p) => (
+        <ProjectView project={p}><a class="link-arrow" href={projectHref(p)}>Bekijk {p.title.toLowerCase()}</a></ProjectView>
+      ))}
+    </div>
+  </section>
+  <section class="bg-cream">
+    <div class="container">
+      <h2>Meer werk</h2>
+      <div class="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {projects.filter((p) => !hasPage(p)).map((p) => (
+          <article class="small-project scroll-mt-28" id={p.slug}>
+            <Picture dir={`projecten/${p.slug}`} name={p.photos[0].name} widths={widthsOf(p.photos[0])} ratio={p.photos[0].ratio} alt={p.photos[0].alt} sizes="(max-width: 640px) 100vw, 370px" />
+            <h3 class="mt-5">{p.title}</h3>
+            <p class="text-muted">{p.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBand title="Jouw huis of tuin als volgend project?" />
+</Base>

@@ -101,7 +101,7 @@ const contact: { n: string; l: string; t: 'text' | 'tel' | 'email'; a: astroHTML
     const err = $('[data-error]'), list = $('[data-files]'), picker = $<HTMLInputElement>('[name="fotos"]');
     const label = submit.textContent;
     const last = steps.length - 1;
-    let i = 0, photos: File[] = [], preparing: Promise<void> = Promise.resolve(), photoError = '';
+    let i = 0, photos: File[] = [], preparing: Promise<void> = Promise.resolve();
 
     const show = (errors: Errors, names: (Field | 'fotos')[]) => {
       let first: HTMLElement | null = null;
@@ -129,7 +129,7 @@ const contact: { n: string; l: string; t: 'text' | 'tel' | 'email'; a: astroHTML
       steps[i].scrollTop = 0;
       steps[i].querySelector<HTMLElement>('.step-title')?.focus({ preventScroll: true });
     };
-    const checkStep = (n: number) => show({ ...validate(new FormData(form)).errors, fotos: photoError || undefined }, perStep[n]);
+    const checkStep = (n: number) => show(validate(new FormData(form)).errors, perStep[n]);
 
     // Spam check by Cloudflare: loaded only when someone reaches the last step
     let widget = '';
@@ -156,16 +156,18 @@ const contact: { n: string; l: string; t: 'text' | 'tel' | 'email'; a: astroHTML
       }
       throw new Error('size');
     };
+    // A photo that can't be read is skipped with a notice: it must never stop someone from sending the request
     picker.addEventListener('change', () => {
       const chosen = [...(picker.files ?? [])];
       preparing = (async () => {
-        photos = []; photoError = ''; list.replaceChildren();
-        if (chosen.length > limits.files) photoError = `Kies maximaal ${limits.files} foto's.`;
-        else for (const f of chosen) {
-          try { photos.push(await shrink(f)); const li = document.createElement('li'); li.textContent = f.name; list.append(li); }
-          catch { photoError = `"${f.name}" kunnen we niet lezen. Gebruik een foto in JPG, PNG of WebP.`; break; }
+        const ready: File[] = [], skipped: string[] = []; list.replaceChildren();
+        for (const f of chosen.slice(0, limits.files)) {
+          try { ready.push(await shrink(f)); const li = document.createElement('li'); li.textContent = f.name; list.append(li); }
+          catch { skipped.push(`"${f.name}" kunnen we niet lezen en slaan we over. Gebruik JPG, PNG of WebP.`); }
         }
-        show({ fotos: photoError || undefined }, ['fotos']);
+        photos = ready;
+        if (chosen.length > limits.files) skipped.push(`We sturen de eerste ${limits.files} foto's mee.`);
+        const box = $('[data-for="fotos"]'); box.textContent = skipped.join(' '); box.hidden = !skipped.length;
       })();
     });
 

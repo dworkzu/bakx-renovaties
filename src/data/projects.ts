@@ -4,6 +4,8 @@
  * `python3 scripts/photos.py project SLUG FOLDER` prints each photo's name and ratio.
  * Before and after: photograph both from the same spot if possible and add them to `pairs`.
  */
+import type { Kop } from './koppen';
+
 /** `max`: width of the largest file, only when it is smaller than 1600 px */
 export interface Photo { name: string; ratio: number; alt: string; max?: number }
 export interface Project {
@@ -14,12 +16,14 @@ export interface Project {
   /** Town only, never a street. Leave out if unknown. */
   place?: string;
   text: string;
+  /** Service pages that show this project (addresses from src/data/diensten.ts) */
+  diensten: string[];
+  /** Photo at the top of the project page */
+  kop: Kop;
   photos: Photo[];
   pairs?: { before: Photo; after: Photo }[];
   /** Shown on the homepage. Order of the tiles there: wide, narrow, narrow, wide, wide, narrow */
   featured?: boolean;
-  /** One photo only: shown small at the bottom of the projects page */
-  small?: boolean;
 }
 
 // TODO from client, for every project: town, permission from the homeowner, and what exactly Bakx did.
@@ -28,6 +32,7 @@ export const projects: Project[] = [
   {
     slug: 'tuin-met-zwembad', title: 'Tuin met zwembad', tag: 'Tuinen', featured: true,
     text: 'Een verhoogd zwembad met vlonder, een terras in lichte tegels en een ruim gazon, bij een huis met rieten kap.',
+    diensten: ['/tuin/', '/tuin/bestrating/', '/tuin/gazon/'], kop: 'zwembad',
     photos: [
       { name: 'overzicht', ratio: 1.5, max: 1200, alt: 'Gazon, terras met eettafel en zwembad achter een huis met rieten kap' },
       { name: 'zwembad', ratio: 0.8, max: 1200, alt: 'Zwembad met houten vlonder en volwassen bomen' },
@@ -39,6 +44,7 @@ export const projects: Project[] = [
   {
     slug: 'houten-veranda', title: 'Houten veranda', tag: 'Overkapping', featured: true,
     text: 'Een ruime veranda in hout met een zithoek, een lamellenwand aan de zijkant en verlichting voor de avond.',
+    diensten: ['/tuin/overkapping/', '/renovatie/timmerwerk/'], kop: 'timmerwerk',
     photos: [
       { name: 'avond', ratio: 1.533, alt: 'Verlichte houten veranda met zithoek in de avond' },
       { name: 'overdag', ratio: 1.418, alt: 'Dezelfde houten veranda overdag, met gazon en tegelpad ervoor' },
@@ -47,6 +53,7 @@ export const projects: Project[] = [
   {
     slug: 'stadstuin-met-overkapping', title: 'Stadstuin met overkapping', tag: 'Overkapping', featured: true,
     text: 'Een lange stadstuin met achterin een overkapping in licht en zwart hout. Lichte tegels en verhoogde borders lopen langs het gras.',
+    diensten: ['/tuin/overkapping/', '/tuin/gazon/', '/tuin/schutting/', '/renovatie/timmerwerk/'], kop: 'schutting',
     photos: [
       { name: 'overzicht', ratio: 1.55, alt: 'Lange stadstuin met gras, verhoogde borders en achterin een houten overkapping' },
       { name: 'zithoek', ratio: 0.758, max: 1164, alt: 'Zithoek onder de overkapping, met houten balken en wandlampen' },
@@ -56,6 +63,7 @@ export const projects: Project[] = [
   {
     slug: 'tuin-met-pergola', title: "Tuin met pergola's", tag: 'Tuinen', featured: true,
     text: "Een pad met houtnerf loopt onder verlichte pergola's door, langs grind en borders, naar een vlonder met loungebank.",
+    diensten: ['/tuin/', '/tuin/gazon/', '/renovatie/timmerwerk/'], kop: 'projecten',
     photos: [
       { name: 'avond', ratio: 1.434, alt: "Pad onder twee verlichte houten pergola's in de avond" },
       { name: 'verlichting', ratio: 1.449, alt: 'Tuin in de avond met verlichting langs het pad, gras en een vlonder' },
@@ -66,6 +74,7 @@ export const projects: Project[] = [
   {
     slug: 'tuin-met-vijver', title: 'Tuin met vijver', tag: 'Tuinen', featured: true,
     text: 'Een verhoogde vijver, een overkapt terras en een eethoek op een vlonder, met een roestbruine wand en verlichting in de vloer.',
+    diensten: ['/tuin/', '/tuin/bestrating/', '/tuin/overkapping/'], kop: 'bestrating',
     photos: [
       { name: 'avond', ratio: 1.549, max: 1286, alt: 'Eethoek op een vlonder in de avond, voor een verlichte roestbruine wand' },
       { name: 'vijver', ratio: 1.48, max: 1286, alt: 'Verhoogde vijver met verlichting en een vijgenboom in de avond' },
@@ -74,20 +83,26 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'oprit-met-grind', title: 'Oprit met licht grind', tag: 'Oprit', featured: true, small: true,
+    slug: 'oprit-met-grind', title: 'Oprit met licht grind', tag: 'Oprit', featured: true,
     text: 'Een ruime oprit van licht grind voor een wit huis met rieten kap.',
+    diensten: ['/tuin/bestrating/'], kop: 'algemeen',
     photos: [{ name: 'oprit', ratio: 0.789, max: 1200, alt: 'Oprit van licht grind voor een wit huis met rieten kap' }],
   },
   {
-    slug: 'aluminium-overkapping', title: 'Terras met overkapping', tag: 'Terras', small: true,
+    slug: 'aluminium-overkapping', title: 'Terras met overkapping', tag: 'Terras',
     text: 'Een verhoogd terras in grote lichte tegels, met een antracietkleurige overkapping.',
+    diensten: [], kop: 'algemeen',
     photos: [{ name: 'terras', ratio: 0.753, max: 735, alt: 'Verhoogd terras in lichte tegels met een antracietkleurige overkapping' }],
   },
   {
-    slug: 'tuin-met-kunstgras', title: 'Gras en klinkers', tag: 'Bestrating', small: true,
+    slug: 'tuin-met-kunstgras', title: 'Gras en klinkers', tag: 'Bestrating',
     text: 'Een klinkerpad met strakke randen langs het gras, naar een houten overkapping.',
+    diensten: [], kop: 'algemeen',
     photos: [{ name: 'tuin', ratio: 0.753, max: 735, alt: 'Klinkerpad en gras voor een houten overkapping' }],
   },
 ];
 /** Widths made by scripts/photos.py */
 export const widthsOf = ({ max = 1600 }: Photo): number[] => (max > 800 ? [max, 800] : [max]);
+/** Projects with one photo have no page of their own: they are shown at the bottom of the projects page */
+export const hasPage = (p: Project) => p.photos.length > 1;
+export const projectHref = (p: Project) => (hasPage(p) ? `/projecten/${p.slug}/` : `/projecten/#${p.slug}`);

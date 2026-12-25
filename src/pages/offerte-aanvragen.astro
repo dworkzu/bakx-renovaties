@@ -1,16 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import { site } from '../site.config';
 ---
-<Base title="Offerte aanvragen" description="Plan in 4 korte stappen een vrijblijvende kennismaking met Bakx. Kosteloos bezoek op locatie en een uitgewerkte offerte binnen 3 werkdagen." form>
+<Base title="Offerte aanvragen" description="Plan in 4 korte stappen een vrijblijvende kennismaking met Bakx. Kosteloos bezoek op locatie en een uitgewerkte offerte binnen 3 werkdagen." crumbs={[{ label: 'Offerte aanvragen' }]} form>
+  <PageHero kop="kennismaking" eyebrow="Offerte aanvragen" heading="Vertel ons <em>over je plannen</em>" lead="4 korte stappen, ongeveer 2 minuten." low>
+    <p class="hero-call">Liever bellen? <a href={`tel:${site.business.phoneHref}`}>{site.business.phone}</a></p>
+  </PageHero>
   <section class="bg-cream form-section">
     <div class="container">
-      <div class="section-head center">
-        <span class="eyebrow">Kennismaking plannen</span>
-        <h1 class="h1-sm">Vertel ons over je plannen</h1>
-        <p class="lead">4 korte stappen, ongeveer 2 minuten. Liever bellen? <a href={`tel:${site.business.phoneHref}`}>{site.business.phone}</a></p>
-      </div>
       <h2 class="sr-only">Aanvraagformulier</h2>
       <QuoteForm />
     </div>

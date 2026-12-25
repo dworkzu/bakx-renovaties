@@ -3,7 +3,16 @@
 Built on the Colossal Studios starter (Astro, static site with one Netlify Function). Brand: logo concept A, colour option 01 (Bosgroen & zand), font Manrope (self-hosted).
 
 ## Pages
-Home, Tuinaanleg (+ Terrassen en bestrating, Overkappingen en schuttingen, Gazon en kunstgras), Maatwerk in hout (/timmerwerk/), Renovatie, Projecten, Werkwijze, Over ons, Kennismaking/offerte (4-step form), Privacy, Algemene voorwaarden, Bedankt, 404.
+- Renovatie: overview, Badkamer en toilet, Stucwerk en wanden, Schilderwerk, Timmerwerk en kozijnen, Onderhoud en reparaties
+- Tuin: overview, Terras en bestrating, Overkapping en veranda, Schutting en erfafscheiding, Gazon en kunstgras
+- Projecten: overview and one page per project with more than one photo
+- Over ons (with the werkwijze), Offerte aanvragen (4-step form), Privacy, Algemene voorwaarden, Bedankt, 404
+
+All service pages come from `src/data/diensten.ts`: texts, title, description, questions, menu, footer and breadcrumbs. Add a service there and the page, links and sitemap follow. Redirects from the old WordPress addresses are in `netlify.toml`.
+
+Every page opens with a photo: `src/data/koppen.ts` (stock photos carry a "Voorbeeldfoto" label, see `public/images/koppen/CREDITS.md`).
+
+Structured data (`src/components/SEO.astro`): company, service, breadcrumbs and questions. Only facts that are also on the page. No separate pages per town with the same text: Google sees those as doorway pages.
 
 Design: Fraunces serif headings + Manrope body, sharp buttons, full-screen hero.
 
@@ -24,17 +33,19 @@ Tailwind 4 (tokens in `src/styles/tailwind.css`) next to the earlier `global.css
 Logo tagline: `python3 scripts/logo-tagline.py "BINNEN · BUITEN · RENOVATIE"`
 
 ## Before go-live (TODO)
-- [ ] Project photos: written permission from Bakx and the homeowner; town and what Bakx did
 - [ ] Per project: town, what Bakx did, written permission from the homeowner; before photos if they exist
 - [ ] Portrait of Matthijs and the team
 - [ ] Form: Cloudflare Turnstile keys, Resend account with verified domain (SPF, DKIM), variables in Netlify, then one real test request
 - [ ] Processing agreements with Netlify, Resend and Cloudflare; retention period
 - [ ] KvK, BTW, official name and address in `src/site.config.ts`
-- [ ] Socials (Facebook/Instagram) and opening hours in `src/site.config.ts`
+- [ ] Facebook page address (now a share link) and opening hours in `src/site.config.ts`
+- [ ] Real photos of indoor work: badkamer, stucwerk, schilderwerk, onderhoud, renovatie (now stock)
+- [ ] Confirm per service what Bakx does itself (see the includes in `src/data/diensten.ts`), also plumbing and electrical work in bathrooms
+- [ ] Remove `noindex` from privacy and voorwaarden (page and `astro.config.mjs`) when the final texts are in
 - [ ] Final privacy statement and terms (incl. guarantee conditions and bedenktijd) from client
 - [ ] **Ask Dino about keurmerken/certificaten** (only show with proof)
 - [ ] Delivery time policy (not on site yet)
-- [ ] 301 redirects from old WordPress URLs in `netlify.toml`
+- [ ] Test the redirects from the old WordPress addresses on Netlify
 - [ ] Netlify Pro plan for production
 - [ ] Domain switch without breaking info@ email (check MX records first)
 - [ ] Google Search Console + sitemap, Google Business Profile link

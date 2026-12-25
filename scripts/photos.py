@@ -2,6 +2,7 @@
 
 Homepage image:  python3 scripts/photos.py home FOLDER            (hero.jpg, hero-staand.jpg, binnen.jpg, buiten.jpg)
 Project photos:  python3 scripts/photos.py project SLUG FOLDER    (every image in FOLDER; the file name becomes the photo name)
+Page openings:   python3 scripts/photos.py koppen FOLDER          (NAME.jpg in 16:10 and NAME-staand.jpg for phones; add NAME to src/data/koppen.ts)
 Then add the project to src/data/projects.ts. Needs Pillow."""
 import sys
 from pathlib import Path
@@ -28,6 +29,10 @@ if sys.argv[1] == 'home':
     export(folder / 'hero-staand.jpg', out, (1080, 760), phone=True)  # first image on phones: keep it light
     export(folder / 'binnen.jpg', out, (1200, 700))
     export(folder / 'buiten.jpg', out, (1200, 700))
+elif sys.argv[1] == 'koppen':
+    for f in sorted(Path(sys.argv[2]).glob('*.jpg')):
+        tall = f.stem.endswith('-staand')
+        export(f, ROOT / 'koppen', (840, 560) if tall else (2000, 1200), phone=True)
 else:
     for f in sorted(Path(sys.argv[3]).iterdir()):
         if f.suffix.lower() in {'.jpg', '.jpeg', '.png', '.webp'}:

@@ -7,7 +7,7 @@ const dir = `projecten/${p.slug}`;
 const [lead, ...rest] = p.photos;
 const extra = full ? rest : rest.slice(0, 1);
 ---
-<article id={full ? p.slug : undefined} class="scroll-mt-28">
+<article id={p.slug} class="scroll-mt-28">
   {lead && <Picture dir={dir} name={lead.name} widths={widthsOf(lead)} ratio={lead.ratio} alt={lead.alt} sizes="(max-width: 1248px) 100vw, 1168px" class="reveal block" />}
   <div class="mt-8 grid gap-x-20 gap-y-8 md:grid-cols-2">
     <div class:list={{ 'md:col-span-2': extra.length % 2 === 0 }}>

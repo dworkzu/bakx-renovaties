@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProjectView from '../../components/ProjectView.astro';
+import { alle } from '../../data/diensten';
+import { hasPage, projects, type Project } from '../../data/projects';
+export const getStaticPaths = () => projects.filter(hasPage).map((project) => ({ params: { project: project.slug }, props: { project } }));
+interface Props { project: Project }
+const { project: p } = Astro.props;
+const crumbs = [{ label: 'Projecten', href: '/projecten/' }, { label: p.title }];
+const diensten = p.diensten.map((h) => alle.find((x) => x.href === h)!);
+---
+<Base title={`${p.title}${p.place ? ` in ${p.place}` : ''}: project`} description={p.text} crumbs={crumbs}>
+  <PageHero kop={p.kop} heading={p.title} crumbs={crumbs} low />
+  <section>
+    <div class="container"><ProjectView project={p} full /></div>
+  </section>
+  <section class="bg-cream">
+    <div class="container">
+      <div class="section-head"><h2>Zoiets voor jouw tuin?</h2></div>
+      <ul class="service-list">
+        {diensten.map((x) => <li><a href={x.href}><span>{x.dienst.label}</span><span>{x.dienst.kort}</span></a></li>)}
+      </ul>
+    </div>
+  </section>
+  <CtaBand title="Jouw huis of tuin als volgend project?" />
+</Base>

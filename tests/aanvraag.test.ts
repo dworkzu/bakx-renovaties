@@ -4,7 +4,7 @@ import handler, { config } from '../netlify/functions/aanvraag.mts';
 import { limits } from '../src/lib/aanvraag.ts';
 
 const URL_ = 'https://bakx.example/api/aanvraag';
-const good = { werk: 'Complete tuin', omschrijving: 'Nieuw terras\nen gazon', budget: 'Weet ik nog niet', planning: 'Binnen 3 maanden', naam: 'Test Persoon', email: 'test@example.com', telefoon: '06 12345678', postcode: '4901ab', huisnummer: '1a', straat: 'Teststraat', plaats: 'Oosterhout', privacy: 'akkoord', 'cf-turnstile-response': 'token' };
+const good = { werk: 'Tuin aanleggen', omschrijving: 'Nieuw terras\nen gazon', budget: 'Weet ik nog niet', planning: 'Binnen 3 maanden', naam: 'Test Persoon', email: 'test@example.com', telefoon: '06 12345678', postcode: '4901ab', huisnummer: '1a', straat: 'Teststraat', plaats: 'Oosterhout', privacy: 'akkoord', 'cf-turnstile-response': 'token' };
 const jpg = (size = 100) => { const b = new Uint8Array(size); b.set([0xff, 0xd8, 0xff]); return b; };
 const send = (fields: Record<string, string> = {}, files: Uint8Array[] = [], headers: Record<string, string> = { origin: 'https://bakx.example' }) => {
   const f = new FormData();
