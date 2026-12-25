@@ -1,6 +1,6 @@
 /* Homepage: one photo, large type, a lot of space. Gold only in small lines. */
 .h-hero { position: relative; isolation: isolate; min-height: max(100svh, 38rem); display: flex; align-items: flex-end; padding: 0; background: #1b2a1c; color: #fff; overflow: hidden; }
-.h-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; z-index: -2; animation: h-settle 2.6s cubic-bezier(.2, .7, .2, 1) both; }
+.h-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; z-index: -2; animation: h-settle 2.6s cubic-bezier(.2, .7, .2, 1) both; }
 .h-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(9, 18, 14, .5) 0, rgba(9, 18, 14, 0) 9rem), linear-gradient(0deg, rgba(9, 18, 14, .88) 0%, rgba(9, 18, 14, .7) 30%, rgba(9, 18, 14, 0) 60%); }
 @keyframes h-settle { from { transform: scale(1.05); } to { transform: none; } }
 .h-hero-copy { width: 100%; padding-bottom: clamp(2.25rem, 5vw, 4rem); }
@@ -24,8 +24,7 @@
 .h-duo p { color: var(--muted); max-width: 26rem; margin-bottom: 1.5rem; }
 
 .h-detail { padding: 0; }
-.h-detail img { width: 100%; height: clamp(18rem, 62vh, 44rem); object-fit: cover; object-position: 60% 50%; }
-.h-detail-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem clamp(1.5rem, 5vw, 5rem); padding-top: clamp(3.5rem, 7vw, 6.5rem); padding-bottom: clamp(4.5rem, 9vw, 8rem); }
+.h-detail-copy { display: grid;  grid-template-columns: 1fr 1fr; gap: 1.5rem clamp(1.5rem, 5vw, 5rem); padding-top: clamp(3.5rem, 7vw, 6.5rem); padding-bottom: clamp(4.5rem, 9vw, 8rem); }
 .h-detail-copy h2 { max-width: 12em; margin: 0; }
 .h-detail-copy p { color: var(--muted); max-width: 34rem; }
 

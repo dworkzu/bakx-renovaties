@@ -1,7 +1,8 @@
-# Homepage photo (placeholder)
+# Homepage photos
 
-All images in this folder are crops of one photo, chosen by Dino on 25 December 2026, with a softer colour grade.
-File name: salvo-media-llc--atd5-2ciHc-unsplash.jpg. Going by that name: Salvo Media LLC on Unsplash (Unsplash License).
+A real Bakx project (Dino, 25 December 2026: "his work"). Made from two phone photos supplied by the client.
 
-This is a mood image, not Bakx's work. Never present it as a Bakx project. Replace it before go-live:
-`python3 scripts/home-photos.py path/to/new-photo.jpg` (adjust the crop boxes in the script).
+Retouched: enlarged with an upscaler (Real-ESRGAN), colours calmed, clutter removed (pool cover, folding chairs, lawn sprinkler, stain on the deck). The pool edge and water under the cover were filled in. Nothing was added that is not part of the project.
+
+Before go-live: written permission from Bakx and from the homeowner to use the photos.
+New photos? `python3 scripts/home-photos.py FOLDER` (see the script).

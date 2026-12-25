@@ -4,14 +4,13 @@ import HomePicture from '../components/HomePicture.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import { site } from '../site.config';
 import '../styles/home.css';
-// NOTE: all photos on this page are one Unsplash photo (see public/images/home/CREDITS.md), used as mood images.
-// It is not Bakx's work. Replace it with a real project before go-live, and add a projects section once there are photos.
+// Photos: a real Bakx project, retouched (see public/images/home/CREDITS.md).
 const b = site.business;
 ---
 <Base overlay>
   <section class="h-hero">
     <HomePicture name="hero" widths={[2400, 1600]} ratio={1.5} portrait={{ name: 'hero-staand', widths: [1080, 720] }}
-      alt="Moderne villa met glazen puien, houten overstek, terras, zwembad en gazon" eager />
+      alt="Huis met rieten kap en glazen aanbouw, verhoogd zwembad met vlonder, terras en gazon" eager />
     <div class="container h-hero-copy">
       <h1><span>Een huis verdient aandacht.</span> <span>Wij weten wat het nodig heeft.</span></h1>
       <div class="h-hero-foot">
@@ -45,7 +44,6 @@ const b = site.business;
   </section>
 
   <section class="h-detail">
-    <HomePicture name="detail" widths={[2400, 1200]} ratio={2.333} alt="Houten plafond onder een groot overstek met stalen kolom" />
     <div class="container h-detail-copy">
       <h2>Eerst goed kijken, dan pas bouwen</h2>
       <div>
@@ -78,5 +76,5 @@ const b = site.business;
       <QuoteForm />
     </div>
   </section>
-  <p class="h-note container">De foto's op deze pagina zijn sfeerbeelden.</p>
+  <p class="h-note container">Foto's: een project van Bakx. De foto's zijn bewerkt.</p>
 </Base>

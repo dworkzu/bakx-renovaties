@@ -8,13 +8,14 @@ Home, Tuinaanleg (+ Terrassen en bestrating, Overkappingen en schuttingen, Gazon
 Design: Fraunces serif headings + Manrope body, sharp buttons, full-screen photo hero.
 
 ## Homepage
-Photo-led: one full-screen photo, Binnen/Buiten, way of working, request form. Styles in `src/styles/home.css`, images in `public/images/home/` (made by `scripts/home-photos.py`, see CREDITS.md there).
+Photo-led: one full-screen photo, Binnen/Buiten, way of working, request form. Styles in `src/styles/home.css`, images in `public/images/home/` (a real Bakx project, retouched; made by `scripts/home-photos.py`, see CREDITS.md there).
 The earlier 3D scroll story with configurator was removed from the site. It is complete in commit `64dbf5d`; see it with `git checkout 64dbf5d`.
 
 Logo tagline: `python3 scripts/logo-tagline.py "BINNEN · BUITEN · RENOVATIE"`
 
 ## Before go-live (TODO)
-- [ ] **Replace the homepage photo**: it is an Unsplash mood image, not Bakx's work. Add a projects section to the homepage once there are real photos
+- [ ] **Homepage photos**: written permission from Bakx and the homeowner; ask what Bakx did in this project. Better originals would help (current ones are 1200x1600 phone photos)
+- [ ] A real interior photo for the Binnen panel
 - [ ] Form: server-side validation and Turnstile (now browser validation, honeypot and Netlify's spam filter)
 - [ ] Real project photos: replace every `<Photo>` placeholder (`src/components/Photo.astro`). Real photos only, with owner permission
 - [ ] Real projects on `/projecten/` (location, scope, duration)
