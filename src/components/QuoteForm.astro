@@ -1,5 +1,5 @@
 ---
-/** Request form in 4 steps. The server checks everything again: netlify/functions/aanvraag.mts */
+/** Request form in 5 steps: click what you want, contact details last. The server checks everything again: netlify/functions/aanvraag.mts */
 import { options, limits } from '../lib/aanvraag';
 import { site } from '../site.config';
 const b = site.business;
@@ -15,8 +15,8 @@ const contact: { n: string; l: string; t: 'text' | 'tel' | 'email'; a: astroHTML
 <form id="quote" class="quote" method="POST" action="/api/aanvraag" enctype="multipart/form-data" novalidate data-sitekey={siteKey}>
   <noscript><p>Dit formulier heeft JavaScript nodig. Bel <a href={`tel:${b.phoneHref}`}>{b.phone}</a> of mail <a href={`mailto:${b.email}`}>{b.email}</a>.</p></noscript>
   <p class="hp" aria-hidden="true"><label>Niet invullen <input name="website" tabindex="-1" autocomplete="off" /></label></p>
-  <div class="progress" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
-  <p class="progress-label" aria-live="polite">Stap <span data-step-num>1</span> van 4</p>
+  <div class="progress" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+  <p class="progress-label" aria-live="polite">Stap <span data-step-num>1</span> van 5</p>
 
   <div class="step active">
     <fieldset aria-describedby="e-werk">
@@ -25,8 +25,6 @@ const contact: { n: string; l: string; t: 'text' | 'tel' | 'email'; a: astroHTML
       <div class="tiles">{options.werk.map((o) => <label class="tile"><input type="checkbox" name="werk" value={o} /><span>{o}</span></label>)}</div>
       <p class="field-error" id="e-werk" data-for="werk" hidden></p>
     </fieldset>
-    <label class="field">Korte omschrijving (optioneel)<textarea name="omschrijving" rows="3" maxlength={limits.text} aria-describedby="e-omschrijving"></textarea></label>
-    <p class="field-error" id="e-omschrijving" data-for="omschrijving" hidden></p>
   </div>
 
   <div class="step">
@@ -36,8 +34,11 @@ const contact: { n: string; l: string; t: 'text' | 'tel' | 'email'; a: astroHTML
       <div class="tiles">{options.budget.map((o) => <label class="tile"><input type="radio" name="budget" value={o} /><span>{o}</span></label>)}</div>
       <p class="field-error" id="e-budget" data-for="budget" hidden></p>
     </fieldset>
+  </div>
+
+  <div class="step">
     <fieldset aria-describedby="e-planning">
-      <legend>Wanneer wil je starten?</legend>
+      <legend tabindex="-1">Wanneer wil je starten?</legend>
       <div class="tiles">{options.planning.map((o) => <label class="tile"><input type="radio" name="planning" value={o} /><span>{o}</span></label>)}</div>
       <p class="field-error" id="e-planning" data-for="planning" hidden></p>
     </fieldset>
@@ -45,9 +46,12 @@ const contact: { n: string; l: string; t: 'text' | 'tel' | 'email'; a: astroHTML
 
   <div class="step">
     <fieldset>
-      <legend tabindex="-1">Heb je foto's van de huidige situatie?</legend>
-      <p class="hint" id="h-fotos">Dit is optioneel. Maximaal {limits.files} foto's in JPG, PNG of WebP. We maken ze kleiner voordat ze worden verstuurd.</p>
-      <label class="field">Foto's kiezen<input type="file" name="fotos" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="h-fotos e-fotos" /></label>
+      <legend tabindex="-1">Wil je nog iets toevoegen?</legend>
+      <p class="hint">Deze stap is optioneel.</p>
+      <label class="field">Korte omschrijving<textarea name="omschrijving" rows="3" maxlength={limits.text} aria-describedby="e-omschrijving"></textarea></label>
+      <p class="field-error" id="e-omschrijving" data-for="omschrijving" hidden></p>
+      <label class="field">Foto's van de huidige situatie<input type="file" name="fotos" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="h-fotos e-fotos" /></label>
+      <p class="hint" id="h-fotos">Maximaal {limits.files} foto's in JPG, PNG of WebP. We maken ze kleiner voordat ze worden verstuurd.</p>
       <ul class="files" data-files aria-live="polite"></ul>
       <p class="field-error" id="e-fotos" data-for="fotos" hidden></p>
     </fieldset>
@@ -87,10 +91,11 @@ const contact: { n: string; l: string; t: 'text' | 'tel' | 'email'; a: astroHTML
     const $ = <T extends HTMLElement>(s: string) => form.querySelector<T>(s)!;
     const steps = [...form.querySelectorAll<HTMLElement>('.step')];
     const bars = [...form.querySelectorAll<HTMLElement>('.progress span')];
-    const perStep: (Field | 'fotos')[][] = [['werk', 'omschrijving'], ['budget', 'planning'], ['fotos'], ['naam', 'telefoon', 'email', 'postcode', 'plaats', 'privacy']];
+    const perStep: (Field | 'fotos')[][] = [['werk'], ['budget'], ['planning'], ['omschrijving', 'fotos'], ['naam', 'telefoon', 'email', 'postcode', 'plaats', 'privacy']];
     const prev = $<HTMLButtonElement>('[data-prev]'), next = $<HTMLButtonElement>('[data-next]'), submit = $<HTMLButtonElement>('[data-submit]');
     const err = $('[data-error]'), list = $('[data-files]'), picker = $<HTMLInputElement>('[name="fotos"]');
     const label = submit.textContent;
+    const last = steps.length - 1;
     let i = 0, photos: File[] = [], preparing: Promise<void> = Promise.resolve(), photoError = '';
 
     const show = (errors: Errors, names: (Field | 'fotos')[]) => {
@@ -110,11 +115,12 @@ const contact: { n: string; l: string; t: 'text' | 'tel' | 'email'; a: astroHTML
       steps.forEach((s, n) => s.classList.toggle('active', n === i));
       bars.forEach((x, n) => x.classList.toggle('on', n <= i));
       $('[data-step-num]').textContent = String(i + 1);
-      prev.hidden = i === 0; next.hidden = i === 3; submit.hidden = i !== 3; say('');
+      prev.hidden = i === 0; next.hidden = i === last; submit.hidden = i !== last; say('');
     };
     const go = (to: number) => {
-      i = to; render(); if (i === 3) loadTurnstile();
-      form.scrollIntoView({ block: 'start' });
+      i = to; render(); if (i === last) loadTurnstile();
+      const { top } = form.getBoundingClientRect();
+      if (top < 0 || top > innerHeight / 2) form.scrollIntoView({ block: 'start' });
       steps[i].querySelector<HTMLElement>('legend')?.focus({ preventScroll: true });
     };
     const checkStep = (n: number) => show({ ...validate(new FormData(form)).errors, fotos: photoError || undefined }, perStep[n]);
@@ -165,11 +171,16 @@ const contact: { n: string; l: string; t: 'text' | 'tel' | 'email'; a: astroHTML
       show({}, [n]);
     });
     next.addEventListener('click', async () => { await preparing; if (checkStep(i)) go(i + 1); });
+    // Budget and planning: a click or tap on an answer goes straight to the next step. The arrow keys only select (detail is 0).
+    form.addEventListener('click', (e) => {
+      const el = e.target as HTMLInputElement, from = i;
+      if (el.type === 'radio' && e.detail > 0) setTimeout(() => { if (i === from) next.click(); }, 220);
+    });
     prev.addEventListener('click', () => go(i - 1));
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (i < 3) { next.click(); return; }
-      if (!checkStep(3)) return;
+      if (i < last) { next.click(); return; }
+      if (!checkStep(last)) return;
       submit.disabled = true; submit.textContent = 'Versturen…'; say('');
       try {
         const body = new FormData(form); body.delete('fotos'); photos.forEach((p) => body.append('fotos', p));

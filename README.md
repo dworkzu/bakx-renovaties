@@ -25,7 +25,7 @@ Logo tagline: `python3 scripts/logo-tagline.py "BINNEN · BUITEN · RENOVATIE"`
 
 ## Before go-live (TODO)
 - [ ] Project photos: written permission from Bakx and the homeowner; town and what Bakx did
-- [ ] Add the other projects with before and after photos (about 40 photos are coming)
+- [ ] Per project: town, what Bakx did, written permission from the homeowner; before photos if they exist
 - [ ] Portrait of Matthijs and the team
 - [ ] Form: Cloudflare Turnstile keys, Resend account with verified domain (SPF, DKIM), variables in Netlify, then one real test request
 - [ ] Processing agreements with Netlify, Resend and Cloudflare; retention period

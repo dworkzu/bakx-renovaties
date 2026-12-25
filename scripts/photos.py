@@ -15,10 +15,11 @@ def export(src: Path, out: Path, widths: tuple[int, ...], phone: bool = False) -
     im = ImageOps.exif_transpose(Image.open(src)).convert('RGB')
     out.mkdir(parents=True, exist_ok=True)
     for w in widths:
+        w = min(w, im.width)  # never enlarge; set `max` in projects.ts when this happens
         small = im.resize((w, round(w * im.height / im.width)), Image.LANCZOS)
         small.save(out / f'{src.stem}-{w}.webp', quality=66 if phone else 78, method=5)
         small.save(out / f'{src.stem}-{w}.avif', quality=44 if phone else 55, speed=4)
-    print(src.stem, 'ratio', round(im.width / im.height, 3))
+    print(src.stem, 'ratio', round(im.width / im.height, 3), 'max', min(im.width, widths[0]))
 
 
 if sys.argv[1] == 'home':

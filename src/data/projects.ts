@@ -3,35 +3,92 @@
  * Photos: `python3 scripts/photos.py project SLUG FOLDER` prints each photo's name and ratio.
  * Before and after: photograph both from the same spot if possible and add them to `pairs`.
  */
-export interface Photo { name: string; ratio: number; alt: string }
+/** `max`: width of the largest file, only when it is smaller than 1600 px */
+export interface Photo { name: string; ratio: number; alt: string; max?: number }
 export interface Project {
   slug: string;
   title: string;
+  /** Small label on the photo tiles */
+  tag: string;
   /** Town only, never a street. Leave out if unknown. */
   place?: string;
   text: string;
   photos: Photo[];
   pairs?: { before: Photo; after: Photo }[];
-  /** Shown on the homepage */
+  /** Shown on the homepage. Order of the tiles there: wide, narrow, narrow, wide, wide, narrow */
   featured?: boolean;
+  /** One photo only: shown small at the bottom of the projects page */
+  small?: boolean;
   /** Photos were retouched: shows a note */
   edited?: boolean;
 }
 
-// TODO: about 40 photos with before and after pairs are coming from the client
+// TODO from client, for every project: town, permission from the homeowner, and what exactly Bakx did.
+// The texts only describe what the photos show. No clear before and after pairs were in the first set of photos.
 export const projects: Project[] = [
   {
-    slug: 'tuin-met-zwembad',
-    title: 'Tuin met zwembad',
-    // TODO from client: town, and what exactly Bakx did here (pool, terrace, lawn, extension?)
+    slug: 'tuin-met-zwembad', title: 'Tuin met zwembad', tag: 'Tuinen', featured: true, edited: true,
     text: 'Een verhoogd zwembad met vlonder, een terras in lichte tegels en een ruim gazon, bij een huis met rieten kap.',
-    featured: true,
-    edited: true,
     photos: [
       { name: 'overzicht', ratio: 1.5, alt: 'Gazon, terras met eettafel en zwembad achter een huis met rieten kap' },
       { name: 'zwembad', ratio: 0.801, alt: 'Zwembad met houten vlonder en volwassen bomen' },
       { name: 'huis', ratio: 0.8, alt: 'Glazen achtergevel met eettafel op het terras' },
+      { name: 'terras', ratio: 0.815, max: 1200, alt: 'Terras in grote grijze tegels met een lange eettafel, uitkijkend op het gazon' },
+      { name: 'grindpad', ratio: 0.852, max: 1200, alt: 'Slingerend pad van licht grind tussen de borders' },
     ],
   },
+  {
+    slug: 'houten-veranda', title: 'Houten veranda', tag: 'Overkapping', featured: true,
+    text: 'Een ruime veranda in hout met een zithoek, een lamellenwand aan de zijkant en verlichting voor de avond.',
+    photos: [
+      { name: 'avond', ratio: 1.533, alt: 'Verlichte houten veranda met zithoek in de avond' },
+      { name: 'overdag', ratio: 1.418, alt: 'Dezelfde houten veranda overdag, met gazon en tegelpad ervoor' },
+    ],
+  },
+  {
+    slug: 'stadstuin-met-overkapping', title: 'Stadstuin met overkapping', tag: 'Overkapping', featured: true,
+    text: 'Een lange stadstuin met achterin een overkapping in licht en zwart hout. Lichte tegels en verhoogde borders lopen langs het gras.',
+    photos: [
+      { name: 'overzicht', ratio: 1.55, alt: 'Lange stadstuin met gras, verhoogde borders en achterin een houten overkapping' },
+      { name: 'zithoek', ratio: 0.758, max: 1164, alt: 'Zithoek onder de overkapping, met houten balken en wandlampen' },
+      { name: 'gazon', ratio: 0.938, max: 1200, alt: 'Gras tussen lichte tegels en verhoogde borders, met het huis op de achtergrond' },
+    ],
+  },
+  {
+    slug: 'tuin-met-pergola', title: "Tuin met pergola's", tag: 'Tuinen', featured: true,
+    text: "Een pad met houtnerf loopt onder verlichte pergola's door, langs grind en borders, naar een vlonder met loungebank.",
+    photos: [
+      { name: 'avond', ratio: 1.434, alt: "Pad onder twee verlichte houten pergola's in de avond" },
+      { name: 'verlichting', ratio: 1.449, alt: 'Tuin in de avond met verlichting langs het pad, gras en een vlonder' },
+      { name: 'pad', ratio: 1.197, max: 1408, alt: 'Breed pad met houtnerf langs het gras, richting het huis' },
+      { name: 'vlonder', ratio: 1.224, max: 1440, alt: 'Vlonder met loungebank en een boom in een ronde plantenbak' },
+    ],
+  },
+  {
+    slug: 'tuin-met-vijver', title: 'Tuin met vijver', tag: 'Tuinen', featured: true,
+    text: 'Een verhoogde vijver, een overkapt terras en een eethoek op een vlonder, met een roestbruine wand en verlichting in de vloer.',
+    photos: [
+      { name: 'avond', ratio: 1.549, max: 1286, alt: 'Eethoek op een vlonder in de avond, voor een verlichte roestbruine wand' },
+      { name: 'vijver', ratio: 1.48, max: 1286, alt: 'Verhoogde vijver met verlichting en een vijgenboom in de avond' },
+      { name: 'overkapping', ratio: 1.333, max: 1286, alt: 'Overkapt terras met uitzicht op de vijver en het gras' },
+      { name: 'overdag', ratio: 1.319, max: 1488, alt: 'Achtertuin overdag met gras, vijver en overkapt terras' },
+    ],
+  },
+  {
+    slug: 'oprit-met-grind', title: 'Oprit met licht grind', tag: 'Oprit', featured: true, small: true,
+    text: 'Een ruime oprit van licht grind voor een wit huis met rieten kap.',
+    photos: [{ name: 'oprit', ratio: 0.789, max: 1200, alt: 'Oprit van licht grind voor een wit huis met rieten kap' }],
+  },
+  {
+    slug: 'aluminium-overkapping', title: 'Terras met overkapping', tag: 'Terras', small: true,
+    text: 'Een verhoogd terras in grote lichte tegels, met een antracietkleurige overkapping.',
+    photos: [{ name: 'terras', ratio: 0.753, max: 735, alt: 'Verhoogd terras in lichte tegels met een antracietkleurige overkapping' }],
+  },
+  {
+    slug: 'tuin-met-kunstgras', title: 'Gras en klinkers', tag: 'Bestrating', small: true,
+    text: 'Een klinkerpad met strakke randen langs het gras, naar een houten overkapping.',
+    photos: [{ name: 'tuin', ratio: 0.753, max: 735, alt: 'Klinkerpad en gras voor een houten overkapping' }],
+  },
 ];
-export const photoWidths = [1600, 800] as const;
+/** Widths made by scripts/photos.py */
+export const widthsOf = ({ max = 1600 }: Photo): number[] => (max > 800 ? [max, 800] : [max]);

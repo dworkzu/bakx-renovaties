@@ -1,12 +1,12 @@
 ---
-interface Props { title?: string; text?: string; }
-const { title = 'Laten we je plannen samen bekijken', text = 'Plan een vrijblijvende kennismaking. We komen kosteloos langs en je ontvangt binnen 3 werkdagen een uitgewerkte offerte.' } = Astro.props;
+interface Props { title?: string; text?: string; href?: string; }
+const { title = 'Laten we je plannen samen bekijken', text = 'Plan een vrijblijvende kennismaking. We komen kosteloos langs en je ontvangt binnen 3 werkdagen een uitgewerkte offerte.', href = '/offerte-aanvragen/' } = Astro.props;
 ---
 <section class="cta">
   <div class="container">
     <span class="eyebrow">Kennismaken</span>
     <h2>{title}</h2>
     <p>{text}</p>
-    <div class="btn-row"><a class="btn btn-sand" href="/offerte-aanvragen/">Plan een kennismaking</a></div>
+    <div class="btn-row"><a class="btn btn-sand" href={href}>Plan een kennismaking</a></div>
   </div>
 </section>

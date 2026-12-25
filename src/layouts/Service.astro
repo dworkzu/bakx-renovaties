@@ -2,7 +2,7 @@
 import Base from './Base.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Picture from '../components/Picture.astro';
-import { photoWidths, projects } from '../data/projects';
+import { projects, widthsOf } from '../data/projects';
 
 interface Props {
   title: string; description: string; eyebrow: string; heading: string; intro: string;
@@ -31,7 +31,7 @@ const img = projects.find((p) => p.slug === slug)?.photos.find((f) => f.name ===
 
   <section>
     <div class:list={['container', { feature: img }]}>
-      {img && <Picture dir={`projecten/${slug}`} name={img.name} widths={photoWidths} ratio={img.ratio} alt={img.alt} sizes="(max-width: 860px) 100vw, 50vw" />}
+      {img && <Picture dir={`projecten/${slug}`} name={img.name} widths={widthsOf(img)} ratio={img.ratio} alt={img.alt} sizes="(max-width: 860px) 100vw, 50vw" />}
       <div class:list={["feature-text", { "max-w-3xl": !img }]}>
         <h2>{includesTitle}</h2>
         <slot />

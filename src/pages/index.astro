@@ -1,65 +1,111 @@
 ---
 import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
 import Picture from '../components/Picture.astro';
-import ProjectView from '../components/ProjectView.astro';
 import QuoteForm from '../components/QuoteForm.astro';
-import { projects } from '../data/projects';
+import { projects, widthsOf } from '../data/projects';
 import { site } from '../site.config';
 import '../styles/home.css';
 // The hero, Binnen and Buiten images come from one generated image (see public/images/home/CREDITS.md).
 // Keep the "Sfeerimpressie" label as long as it is used. Project photos are real.
+const wide = [0, 3, 4];
 const b = site.business;
-const featured = projects.filter((p) => p.featured).slice(0, 3);
+const featured = projects.filter((p) => p.featured).slice(0, 6);
 ---
 <Base overlay form>
   <section class="h-hero">
-    <Picture dir="home" name="hero" widths={[2400, 1600]} ratio={1.771} portrait={{ name: 'hero-staand', widths: [1080, 760] }}
-      alt="Sfeerimpressie: wit huis met rieten kap en grote glazen puien, zwembad, terras en gazon" eager />
-    <div class="container h-hero-copy">
-      <h1><span>Een huis verdient aandacht.</span> <span>Wij weten wat het nodig heeft.</span></h1>
-      <div class="h-hero-foot">
-        <p>Van een kleine verandering tot een complete metamorfose. Bakx brengt ideeën tot leven, binnen én buiten.</p>
+    <div class="h-hero-photo">
+      <Picture dir="home" name="hero" widths={[2400, 1600]} ratio={1.771} portrait={{ name: 'hero-staand', widths: [1080, 760] }}
+        alt="Sfeerimpressie: wit huis met rieten kap en grote glazen puien, zwembad, terras en gazon" eager />
+    </div>
+    <div class="container h-hero-grid">
+      <div class="h-hero-copy">
+        <h1><span>Een huis verdient aandacht.</span> <span>Wij weten wat het nodig heeft.</span></h1>
+        <p class="h-hero-text">Van een kleine verandering tot een complete metamorfose. Bakx brengt ideeën tot leven, binnen én buiten.</p>
         <a class="btn h-btn-light" href="#kennismaking">Plan een kennismaking</a>
+        <p class="h-label">Sfeerimpressie</p>
       </div>
-      <p class="h-label">Sfeerimpressie</p>
+      <div class="h-card" id="kennismaking">
+        <h2>Vertel ons wat je wilt</h2>
+        <QuoteForm />
+        <p class="h-call">Liever bellen? <a href={`tel:${b.phoneHref}`}>{b.phone}</a></p>
+      </div>
     </div>
   </section>
 
-  <section class="h-intro">
+  <section>
     <div class="container">
-      <p class="h-statement">Een nieuwe badkamer, een terras dat klopt met het huis, of alles tegelijk. Wij renoveren woning en tuin als één geheel, met één team en één vast aanspreekpunt.</p>
+      <div class="section-head">
+        <h2>Eén team voor <em>je hele huis</em></h2>
+        <p class="lead">Van een nieuwe badkamer tot een complete renovatie met tuin. Je hebt één vast aanspreekpunt en één planning.</p>
+      </div>
+      <div class="values h-values">
+        <div>
+          <Picture dir="home" name="binnen" widths={[1200, 700]} ratio={1} alt="" sizes="(max-width: 760px) 100vw, 30vw" />
+          <h3>Binnen</h3><p>Badkamer en toilet, stucwerk, schilderwerk en maatwerk in hout.</p><a class="link-arrow" href="/renovatie/">Bekijk renovatie</a>
+        </div>
+        <div>
+          <Picture dir="projecten/tuin-met-pergola" name="vlonder" widths={[1440, 800]} ratio={1.224} alt="" sizes="(max-width: 760px) 100vw, 40vw" />
+          <h3>Buiten</h3><p>Terras, gazon en groen, overkapping, schutting en verlichting.</p><a class="link-arrow" href="/tuinaanleg/">Bekijk tuinen</a>
+        </div>
+        <div>
+          <Picture dir="home" name="buiten" widths={[1200, 700]} ratio={1} alt="" sizes="(max-width: 760px) 100vw, 30vw" />
+          <h3>Complete renovatie</h3><p>Huis en tuin in één traject, op elkaar afgestemd van plan tot oplevering.</p><a class="link-arrow" href="#kennismaking">Bespreek je plannen</a>
+        </div>
+      </div>
+      <p class="h-note">De beelden bij Binnen en Complete renovatie zijn sfeerimpressies. De foto bij Buiten is van ons eigen werk.</p>
     </div>
-  </section>
-
-  <section class="h-duo">
-    <div class="container h-duo-grid">
-      <article>
-        <a href="/renovatie/" tabindex="-1" aria-hidden="true"><Picture dir="home" name="binnen" widths={[1200, 700]} ratio={1} alt="" sizes="(max-width: 760px) 100vw, 46vw" /></a>
-        <h2>Binnen</h2>
-        <p>Badkamer en toilet, stucwerk, schilderwerk en maatwerk in hout.</p>
-        <a class="link-arrow" href="/renovatie/">Bekijk renovatie</a>
-      </article>
-      <article>
-        <a href="/tuinaanleg/" tabindex="-1" aria-hidden="true"><Picture dir="home" name="buiten" widths={[1200, 700]} ratio={1} alt="" sizes="(max-width: 760px) 100vw, 46vw" /></a>
-        <h2>Buiten</h2>
-        <p>Terras, gazon en groen, overkapping, schutting en verlichting.</p>
-        <a class="link-arrow" href="/tuinaanleg/">Bekijk tuinen</a>
-      </article>
-    </div>
-    <div class="container"><p class="h-duo-note">De beelden hierboven zijn sfeerimpressies. De foto's hieronder zijn van ons eigen werk.</p></div>
   </section>
 
   <section class="bg-cream">
-    <div class="container grid gap-24">
-      {featured.map((p) => (
-        <ProjectView project={p}><p class="mt-6"><a class="link-arrow" href="/projecten/">Bekijk projecten</a></p></ProjectView>
-      ))}
+    <div class="container split">
+      <div>
+        <h2>Eerst goed kijken, <em>dan pas bouwen</em></h2>
+        <p>Elk huis vraagt om iets anders. Daarom komen we langs, luisteren we naar je plannen en kijken we wat er nodig is. Daarna krijg je een offerte die per onderdeel is uitgewerkt.</p>
+        <p>We werken met een vast team van vakmensen. Je weet dus wie er bij je thuis aan het werk is, binnen en buiten.</p>
+        <div class="btn-row"><a class="btn" href="/werkwijze/">Bekijk onze werkwijze</a></div>
+      </div>
+      <Picture dir="projecten/tuin-met-pergola" name="verlichting" widths={[1600, 800]} ratio={1.449} alt="Tuin in de avond met verlichting langs het pad, gras en een vlonder" sizes="(max-width: 860px) 100vw, 55vw" class="split-photo" />
     </div>
   </section>
 
-  <section class="h-steps">
+  <section class="bg-deep">
     <div class="container">
-      <h2>Eerst goed kijken, dan pas bouwen</h2>
+      <div class="center-copy">
+        <span class="eyebrow">Vakkundig gebouwd, lang genieten</span>
+        <h2>Efficiënt, professioneel en <em>tot in detail</em> uitgevoerd</h2>
+        <p>Of het nu gaat om een badkamer, een overkapping of een complete renovatie: alles wordt uitgevoerd volgens afspraak. Met oog voor je omgeving, je privacy en een nette werkplek, ook tijdens de bouw.</p>
+      </div>
+      <div class="pillars">
+        <div><span class="tick" aria-hidden="true">✓</span><h3>Eén vast aanspreekpunt</h3><p>Van stucwerk tot terras: wij coördineren het traject en zorgen dat alles op elkaar aansluit.</p></div>
+        <div><span class="tick" aria-hidden="true">✓</span><h3>2 jaar garantie</h3><p>Op het uitgevoerde werk. De voorwaarden staan in onze <a class="text-white" href="/algemene-voorwaarden/">algemene voorwaarden</a>.</p></div>
+        <div><span class="tick" aria-hidden="true">✓</span><h3>Netjes werken</h3><p>We houden de werkplek schoon en overzichtelijk, zodat je thuis prettig blijft.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head center">
+        <h2>Ons werk, <em>buiten</em></h2>
+        <p class="lead">Foto's van projecten die we hebben uitgevoerd.</p>
+      </div>
+      <div class="mosaic">
+        {featured.map((p, i) => (
+          <a class:list={['tile-card', { wide: wide.includes(i) }]} href={`/projecten/#${p.slug}`}>
+            <Picture dir={`projecten/${p.slug}`} name={p.photos[0].name} widths={widthsOf(p.photos[0])} ratio={p.photos[0].ratio} alt={p.photos[0].alt}
+              sizes={wide.includes(i) ? '(max-width: 560px) 100vw, 66vw' : '(max-width: 560px) 100vw, (max-width: 860px) 50vw, 33vw'} />
+            <div class="tile-meta"><span class="badge">{p.tag}</span><h3>{p.title}</h3>{p.place && <p>{p.place}</p>}</div>
+          </a>
+        ))}
+      </div>
+      <div class="btn-row btn-row-center"><a class="btn btn-line" href="/projecten/">Bekijk projecten</a></div>
+    </div>
+  </section>
+
+  <section class="h-steps bg-cream">
+    <div class="container">
+      <h2>Zo gaan we <em>te werk</em></h2>
       <ol>
         <li><h3>Kennismaking</h3><p>Bel ons of vul het formulier in. We nemen contact met je op om af te spreken.</p></li>
         <li><h3>Bezoek op locatie</h3><p>Kosteloos en vrijblijvend. We bespreken je wensen, stijl en budget.</p></li>
@@ -69,29 +115,15 @@ const featured = projects.filter((p) => p.featured).slice(0, 3);
     </div>
   </section>
 
-  <section class="bg-deep">
-    <div class="container grid gap-x-20 gap-y-16 md:grid-cols-2">
+  <section>
+    <div class="container h-about">
+      <h2>Matthijs Bakx</h2>
       <div>
-        <h2>Matthijs Bakx</h2>
-        <p class="max-w-lg">Matthijs is de oprichter van Bakx. Vanuit Oosterhout renoveert het team huizen en tuinen in heel Noord-Brabant. Je hebt één vast aanspreekpunt, van het eerste bezoek tot de oplevering.</p>
-        <p class="mt-6"><a class="link-arrow on-dark" href="/over-ons/">Lees meer over ons</a></p>
-      </div>
-      <div>
-        <h2>2 jaar garantie</h2>
-        <p class="max-w-lg">Op het uitgevoerde werk. De voorwaarden staan in onze <a class="text-white" href="/algemene-voorwaarden/">algemene voorwaarden</a>.</p>
+        <p class="h-statement">Matthijs is de oprichter van Bakx. Vanuit Oosterhout renoveert het team huizen en tuinen in heel Noord-Brabant. Je hebt één vast aanspreekpunt, van het eerste bezoek tot de oplevering.</p>
+        <p class="mt-8"><a class="link-arrow" href="/over-ons/">Lees meer over ons</a></p>
       </div>
     </div>
   </section>
 
-  <section class="h-form" id="kennismaking">
-    <div class="container h-form-grid">
-      <div class="h-form-copy">
-        <h2>Vertel ons over je plannen</h2>
-        <p>Vier korte stappen, ongeveer 2 minuten. Je zit nergens aan vast.</p>
-        <p>Liever direct contact?</p>
-        <p class="h-contact"><a href={`tel:${b.phoneHref}`}>{b.phone}</a><a href={`mailto:${b.email}`}>{b.email}</a></p>
-      </div>
-      <QuoteForm />
-    </div>
-  </section>
+  <CtaBand href="#kennismaking" />
 </Base>
