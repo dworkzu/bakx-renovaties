@@ -15,8 +15,13 @@ export interface World {
   /** Hidden when looking inside */
   outside: THREE.Object3D[];
   lamps: G;
+  /** White lines of the new design, for the plan chapter */
+  plan: THREE.LineSegments<THREE.BufferGeometry, THREE.LineBasicMaterial>;
+  scaffold: G;
   /** Lights inside the house */
   rooms: THREE.PointLight[];
+  /** Garden lights; userData.on is their evening strength */
+  garden: THREE.PointLight[];
   glow: THREE.MeshStandardMaterial[];
   apply(state: State): void;
 }
@@ -27,7 +32,7 @@ const SHED: k.Rect = [-7.6, 7.2, -3.7, 12];
 const TERRACE: k.Rect = [-7, 0, 8, 5];
 const inRect = (x: number, z: number, r: k.Rect, m = 0) => x > r[0] - m && x < r[2] + m && z > r[1] - m && z < r[3] + m;
 
-export function buildWorld(light: boolean): World {
+export async function buildWorld(light: boolean, pause: () => Promise<void>): Promise<World> {
   const root = new THREE.Group();
   const parts: World['parts'] = {};
   const outside: THREE.Object3D[] = [], glow: THREE.MeshStandardMaterial[] = [];
@@ -49,8 +54,7 @@ export function buildWorld(light: boolean): World {
   const cedar = k.wood('#a9703f', 0.09, 'h', { spread: 0.04 });
 
   // ---------- Ground ----------
-  const soil = k.mottled('#6a5a47', 4, 0.07);
-  const groundOf = (mat: THREE.Material, parent: THREE.Object3D, patch: boolean, y: number) => {
+    const groundOf = (mat: THREE.Material, parent: THREE.Object3D, patch: boolean, y: number) => {
     const s = new THREE.Shape([new THREE.Vector2(-8, -9), new THREE.Vector2(8, -9), new THREE.Vector2(8, 14), new THREE.Vector2(-8, 14)]);
     const [a, b, c, d] = POND;
     if (!patch) { const h = new THREE.Path(); h.moveTo(a, b); h.lineTo(a, d); h.lineTo(c, d); h.lineTo(c, b); h.closePath(); s.holes.push(h); }
@@ -61,11 +65,6 @@ export function buildWorld(light: boolean): World {
     g.computeVertexNormals();
     return k.add(parent, k.worldUV(g), mat, [0, y, 0], false);
   };
-  // Model base: four edges so the pond can go down
-  box(root, soil, [-8, -1.7, 13.98], [8, -0.01, 14]); box(root, soil, [7.98, -1.7, -9], [8, -0.01, 14]);
-  box(root, soil, [-8, -1.7, -9], [-7.98, -0.01, 14]); box(root, soil, [-8, -1.7, -9], [8, -0.01, -8.98]);
-  box(root, soil, [-8, -1.72, -9], [8, -1.7, 14]);
-
   // Grass that disappears under the pond is a separate patch
   const pondPatch: G[] = [];
   const free = (patch: boolean) => (): [number, number] | null => {
@@ -123,6 +122,7 @@ export function buildWorld(light: boolean): World {
   k.tree(g2h, 6.6, -3.4, 4.8, 1.45, ['#8d9c4d', '#a7a853', '#73883f'], 5);
   k.tree(g2h, -6.9, 6, 4.3, 1.05, ['#8d9c4d', '#a7a853', '#73883f'], 4);
 
+  await pause();
   // ---------- Terrace ----------
   const [tx0, , tx1, tz1] = TERRACE;
   const paving = (g: G, w: number, d: number, gap: number, cols: string[], mat: THREE.Material, wobble = 0) => {
@@ -182,6 +182,7 @@ export function buildWorld(light: boolean): World {
   // Stepping stones to the covered seating area, for every new terrace
   for (const [i, c] of [[1, '#c2bdb3'], [2, '#cdb892'], [3, '#c2bdb3']] as const) for (let s = 0; s < 3; s++) box(parts.terras[i], plain(c, 0.8), [-5.1, 0, 5.15 + s * 0.68], [-3.9, 0.07, 5.68 + s * 0.68]);
 
+  await pause();
   // ---------- Fence ----------
   const fenceRuns: [number, number, number, number][] = [[-7.95, -8.9, -7.95, 13.9]];
   k.reseed(51);
@@ -204,6 +205,7 @@ export function buildWorld(light: boolean): World {
   slats(part('erf', 2, true), cedar, plain('#7d5533', 0.8));
   const f3 = part('erf', 3, true); k.hedge(f3, [-7.98, 0, -8.9], [-7.4, 1.95, 13.9], ['#44703a', '#38602f', '#528046'], 0.1);
 
+  await pause();
   // ---------- Shed / covered seating ----------
   k.reseed(61);
   const s0 = part('overkapping', 0, true), shedWood = k.wood('#7d6c57', 0.15, 'v', { spread: 0.07 });
@@ -242,6 +244,7 @@ export function buildWorld(light: boolean): World {
   cover(part('overkapping', 1, true), 0.13, black, k.wood('#a9703f', 0.09, 'v', { spread: 0.04 }), k.tiles('#aaa69d', '#7b776f', 0.8), false);
   cover(part('overkapping', 2, true), 0.2, oak, k.wood('#a87c4e', 0.18, 'h'), k.tiles('#c6b08a', '#9d8963', 0.6, { rough: 0.8 }), true);
 
+  await pause();
   // ---------- Water ----------
   const w0 = part('water', 0, true); // Rotary clothes line
   cyl(w0, steel, [2.4, 0, 9.4], 0.025, 1.9);
@@ -269,6 +272,7 @@ export function buildWorld(light: boolean): World {
     for (const x of [-0.28, 0.22]) for (const y of [-0.85, 0.8]) box(s, oakH, [x, 0, y], [x + 0.06, 0.24, y + 0.06]);
   }
 
+  await pause();
   // ---------- House: walls ----------
   const W = HOUSE, T = 0.3, split = 2.92;
   const holes: k.Rect[][] = [
@@ -338,6 +342,7 @@ export function buildWorld(light: boolean): World {
     for (const x of [-2.7, -2, -1.3]) { box(g, black, [x - 0.008, 1.9, 1.49], [x + 0.008, h, 1.51]); add2(g, new THREE.SphereGeometry(0.12, 16, 10), lamp, [x, 1.85, 1.5]); }
   }
 
+  await pause();
   // ---------- Roof ----------
   const pitch = Math.atan2(W.ridge - W.eave, 4), over = 0.38, len = 4 / Math.cos(pitch) + over, wide = 10.5;
   const slopes = (g: G, make: (s: G, garden: boolean) => void) => [0, Math.PI].forEach((ry) => {
@@ -379,6 +384,7 @@ export function buildWorld(light: boolean): World {
     const h = new THREE.Group(); g.add(h); outside.push(h); cyl(h, i ? black : plain('#8f9088', 0.7, 0.3), [4.82, 0.1, 0.1], 0.045, 5.05);
   });
 
+  await pause();
   // ---------- Interior ----------
   const back = -5.4, fl = 0.09, up = 3, room = new THREE.Group(); root.add(room);
   box(room, plain('#d9d3c6', 1), [-4.7, 2.68, back], [4.7, 2.98, -0.31]);
@@ -493,6 +499,28 @@ export function buildWorld(light: boolean): World {
   bath(1, k.tiles('#d8cdbb', '#c3b7a3', 0.8, { vein: true, spread: 0.01 }), k.tiles('#cbbfab', '#b0a48f', 0.8, { spread: 0.01 }), oakH, brass, plain('#f7f5f0', 0.25));
   bath(2, k.tiles('#4a4e4c', '#3a3d3c', 0.8, { spread: 0.012 }), k.tiles('#3d403f', '#2e3130', 0.8, { spread: 0.01 }), k.wood('#7b5637', 0.2, 'h'), brass, plain('#1f2020', 0.4));
 
+  await pause();
+  // ---------- Scaffold (only in the story) ----------
+  const scaffold = new THREE.Group(); root.add(scaffold); scaffold.visible = false;
+  const tube = plain('#b9bdbe', 0.35, 0.8), plank = k.wood('#b99a6b', 0.2, 'h');
+  for (const z of [0.18, 0.86]) for (let i = 0; i < 6; i++) cyl(scaffold, tube, [-4.9 + i * 1.96, 0, z], 0.028, 6.3, 0.028, 8);
+  for (const y of [2.15, 4.2]) { box(scaffold, plank, [-5, y, 0.2], [5, y + 0.05, 0.84]); for (const h of [0.5, 1]) box(scaffold, tube, [-5, y + h, 0.84], [5, y + h + 0.045, 0.885]); }
+  for (let i = 0; i < 5; i += 2) { const d = cyl(scaffold, tube, [0, -1.45, 0], 0.022, 2.9, 0.022, 8); d.position.set(-3.92 + i * 1.96, 1.1, 0.9); d.rotation.z = 0.74; }
+
+  // ---------- Design lines ----------
+  const segs: number[] = [], v = new THREE.Vector3(), size = new THREE.Vector3();
+  root.updateMatrixWorld(true);
+  const trace = (o: THREE.Object3D) => o.traverse((m) => {
+    if (!(m instanceof THREE.Mesh) || m instanceof THREE.InstancedMesh || !/Box|Extrude/.test(m.geometry.type)) return;
+    m.geometry.computeBoundingBox(); m.geometry.boundingBox!.getSize(size); if (Math.max(size.x, size.y, size.z) < 0.9) return;
+    const e = new THREE.EdgesGeometry(m.geometry, 30).attributes.position;
+    for (let i = 0; i < e.count; i++) { v.fromBufferAttribute(e, i).applyMatrix4(m.matrixWorld); segs.push(v.x, v.y, v.z); }
+  });
+  [parts.pui[2], parts.dak[1], parts.overkapping[1], parts.water[2], parts.terras[1], right, left].forEach(trace);
+  const planGeo = new THREE.BufferGeometry(); planGeo.setAttribute('position', new THREE.Float32BufferAttribute(segs, 3));
+  const plan = new THREE.LineSegments(planGeo, new THREE.LineBasicMaterial({ color: '#fff4dc', transparent: true, opacity: 0, depthTest: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false }));
+  plan.visible = false; plan.renderOrder = 5; plan.frustumCulled = false; root.add(plan);
+
   // ---------- Evening lights ----------
   const pl = (x: number, y: number, z: number, i: number, d: number) => { const l = new THREE.PointLight('#ffc27a', i, d, 1.6); l.position.set(x, y, z); lamps.add(l); return l; };
   const rooms = [pl(-2, 2.2, -2.6, 16, 9), pl(2.8, 2, -1.7, 14, 9), pl(-2.4, 4.7, -2.4, 9, 7), pl(2.7, 4.7, -2.4, 9, 7)];
@@ -500,13 +528,13 @@ export function buildWorld(light: boolean): World {
   const poolLight = new THREE.PointLight('#59d6e6', 10, 7, 1.4); poolLight.position.set(2.5, -0.5, 9.8); lamps.add(poolLight);
 
   return {
-    root, parts, outside, lamps, glow, rooms,
+    root, parts, outside, lamps, glow, rooms, garden: [coverLight, terraceLight, poolLight], plan, scaffold,
     apply(state) {
       for (const id in parts) parts[id].forEach((g, i) => { g.visible = i === state[id]; });
       const [lo, hi] = facade[state.gevel];
       lower.forEach((m) => { m.material = lo; }); upper.forEach((m) => { m.material = hi; });
       pondPatch.forEach((p) => { p.visible = state.water === 0; });
-      coverLight.intensity = state.overkapping ? 14 : 0; terraceLight.intensity = state.terras || state.pui ? 9 : 0; poolLight.intensity = state.water === 2 ? 10 : 0;
+      coverLight.userData.on = state.overkapping ? 14 : 0; terraceLight.userData.on = state.terras || state.pui ? 9 : 0; poolLight.userData.on = state.water === 2 ? 10 : 0;
     },
   };
 }

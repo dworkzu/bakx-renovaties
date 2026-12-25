@@ -228,7 +228,7 @@ export function foliage(parent: THREE.Object3D, blobs: [number, number, number, 
   const v = new THREE.Vector3(), z = new THREE.Vector3(0, 0, 1);
   const list: typeof blobs = [];
   for (const b of blobs) for (let i = 0; i < Math.round(density * b[3] * (b[3] + b[4]) * 2); i++) list.push(b);
-  const inner = new THREE.MeshStandardMaterial({ color: shade(colors[0], -0.05), roughness: 1 });
+  const inner = new THREE.MeshStandardMaterial({ color: shade(colors[0], size > 0.3 ? -0.13 : -0.05), roughness: 1 });
   for (const b of blobs) { const m = add(parent, new THREE.SphereGeometry(1, 12, 9), inner, [b[0], b[1], b[2]]); m.scale.set(b[3] * 0.72, b[4] * 0.72, b[3] * 0.72); }
   return scatter(parent, leafGeo, leafMat, list.length, (o, i) => {
     const b = list[i];
@@ -284,6 +284,16 @@ export function ornamental(parent: THREE.Object3D, spots: [number, number, numbe
     const [x, z, s] = spots[Math.floor(i / 9)], a = rnd() * 6.3, r = between(0.1, 0.4) * s;
     o.position.set(x + Math.sin(a) * r, between(0.95, 1.25) * s, z + Math.cos(a) * r); o.rotation.set(0.3, a, 0, 'YXZ'); o.scale.set(0.03, 0.14 * s, 0.03);
   });
+}
+/** Big old tree for the surroundings: coarse leaves, no shadow */
+export function oakTree(parent: THREE.Object3D, x: number, z: number, h: number, colors: string[], density: number) {
+  const r = h * 0.42, blobs: [number, number, number, number, number][] = [];
+  add(parent, new THREE.CylinderGeometry(h * 0.018, h * 0.035, h * 0.6, 8), plain('#4d4236', 1), [x, h * 0.3, z], false);
+  for (let i = 0; i < 12; i++) {
+    const a = i * 2.4, d = i === 0 ? 0 : r * between(0.35, 0.85), s = r * between(0.34, 0.52);
+    blobs.push([x + Math.sin(a) * d, h * between(0.42, 0.88) - (d / r) * h * 0.08, z + Math.cos(a) * d, s, s * 0.72]);
+  }
+  foliage(parent, blobs, colors, density, 0.4).castShadow = false;
 }
 export function tree(parent: THREE.Object3D, x: number, z: number, h: number, r: number, colors: string[], stems = 1, density = 260) {
   const bark = plain('#5d4c3c', 1), blobs: [number, number, number, number, number][] = [];

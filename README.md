@@ -7,13 +7,13 @@ Home, Tuinaanleg (+ Terrassen en bestrating, Overkappingen en schuttingen, Gazon
 
 Design v2 (luxury): Fraunces serif headings + Manrope body, sharp buttons, full-screen hero ready for a large photo.
 
-## Configurator (homepage)
-Old house and garden to new, in 3D. All drawn in code, no external models or images.
-- `src/configurator/options.ts`: categories, options, styles and the order of the slider (edit texts here)
-- `src/configurator/scene.ts`: the house and garden, one version per option; `kit.ts` holds the materials
-- `src/configurator/viewer.ts`: camera, light, before/after; `ui.ts`: the controls
-- three.js loads on the visitor's first interaction, before that a poster image shows (`public/images/configurator/`). Changed the old house or the default style? Render the posters again.
-- Choices go to the request form through sessionStorage; nothing is sent until the visitor submits the form
+## Scroll story and configurator (homepage)
+Scrolling turns an old house and garden into a new one, walks through the rooms, and ends in the configurator. All 3D is made in code, no external models or images.
+- `src/configurator/options.ts`: chapters, categories, options, styles and when each part changes (edit texts here)
+- `src/configurator/scene.ts`: house and garden, one version per option; `kit.ts` materials; `landscape.ts` sky, meadow, trees
+- `src/configurator/viewer.ts`: camera per chapter (`rail`), light, before/after; `ui.ts`: scrolling and controls
+- three.js loads on the visitor's first interaction; until then a poster shows (`public/images/configurator/`). Changed the old house, the sky or the first camera position? Render the posters again (landscape 1920x1080, portrait 900x1600)
+- Choices go to the request form through sessionStorage, only after the visitor touched a control; nothing is sent until the form is submitted
 
 Logo tagline: `python3 scripts/logo-tagline.py "BINNEN · BUITEN · RENOVATIE"`
 

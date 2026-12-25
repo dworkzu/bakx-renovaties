@@ -1,55 +1,70 @@
-/* Configurator: landing hero with the 3D house on the left and the choices on the right */
-.cfg { padding: 0; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 25rem; min-height: calc(100svh - 5.5rem); background: var(--paper); }
-.cfg-stage { position: relative; overflow: hidden; min-height: 38rem; background: linear-gradient(180deg, #cfdcdd 0%, #ebe8dd 48%, #ddd0b6 100%); color: var(--deep); }
-.cfg-stage::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #0b151d 0%, #182a28 60%, #0f1c17 100%); opacity: 0; transition: opacity .6s; }
-.cfg-stage.is-night { color: #fff; }
-.cfg-stage.is-night::before { opacity: 1; }
+/* Landing page: one full-screen picture that stays put while you scroll through the story, then becomes the configurator */
+.cfg { padding: 0; position: relative; background: #101a15; height: calc(100vh * 11.7); height: calc(100svh * 11.7); }
+.cfg-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; color: #fff; background: #b9b59c; }
 .cfg-poster, .cfg canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.cfg-poster { object-fit: cover; max-width: none; transition: opacity .5s .1s; }
-.cfg canvas { display: block; opacity: 0; transition: opacity .4s; cursor: grab; }
-.cfg canvas:active { cursor: grabbing; }
+.cfg-poster { object-fit: cover; max-width: none; }
+.cfg canvas { display: block; opacity: 0; transition: opacity .6s; pointer-events: none; }
 .cfg .is-live canvas { opacity: 1; }
-.cfg .is-live .cfg-poster { opacity: 0; }
 .cfg .is-static canvas { display: none; }
+.is-new .cfg-poster { filter: brightness(1.05); }
+.cfg-veil { position: absolute; inset: 0; background: #0b120e; opacity: 0; pointer-events: none; }
+.cfg-scrim { position: absolute; inset: 0; pointer-events: none; transition: opacity .6s; background: linear-gradient(180deg, rgba(8, 15, 11, .5) 0%, rgba(8, 15, 11, 0) 20%), linear-gradient(0deg, rgba(8, 15, 11, .72) 0%, rgba(8, 15, 11, 0) 34%), radial-gradient(75% 85% at 0% 88%, rgba(8, 15, 11, .6) 0%, rgba(8, 15, 11, 0) 100%); }
 
-.cfg-intro { position: absolute; left: clamp(1.25rem, 3vw, 2.75rem); top: clamp(1.5rem, 4vh, 2.75rem); max-width: 27rem; pointer-events: none; transition: opacity .5s, transform .5s; }
-.cfg-intro h1 { font-size: clamp(2rem, 3.1vw, 3.1rem); margin-bottom: .9rem; color: inherit; }
-.cfg-intro h1 em { display: block; }
-.cfg-intro p { font-size: 1rem; line-height: 1.6; max-width: 21rem; margin: 0; }
-.cfg-stage.is-night h1 em { color: var(--sand); }
-
+/* Story */
+.cfg-chapter { position: absolute; left: clamp(1.25rem, 5vw, 5rem); bottom: 8.5rem; max-width: 36rem; opacity: 0; transform: translateY(1.5rem); transition: opacity .45s, transform .6s; pointer-events: none; }
+.cfg-chapter.is-on { opacity: 1; transform: none; transition-delay: .12s; }
+.cfg-chapter.is-on a { pointer-events: auto; }
+.cfg-chapter h1, .cfg-chapter h2 { color: #fff; font-size: clamp(2.5rem, 5.2vw, 4.9rem); line-height: 1.02; margin: 0 0 1.1rem; text-wrap: balance; }
+.cfg-chapter { text-shadow: 0 1px 22px rgba(8, 15, 11, .6); }
+.cfg-chapter h1 { font-size: clamp(2.3rem, 4.5vw, 4.3rem); }
+.cfg-chapter em { display: block; color: var(--sand); }
+.cfg-chapter p { font-size: 1.1rem; line-height: 1.6; max-width: 27rem; margin: 0; color: rgba(255, 255, 255, .92); }
+.cfg-skip { display: inline-flex; align-items: center; min-height: 44px; margin-top: .75rem; color: #fff; font-weight: 600; text-decoration-color: var(--sand); }
+.cfg-now { position: absolute; right: clamp(1.25rem, 5vw, 5rem); bottom: 8.5rem; margin: 0; font-family: var(--serif); font-weight: 300; font-size: 1.6rem; line-height: 1; }
 .cfg button { font: inherit; cursor: pointer; border-radius: 0; }
-.cfg-tools { position: absolute; right: 1.25rem; top: 1.25rem; display: flex; gap: .5rem; z-index: 3; }
+.cfg-nav { position: absolute; left: clamp(1.25rem, 5vw, 5rem); right: clamp(1.25rem, 5vw, 5rem); bottom: 2rem; display: flex; justify-content: space-between; padding-top: .5rem; border-top: 1px solid rgba(255, 255, 255, .3); }
+.cfg-nav button { min-height: 44px; padding: 0; background: none; border: 0; color: rgba(255, 255, 255, .8); font-size: .9rem; white-space: nowrap; }
+.cfg-nav button:hover { color: #fff; }
+.cfg-nav button[aria-current] { color: var(--sand); font-weight: 600; }
+.cfg-line { position: absolute; left: 0; right: 0; top: -2px; height: 3px; background: var(--sand); transform: scaleX(0); transform-origin: left; }
+.cfg-status { position: absolute; left: 50%; top: 7rem; transform: translateX(-50%); margin: 0; padding: .35rem .9rem; background: rgba(251, 249, 245, .92); color: var(--deep); font-size: .9rem; z-index: 3; width: max-content; max-width: calc(100% - 2.5rem); }
+.cfg-status:empty { display: none; }
+
+/* Configurator, slides in after the last chapter */
+.cfg-tools, .cfg-panel { opacity: 0; visibility: hidden; transition: opacity .5s, transform .6s, visibility 0s .6s; }
+.cfg-panel { transform: translateX(3rem); }
+[data-mode='free'] :is(.cfg-tools, .cfg-panel) { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+[data-mode='free'] :is(.cfg-story, .cfg-scrim) { opacity: 0; pointer-events: none; }
+[data-mode='free'] .cfg-story { visibility: hidden; }
+.cfg-story { transition: opacity .4s; }
+[data-mode='free'] canvas { pointer-events: auto; cursor: grab; }
+[data-mode='free'] canvas:active { cursor: grabbing; }
+.cfg-tools { position: absolute; left: clamp(1.25rem, 3vw, 2.75rem); top: 6.25rem; display: flex; gap: .5rem; z-index: 3; }
 .cfg-seg { display: flex; }
-.cfg-tools button { min-height: 44px; padding: 0 1.05rem; background: rgba(251, 249, 245, .92); border: 1px solid rgba(19, 36, 28, .16); color: var(--deep); font-size: .88rem; font-weight: 600; transition: background .2s, color .2s; }
+.cfg-tools button { min-height: 44px; padding: 0 1.05rem; background: rgba(251, 249, 245, .94); border: 1px solid rgba(19, 36, 28, .16); color: var(--deep); font-size: .88rem; font-weight: 600; transition: background .2s, color .2s; }
 .cfg-seg button + button { border-left: 0; }
 .cfg-tools button:hover { background: #fff; }
 .cfg-tools button[aria-pressed='true'] { background: var(--deep); border-color: var(--deep); color: #fff; }
-.is-night .cfg-tools button[aria-pressed='true'] { background: var(--sand); border-color: var(--sand); color: var(--deep); }
 
-.cfg-bar { position: absolute; left: 50%; bottom: 1.5rem; transform: translateX(-50%); width: min(calc(100% - 2.5rem), 44rem); z-index: 3; display: flex; align-items: center; background: rgba(251, 249, 245, .95); color: var(--deep); box-shadow: 0 14px 40px rgba(15, 27, 21, .16); }
-.cfg-play { flex: none; display: inline-flex; align-items: center; gap: .65rem; min-height: 3.75rem; padding: 0 1.4rem; background: var(--deep); color: #fff; border: 0; font-weight: 600; font-size: .95rem; }
-.cfg .cfg-play { font-weight: 600; font-size: .95rem; }
-.cfg-play:hover { background: var(--green); }
-.cfg-play svg { color: var(--sand); }
-.cfg-range { flex: 1; min-width: 0; display: flex; align-items: center; gap: .9rem; padding: 0 1.4rem; font-size: .92rem; font-weight: 600; }
+.cfg-split { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: #fff; z-index: 2; }
+.cfg-handle { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; transform: translate(-50%, -50%); border: 0; background: #fff; color: var(--deep); touch-action: none; box-shadow: 0 6px 22px rgba(15, 27, 21, .28); }
+.cfg .cfg-handle { border-radius: 50%; cursor: ew-resize; font-size: 1.25rem; line-height: 1; }
+.cfg-tag { position: absolute; bottom: 2rem; padding: .3rem .8rem; background: var(--deep); color: #fff; font-size: .88rem; font-weight: 600; }
+.cfg-tag-l { right: 1rem; } .cfg-tag-r { left: 1rem; background: var(--sand); color: var(--deep); }
+
+.cfg-panel { position: absolute; right: 0; top: 4.5rem; bottom: 0; width: 25.5rem; overflow-y: auto; z-index: 4; display: flex; flex-direction: column; gap: 1.35rem; padding: 1.75rem 1.75rem 1.5rem; background: rgba(251, 249, 245, .99); color: var(--ink); }
+/* Not fully opaque on purpose: behind an opaque panel some Chromium builds drop the whole canvas */
+.cfg-panel > * { flex: none; }
+.cfg-title { font-size: 2.2rem; margin: 0; }
+.cfg-panel fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.cfg-range { display: flex; align-items: center; gap: .9rem; font-size: .92rem; font-weight: 600; }
 .cfg-range input { flex: 1; min-width: 0; height: 44px; margin: 0; appearance: none; -webkit-appearance: none; background: transparent; cursor: pointer; }
 .cfg-range input::-webkit-slider-runnable-track { height: 3px; background: linear-gradient(90deg, #a4543a, var(--sand) 55%, var(--green)); }
 .cfg-range input::-moz-range-track { height: 3px; background: linear-gradient(90deg, #a4543a, var(--sand) 55%, var(--green)); }
 .cfg-range input::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -11.5px; border-radius: 50%; background: var(--deep); border: 4px solid var(--sand); }
 .cfg-range input::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--deep); border: 4px solid var(--sand); }
 
-.cfg-split { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: #fff; z-index: 2; box-shadow: 0 0 0 1px rgba(15, 27, 21, .12); }
-.cfg-handle { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; transform: translate(-50%, -50%); border: 0; background: #fff; color: var(--deep); touch-action: none; box-shadow: 0 6px 22px rgba(15, 27, 21, .28); }
-.cfg .cfg-handle { border-radius: 50%; cursor: ew-resize; font-size: 1.25rem; line-height: 1; }
-.cfg-tag { position: absolute; bottom: 7rem; padding: .3rem .8rem; background: var(--deep); color: #fff; font-size: .88rem; font-weight: 600; }
-.cfg-tag-l { right: 1rem; } .cfg-tag-r { left: 1rem; background: var(--sand); color: var(--deep); }
-.cfg-status { position: absolute; left: 50%; bottom: 6.2rem; transform: translateX(-50%); margin: 0; padding: .35rem .9rem; background: rgba(251, 249, 245, .92); color: var(--deep); font-size: .9rem; z-index: 3; width: max-content; max-width: calc(100% - 2.5rem); }
-.cfg-status:empty { display: none; }
-
-.cfg-panel { display: flex; flex-direction: column; gap: 1.5rem; padding: 1.75rem 1.75rem 1.5rem; border-left: 1px solid var(--line); }
-.cfg-panel fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-.cfg-panel legend, .cfg-panel h2 { font-family: var(--serif); font-weight: 300; font-size: 1.45rem; line-height: 1.2; letter-spacing: -.01em; color: var(--deep); margin: 0 0 .8rem; padding: 0; }
+.cfg-panel legend, .cfg-panel h3 { font-family: var(--serif); font-weight: 300; font-size: 1.25rem; line-height: 1.2; letter-spacing: -.01em; color: var(--deep); margin: 0 0 .8rem; padding: 0; }
 .cfg-panel label { position: relative; display: block; }
 .cfg-panel input[type='radio'] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .cfg-styles > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
@@ -75,35 +90,27 @@
 .cfg-cta .btn { width: 100%; justify-content: center; }
 .cfg-cta .cfg-note { font-size: .84rem; color: var(--muted); margin: .9rem 0 0; }
 
-@media (min-width: 961px) { .cfg-stage[data-touched='true'] .cfg-intro { opacity: 0; transform: translateY(-.75rem); } }
-@media (max-width: 1240px) and (min-width: 961px) { .cfg-intro p { max-width: 13.5rem; } .cfg { grid-template-columns: minmax(0, 1fr) 21.5rem; } .cfg-tools { top: auto; bottom: 6.2rem; } .cfg-status { bottom: 9.6rem; } .cfg-panel { padding: 1.5rem 1.25rem; } }
+.cfg-panel .cfg-range { display: flex; }
+@media (max-width: 1240px) and (min-width: 961px) { .cfg-panel { width: 22rem; padding: 1.5rem 1.25rem; } }
+@media (max-width: 1180px) { .cfg-nav button { display: none; } .cfg-nav { bottom: 1.75rem; padding: 0; } .cfg-chapter, .cfg-now { bottom: 3.75rem; } }
 
-/* Phone and tablet: text, house, controls and choices below each other */
+/* Phone and tablet: house on top, choices below */
 @media (max-width: 960px) {
-  .cfg { --view: clamp(16rem, 72vw, 34rem); grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .cfg-stage { min-height: 0; display: flex; flex-direction: column; padding-top: 1.6rem; }
-  .cfg-poster, .cfg canvas { position: relative; order: 3; height: var(--view); flex: none; }
-  .cfg-poster { margin-bottom: calc(-1 * var(--view)); }
-  .cfg .is-static .cfg-poster { margin-bottom: 0; }
-  .cfg-intro { position: relative; order: 1; left: auto; top: auto; padding: 0 1.25rem; max-width: 36rem; }
-  .cfg-intro h1 { font-size: clamp(1.85rem, 7.6vw, 2.8rem); }
-  .cfg-intro p { max-width: none; }
-  .cfg-tools { position: relative; order: 2; right: auto; top: auto; padding: 1.1rem 1.25rem 0; }
-  .cfg-tools button { padding: 0 .8rem; }
-  .cfg-bar { position: relative; order: 4; left: auto; bottom: auto; transform: none; width: 100%; box-shadow: none; }
-  .cfg-play { padding: 0 1rem; }
-  .cfg-range { padding: 0 1rem; gap: .6rem; }
-  .cfg-split { top: auto; bottom: 3.75rem; height: var(--view); }
-  .cfg-tag { bottom: 1rem; }
-  .cfg-status { bottom: 4.6rem; }
-  .cfg-panel { border-left: 0; padding: 1.5rem 1.25rem 2.25rem; }
+  .cfg-chapter { right: 1.25rem; }
+  .cfg-chapter p { font-size: 1.02rem; }
+  .cfg-now { display: none; }
+  .cfg-scrim { background: linear-gradient(180deg, rgba(8, 15, 11, .5) 0%, rgba(8, 15, 11, 0) 18%), linear-gradient(0deg, rgba(8, 15, 11, .88) 0%, rgba(8, 15, 11, .6) 28%, rgba(8, 15, 11, 0) 56%); }
+  .cfg-panel { top: auto; left: 0; width: auto; height: 50%; padding: 1.1rem 1.25rem 1.75rem; gap: 1.1rem; transform: translateY(3rem); }
+  .cfg-title { display: none; }
+  .cfg-tools { top: 5.25rem; left: 1.25rem; }
+  .cfg-tools button { padding: 0 .75rem; }
+  .cfg-split { bottom: 50%; }
+  .cfg-handle { top: 65%; } .cfg-tag { bottom: 1rem; }
   .cfg-cats { display: flex; gap: 1rem; margin: 0 -1.25rem; padding: 0 1.25rem .25rem; overflow-x: auto; scrollbar-width: none; }
   .cfg-cats > div { flex: none; flex-wrap: nowrap; align-items: center; }
   .cfg-zone { flex: none; margin-right: .2rem; font-weight: 600; }
   .cfg-cats button { min-height: 44px; white-space: nowrap; }
 }
-/* On a phone the house stays in view while you scroll through the choices. --stick is set in ui.ts */
-@media (max-width: 960px) and (min-height: 620px) { .cfg-stage { position: sticky; top: var(--stick, 0); z-index: 5; } }
-@media (max-width: 400px) { .cfg-play span { font-size: .88rem; max-width: 7rem; text-align: left; line-height: 1.2; } .cfg-tools { gap: .35rem; } .cfg-tools button { padding: 0 .7rem; font-size: .85rem; } }
-/* Without JavaScript only the picture, text and call to action remain */
-html:not(.js) :is(.cfg-tools, .cfg-bar, .cfg-styles, .cfg-own, [data-summary]) { display: none; }
+/* Without JavaScript only the first picture and text remain */
+html:not(.js) .cfg { height: auto; }
+html:not(.js) :is(.cfg-tools, .cfg-panel, .cfg-nav, .cfg-skip) { display: none; }

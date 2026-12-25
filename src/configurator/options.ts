@@ -90,3 +90,19 @@ export const zones: { id: Zone; label: string }[] = [
 ];
 /** sessionStorage key that hands the choices to the request form */
 export const HANDOFF_KEY = 'bakx-configurator';
+
+/** Scroll story on the homepage. The camera position per chapter is in viewer.ts (rail), in the same order */
+export const chapters: { id: string; nav: string; title: string; em: string; text: string }[] = [
+  { id: 'nu', nav: 'Nu', title: 'Een huis verdient aandacht.', em: 'Wij weten wat het nodig heeft.', text: 'Van een kleine verandering tot een complete metamorfose. Bakx brengt ideeën tot leven, binnen én buiten.' },
+  { id: 'plan', nav: 'Plan', title: 'Het begint met', em: 'een plan.', text: 'We komen kosteloos langs, luisteren naar je wensen en kijken wat er kan.' },
+  { id: 'tuin', nav: 'Tuin', title: 'Dan krijgt', em: 'de tuin vorm.', text: 'Nieuw terras, strak gazon, hagen en een schutting op maat.' },
+  { id: 'buitenleven', nav: 'Buitenleven', title: 'Een plek om', em: 'buiten te leven.', text: 'Een overkapping met haard, en water als middelpunt van de tuin.' },
+  { id: 'gevel', nav: 'Gevel en dak', title: 'Het huis krijgt', em: 'een nieuw gezicht.', text: 'Van de gevel tot het dak: alles in één traject, met één vast aanspreekpunt.' },
+  { id: 'glas', nav: 'Glas', title: 'We halen', em: 'het licht binnen.', text: 'Een uitbouw met glas verbindt het huis met de tuin.' },
+  { id: 'woonkamer', nav: 'Woonkamer', title: 'Kom binnen,', em: 'kijk rond.', text: 'Nieuwe vloer, strak stucwerk en maatwerk in hout.' },
+  { id: 'keuken', nav: 'Keuken', title: 'Koken aan', em: 'het eiland.', text: 'Een open keuken die past bij hoe je leeft.' },
+  { id: 'badkamer', nav: 'Badkamer', title: 'Even', em: 'helemaal niets.', text: 'Een badkamer met inloopdouche, vrijstaand bad en natuursteen.' },
+  { id: 'thuis', nav: 'Thuis', title: 'En dan', em: 'kom je thuis.', text: 'Binnen en buiten, helemaal af.' },
+];
+/** Moment in the story (chapter number) at which each part becomes new */
+export const storyParts: Record<string, number> = { groen: 1.8, terras: 1.98, erf: 2.16, overkapping: 2.86, water: 3.04, gevel: 4.12, dak: 4.26, pui: 4.92, vloer: 6.2, keuken: 7.2, badkamer: 8.16 };
