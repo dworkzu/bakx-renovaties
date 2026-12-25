@@ -5,7 +5,7 @@ export const site = {
   locale: 'nl_NL',
   lang: 'nl',
   description:
-    'Tuinen op maat voor villa\'s en grote woningen in Noord-Brabant. Terrassen in natuursteen, overkappingen en maatwerk in hout, uitgevoerd door ons eigen team.',
+    'Renovatie binnen én buiten in Noord-Brabant: van badkamer en maatwerk in hout tot complete tuin. Stel je huis en tuin samen en zie het verschil.',
   defaultOgImage: '/images/og-default.jpg',
 
   business: {
@@ -25,7 +25,8 @@ export const site = {
   socials: [] as string[], // TODO: Facebook / Instagram URLs from current site
 
   nav: [
-    { label: 'Tuinaanleg', href: '/tuinaanleg/' },
+    { label: 'Renovatie', href: '/renovatie/' },
+    { label: 'Tuinen', href: '/tuinaanleg/' },
     { label: 'Maatwerk in hout', href: '/timmerwerk/' },
     { label: 'Projecten', href: '/projecten/' },
     { label: 'Werkwijze', href: '/werkwijze/' },

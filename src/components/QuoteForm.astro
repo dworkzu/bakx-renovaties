@@ -4,10 +4,11 @@
  * Without JavaScript it shows as one long form and still works.
  */
 const choices = [
+  { v: 'Complete renovatie', d: 'renovatie' }, { v: 'Renovatie binnen', d: 'renovatie' }, { v: 'Renovatie buitenkant', d: 'renovatie' },
   { v: 'Achtertuin', d: 'tuin' }, { v: 'Voortuin', d: 'tuin' }, { v: 'Complete tuin', d: 'tuin' },
   { v: 'Bestrating / terras', d: 'bestrating' }, { v: 'Overkapping / veranda', d: 'overkapping' },
   { v: 'Schutting / erfafscheiding', d: 'schutting' }, { v: 'Timmerwerk', d: 'timmerwerk' },
-  { v: 'Renovatie / overig', d: 'renovatie' },
+  { v: 'Iets anders', d: 'renovatie' },
 ];
 const r = (name: string, opts: string[]) => opts.map((o) => ({ name, o }));
 ---
@@ -17,6 +18,8 @@ const r = (name: string, opts: string[]) => opts.map((o) => ({ name, o }));
 
   <div class="progress js-only" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
   <p class="progress-label js-only" aria-live="polite">Stap <span data-step-num>1</span> van 4</p>
+
+  <p class="from-cfg" data-from-cfg hidden>Je keuzes uit de configurator staan al ingevuld. Je kunt alles nog aanpassen.</p>
 
   <!-- STEP 1 -->
   <fieldset class="step active" data-step="1">
@@ -73,8 +76,8 @@ const r = (name: string, opts: string[]) => opts.map((o) => ({ name, o }));
     </div>
 
     <div class="detail" data-detail="renovatie">
-      <h3>Renovatie of overige klus</h3>
-      <div class="tiles">{['Badkamer', 'Toilet', 'Stucwerk', 'Schilderwerk', 'Anders'].map((o) => <label class="tile"><input type="checkbox" name="renovatie_soort" value={o} /><span>{o}</span></label>)}</div>
+      <h3>Wat wil je laten renoveren?</h3>
+      <div class="tiles">{['Badkamer', 'Toilet', 'Keuken', 'Woonkamer', 'Stucwerk', 'Schilderwerk', 'Gevel', 'Dak', 'Kozijnen', 'Anders'].map((o) => <label class="tile"><input type="checkbox" name="renovatie_soort" value={o} /><span>{o}</span></label>)}</div>
       <label class="field">Korte omschrijving<textarea name="renovatie_omschrijving" rows="3" maxlength="1500"></textarea></label>
     </div>
   </fieldset>
@@ -119,6 +122,7 @@ const r = (name: string, opts: string[]) => opts.map((o) => ({ name, o }));
 </form>
 
 <script>
+  import { HANDOFF_KEY } from '../configurator/options';
   const form = document.getElementById('quote') as HTMLFormElement | null;
   if (form) {
     document.documentElement.classList.add('js');
@@ -175,6 +179,16 @@ const r = (name: string, opts: string[]) => opts.map((o) => ({ name, o }));
     next.addEventListener('click', () => { if (validate()) go(i + 1); });
     prev.addEventListener('click', () => go(i - 1));
     form.addEventListener('submit', (e) => { if (!validate()) e.preventDefault(); else submit.disabled = true; });
+    // Choices made in the configurator on the homepage (kept in this browser tab only)
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(HANDOFF_KEY) ?? 'null') as { werk: string[]; tekst: string } | null;
+      const notes = form.querySelector<HTMLTextAreaElement>('textarea[name="opmerkingen"]');
+      if (saved && Array.isArray(saved.werk) && notes && !notes.value) {
+        werk.forEach((w) => { if (saved.werk.includes(w.value)) w.checked = true; });
+        notes.value = String(saved.tekst).slice(0, 1500); notes.rows = 8;
+        form.querySelector<HTMLElement>('[data-from-cfg]')!.hidden = false;
+      }
+    } catch { /* storage blocked */ }
     syncDetails(); render();
   }
 </script>

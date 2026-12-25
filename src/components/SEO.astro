@@ -8,7 +8,7 @@ interface Props {
   noindex?: boolean;
 }
 const { title, description = site.description, image = site.defaultOgImage, noindex = false } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Tuinaanleg en renovatie in Noord-Brabant`;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Renovatie binnen en buiten in Noord-Brabant`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL(image, site.url).href;
 const b = site.business;

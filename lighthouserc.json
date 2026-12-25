@@ -4,7 +4,7 @@
       "staticDistDir": "./dist",
       "url": [
         "http://localhost/",
-        "http://localhost/contact/"
+        "http://localhost/offerte-aanvragen/"
       ],
       "numberOfRuns": 1,
       "settings": {

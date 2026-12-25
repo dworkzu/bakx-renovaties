@@ -1,0 +1,72 @@
+---
+/** Old-to-new house and garden configurator. Content: src/configurator/options.ts. 3D scene: src/configurator/scene.ts */
+import { categories, styles, zones, order } from '../configurator/options';
+import '../styles/configurator.css';
+---
+<section class="cfg" data-cfg aria-label="Van oud naar nieuw: stel je huis en tuin samen">
+  <div class="cfg-stage" data-stage>
+    <img class="cfg-poster" data-poster src="/images/configurator/oud-1400.webp" srcset="/images/configurator/oud-800.webp 800w, /images/configurator/oud-1400.webp 1400w"
+      sizes="(max-width: 960px) 100vw, 70vw" width="1400" height="1400" alt="Illustratie van een verouderd huis met een verwilderde tuin" fetchpriority="high" />
+    <canvas data-canvas role="img" aria-label="3D-illustratie van een huis en tuin. Je keuzes staan in de lijst naast de afbeelding."></canvas>
+
+    <div class="cfg-intro" data-intro>
+      <h1>Een huis verdient aandacht. <em>Wij weten wat het nodig heeft.</em></h1>
+      <p>Van een kleine verandering tot een complete metamorfose. Bakx brengt ideeën tot leven, binnen én buiten.</p>
+    </div>
+
+    <div class="cfg-tools">
+      <div class="cfg-seg" role="group" aria-label="Weergave">
+        <button type="button" data-view="buiten" aria-pressed="true">Buiten</button><button type="button" data-view="binnen" aria-pressed="false">Binnen</button>
+      </div>
+      <button type="button" class="cfg-tool" data-night aria-pressed="false">Avond</button>
+      <button type="button" class="cfg-tool" data-compare aria-pressed="false">Vergelijk</button>
+    </div>
+
+    <div class="cfg-split" data-split hidden>
+      <span class="cfg-tag cfg-tag-l">Nu</span><span class="cfg-tag cfg-tag-r">Straks</span>
+      <button type="button" class="cfg-handle" data-handle role="slider" aria-label="Schuif tussen nu en straks" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50"><span aria-hidden="true">‹ ›</span></button>
+    </div>
+    <p class="cfg-status" data-status role="status"></p>
+
+    <div class="cfg-bar">
+      <button type="button" class="cfg-play" data-play><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" /></svg><span data-play-label>Start de metamorfose</span></button>
+      <label class="cfg-range"><span>Oud</span><input type="range" min="0" max={order.length} step="1" value="0" data-range aria-label="Van oud naar nieuw" /><span>Nieuw</span></label>
+    </div>
+  </div>
+
+  <div class="cfg-panel">
+    <fieldset class="cfg-styles">
+      <legend>Kies een stijl</legend>
+      <div>{styles.map((s, i) => <label><input type="radio" name="cfg-style" value={s.id} checked={i === 0} /><span>{s.label}</span></label>)}</div>
+    </fieldset>
+
+    <div class="cfg-own">
+      <h2>Of stel het zelf samen</h2>
+      <div class="cfg-cats">
+        {zones.map((z) => (
+          <div role="group" aria-label={z.label}><span class="cfg-zone">{z.label}</span>
+            {categories.filter((c) => c.zone === z.id).map((c) => <button type="button" data-cat={c.id} aria-pressed="false">{c.label}</button>)}
+          </div>
+        ))}
+      </div>
+      {categories.map((c) => (
+        <fieldset class="cfg-options" data-options={c.id} hidden>
+          <legend>{c.label}</legend>
+          <div>{c.options.map((o, i) => (
+            <label><input type="radio" name={`cfg-${c.id}`} value={i} checked={i === 0} />
+              <span><svg viewBox="0 0 48 32" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="48" height="32" fill={o.swatch[0]} /><path d="M48 0v32H16z" fill={o.swatch[1]} /></svg>{o.label}</span></label>
+          ))}</div>
+        </fieldset>
+      ))}
+    </div>
+
+    <div class="cfg-cta">
+      <p data-summary aria-live="polite">Nog niets gekozen. Sleep de schuif of kies een stijl.</p>
+      <a class="btn" href="/offerte-aanvragen/" data-cta>Plan een kennismaking</a>
+      <p class="cfg-note">Illustratie ter inspiratie, geen ontwerp of offerte. Wat bij jouw huis mogelijk is, bekijken we samen op locatie.</p>
+    </div>
+  </div>
+</section>
+<script>
+  import '../configurator/ui';
+</script>
