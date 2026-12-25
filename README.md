@@ -23,6 +23,9 @@ The earlier 3D scroll story is complete in commit `64dbf5d`.
 ## Projects and photos
 Projects are in `src/data/projects.ts`, also before and after pairs. Make the photo files with `python3 scripts/photos.py project SLUG FOLDER` (removes GPS and other metadata). Real photos only.
 
+## Preview images and photo data
+`node scripts/social.mjs` makes one image per page for WhatsApp, Facebook and Instagram (see the script). Alt texts of stock photos start with "Voorbeeldfoto", and stock never goes in the structured data as Bakx's work.
+
 ## Request form
 4 steps: work, questions about that work, budget and planning (optional text and photos), contact details. `src/lib/aanvraag.ts` holds the rules, used in the browser and on the server. `netlify/functions/aanvraag.mts` checks everything again (origin, fields, photo type and size, honeypot, Turnstile, 5 requests per minute per visitor) and emails the request with Resend. Nothing is stored on the site.
 It only works after the variables from `.env.example` are set in Netlify. Without them the form says that sending is not possible. Test: `npm test`.

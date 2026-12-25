@@ -11,7 +11,7 @@ const widths = max > 1200 ? [max, 1200] : [max];
 ---
 <section class:list={['hero page-hero', { low }]}>
   <div class:list={['hero-photo', { evening: k.evening }]}>
-    <Picture dir="koppen" name={kop} widths={widths} ratio={k.stock || kop === 'zwembad' ? 1.6 : 1.778} portrait={{ name: `${kop}-staand`, widths: [k.staand ?? 840, 560] }} alt={k.alt} eager />
+    <Picture dir="koppen" name={kop} widths={widths} ratio={k.stock || kop === 'tuin-met-zwembad' ? 1.6 : 1.778} portrait={{ name: `${kop}-staand`, widths: [k.staand ?? 840, 560] }} alt={k.stock ? `Voorbeeldfoto: ${k.alt.charAt(0).toLowerCase()}${k.alt.slice(1)}` : k.alt} eager />
     {k.stock && <span class="photo-label">Voorbeeldfoto</span>}
   </div>
   <div class="container hero-content">

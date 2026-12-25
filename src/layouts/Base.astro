@@ -6,7 +6,7 @@ import { site } from '../site.config';
 import '../styles/global.css';
 import '../styles/tailwind.css';
 
-interface Props { title?: string; description?: string; image?: string; noindex?: boolean; service?: { name: string; type: string }; crumbs?: { label: string; href?: string }[]; faq?: { q: string; a: string }[]; /** Page has the request form: allows the Cloudflare spam check */ form?: boolean; }
+interface Props { title?: string; description?: string; photos?: { src: string; name: string; width: number; height: number }[]; noindex?: boolean; service?: { name: string; type: string }; crumbs?: { label: string; href?: string }[]; faq?: { q: string; a: string }[]; /** Page has the request form: allows the Cloudflare spam check */ form?: boolean; }
 const props = Astro.props;
 const extra = site.analytics ? ` ${site.analytics.origin}` : '';
 const cf = props.form && import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ? ' https://challenges.cloudflare.com' : '';

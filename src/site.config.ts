@@ -7,6 +7,8 @@ export const site = {
   description:
     'Bakx Renovaties uit Oosterhout: renovatie en tuinaanleg in Breda, Tilburg en omgeving. Van badkamer tot complete tuin. Kosteloos bezoek op locatie.',
   defaultOgImage: '/images/og-default.jpg',
+  /** Photo of the company in the structured data: Bakx's own work, not stock */
+  projectPhoto: '/images/projecten/tuin-met-zwembad/tuin-met-zwembad-overzicht-1200.webp',
 
   business: {
     type: 'HomeAndConstructionBusiness',

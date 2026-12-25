@@ -1,7 +1,9 @@
 ---
 /** Photo made by scripts/photos.py (AVIF with WebP fallback). `portrait` is used on tall, narrow screens. */
 interface Props { dir: string; name: string; widths: readonly number[]; ratio: number; alt: string; sizes?: string; eager?: boolean; portrait?: { name: string; widths: readonly number[] }; class?: string; }
-const { dir, name, widths, ratio, alt, sizes = '100vw', eager = false, portrait, class: cls } = Astro.props;
+const { dir, name: photo, widths, ratio, alt, sizes = '100vw', eager = false, portrait, class: cls } = Astro.props;
+// Project photos carry the project name in the file name: tuin-met-zwembad-terras-1200.avif
+const name = dir.startsWith('projecten/') ? `${dir.slice(10)}-${photo}` : photo;
 const set = (n: string, ws: readonly number[], ext: string) => ws.map((w) => `/images/${dir}/${n}-${w}.${ext} ${w}w`).join(', ');
 const tall = '(max-width: 860px) and (orientation: portrait)';
 const big = Math.max(...widths);

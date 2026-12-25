@@ -7,7 +7,7 @@ import Picture from '../../components/Picture.astro';
 import { hasPage, projectHref, projects, widthsOf } from '../../data/projects';
 ---
 <Base title="Projecten: tuinen, terrassen en overkappingen" description="Bekijk projecten van Bakx in Noord-Brabant: complete tuinen, terrassen, overkappingen en opritten, met foto's van het resultaat." crumbs={[{ label: 'Projecten' }]}>
-  <PageHero kop="projecten" eyebrow="Projecten" heading="Ons werk, <em>in beeld</em>." lead="Tuinen, terrassen en overkappingen die we hebben gerealiseerd." />
+  <PageHero kop="verlichte-pergola" eyebrow="Projecten" heading="Ons werk, <em>in beeld</em>." lead="Tuinen, terrassen en overkappingen die we hebben gerealiseerd." />
   <section>
     <div class="container grid gap-32">
       {projects.filter(hasPage).map((p) => (
