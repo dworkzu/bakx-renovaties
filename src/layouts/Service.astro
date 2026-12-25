@@ -1,15 +1,20 @@
 ---
 import Base from './Base.astro';
 import CtaBand from '../components/CtaBand.astro';
-import Photo from '../components/Photo.astro';
+import Picture from '../components/Picture.astro';
+import { photoWidths, projects } from '../data/projects';
 
 interface Props {
   title: string; description: string; eyebrow: string; heading: string; intro: string;
   includes: string[]; includesTitle?: string; body?: string;
   related?: { label: string; href: string }[];
   breadcrumb?: { label: string; href: string }[];
+  /** 'project-slug/photo-name' from src/data/projects.ts */
+  photo?: string;
 }
-const { title, description, eyebrow, heading, intro, includes, includesTitle = 'Wat we voor je realiseren', related = [], breadcrumb = [] } = Astro.props;
+const { title, description, eyebrow, heading, intro, includes, includesTitle = 'Wat we voor je realiseren', related = [], breadcrumb = [], photo } = Astro.props;
+const [slug, name] = (photo ?? '').split('/');
+const img = projects.find((p) => p.slug === slug)?.photos.find((f) => f.name === name);
 ---
 <Base title={title} description={description}>
   <section class="hero page-hero">
@@ -17,7 +22,7 @@ const { title, description, eyebrow, heading, intro, includes, includesTitle = '
       {breadcrumb.length > 0 && (
         <nav aria-label="Kruimelpad" class="crumbs"><a href="/">Home</a>{breadcrumb.map((c) => <> / <a href={c.href}>{c.label}</a></>)}</nav>
       )}
-      <span class="eyebrow">{eyebrow}</span>
+      {breadcrumb.length === 0 && <span class="eyebrow">{eyebrow}</span>}
       <h1 set:html={heading} />
       <p class="lead">{intro}</p>
       <div class="btn-row"><a class="btn btn-sand" href="/offerte-aanvragen/">Plan een kennismaking</a></div>
@@ -25,10 +30,9 @@ const { title, description, eyebrow, heading, intro, includes, includesTitle = '
   </section>
 
   <section>
-    <div class="container feature">
-      <Photo label="Projectfoto (volgt)" />
-      <div>
-        <span class="eyebrow">Op maat</span>
+    <div class:list={['container', { feature: img }]}>
+      {img && <Picture dir={`projecten/${slug}`} name={img.name} widths={photoWidths} ratio={img.ratio} alt={img.alt} sizes="(max-width: 860px) 100vw, 50vw" />}
+      <div class:list={["feature-text", { "max-w-3xl": !img }]}>
         <h2>{includesTitle}</h2>
         <slot />
         <ul>{includes.map((i) => <li>{i}</li>)}</ul>
@@ -42,7 +46,7 @@ const { title, description, eyebrow, heading, intro, includes, includesTitle = '
   {related.length > 0 && (
     <section class="bg-cream">
       <div class="container">
-        <div class="section-head"><span class="eyebrow">Meer van Bakx</span><h2>Ook interessant</h2></div>
+        <div class="section-head"><h2>Ook interessant</h2></div>
         <ul class="service-list">
           {related.map((r) => <li><a href={r.href}><span>{r.label}</span><span>Bekijk</span></a></li>)}
         </ul>

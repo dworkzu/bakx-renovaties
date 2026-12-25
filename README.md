@@ -1,33 +1,42 @@
 # Bakx Renovaties website
 
-Built on the Colossal Studios starter (Astro, static site, Netlify Forms). Brand: logo concept A, colour option 01 (Bosgroen & zand), font Manrope (self-hosted).
+Built on the Colossal Studios starter (Astro, static site with one Netlify Function). Brand: logo concept A, colour option 01 (Bosgroen & zand), font Manrope (self-hosted).
 
 ## Pages
 Home, Tuinaanleg (+ Terrassen en bestrating, Overkappingen en schuttingen, Gazon en kunstgras), Maatwerk in hout (/timmerwerk/), Renovatie, Projecten, Werkwijze, Over ons, Kennismaking/offerte (4-step form), Privacy, Algemene voorwaarden, Bedankt, 404.
 
-Design: Fraunces serif headings + Manrope body, sharp buttons, full-screen photo hero.
+Design: Fraunces serif headings + Manrope body, sharp buttons, full-screen hero.
 
 ## Homepage
-Photo-led: one full-screen photo, Binnen/Buiten, way of working, request form. Styles in `src/styles/home.css`, images in `public/images/home/` (a real Bakx project, retouched; made by `scripts/home-photos.py`, see CREDITS.md there).
-The earlier 3D scroll story with configurator was removed from the site. It is complete in commit `64dbf5d`; see it with `git checkout 64dbf5d`.
+Hero image, Binnen/Buiten, projects, way of working, Matthijs and guarantee, request form. The hero, Binnen and Buiten images are a mood image, not Bakx's work: keep the "Sfeerimpressie" label (see `public/images/home/CREDITS.md`).
+The earlier 3D scroll story is complete in commit `64dbf5d`.
+
+## Projects and photos
+Projects are in `src/data/projects.ts`, also before and after pairs. Make the photo files with `python3 scripts/photos.py project SLUG FOLDER` (removes GPS and other metadata). Real photos only.
+
+## Request form
+4 steps: work, budget and planning, photos, contact details. `src/lib/aanvraag.ts` holds the rules, used in the browser and on the server. `netlify/functions/aanvraag.mts` checks everything again (origin, fields, photo type and size, honeypot, Turnstile, 5 requests per minute per visitor) and emails the request with Resend. Nothing is stored on the site.
+It only works after the variables from `.env.example` are set in Netlify. Without them the form says that sending is not possible. Test: `npm test`.
+
+## Styles
+Tailwind 4 (tokens in `src/styles/tailwind.css`) next to the earlier `global.css` and `home.css`.
 
 Logo tagline: `python3 scripts/logo-tagline.py "BINNEN · BUITEN · RENOVATIE"`
 
 ## Before go-live (TODO)
-- [ ] **Homepage photos**: written permission from Bakx and the homeowner; ask what Bakx did in this project. Better originals would help (current ones are 1200x1600 phone photos)
-- [ ] A real interior photo for the Binnen panel
-- [ ] Form: server-side validation and Turnstile (now browser validation, honeypot and Netlify's spam filter)
-- [ ] Real project photos: replace every `<Photo>` placeholder (`src/components/Photo.astro`). Real photos only, with owner permission
-- [ ] Real projects on `/projecten/` (location, scope, duration)
+- [ ] Project photos: written permission from Bakx and the homeowner; town and what Bakx did
+- [ ] Add the other projects with before and after photos (about 40 photos are coming)
+- [ ] Portrait of Matthijs and the team
+- [ ] Form: Cloudflare Turnstile keys, Resend account with verified domain (SPF, DKIM), variables in Netlify, then one real test request
+- [ ] Processing agreements with Netlify, Resend and Cloudflare; retention period
 - [ ] KvK, BTW, official name and address in `src/site.config.ts`
 - [ ] Socials (Facebook/Instagram) and opening hours in `src/site.config.ts`
 - [ ] Final privacy statement and terms (incl. guarantee conditions and bedenktijd) from client
 - [ ] **Ask Dino about keurmerken/certificaten** (only show with proof)
 - [ ] Delivery time policy (not on site yet)
 - [ ] 301 redirects from old WordPress URLs in `netlify.toml`
-- [ ] Netlify: Forms notification to info@bakxrenovaties.nl; Pro plan for production
+- [ ] Netlify Pro plan for production
 - [ ] Domain switch without breaking info@ email (check MX records first)
-- [ ] OG image 1200x630 with real photo (`public/images/og-default.jpg`)
 - [ ] Google Search Console + sitemap, Google Business Profile link
 
 ## Develop

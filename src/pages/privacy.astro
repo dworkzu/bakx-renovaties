@@ -1,20 +1,34 @@
 ---
 import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+const b = site.business;
+// Draft. Bakx must check and approve this text. <mark> = information we still need. Keep in step with netlify/functions/aanvraag.mts.
 ---
-<Base title="Privacyverklaring" description="Hoe Bakx Renovaties omgaat met je persoonsgegevens.">
+<Base title="Privacyverklaring" description="Hoe Bakx Renovaties omgaat met je persoonsgegevens: wat we vragen, waarom, hoe lang we het bewaren en welke rechten je hebt.">
   <section>
     <div class="container prose">
       <h1>Privacyverklaring</h1>
-      <p><strong>Concept, nog niet definitief.</strong> De bestaande privacyverklaring van Bakx Renovaties wordt overgenomen en aangepast aan deze website. Bakx Renovaties is verantwoordelijk voor de inhoud.</p>
-      <h2>Wat moet erin staan (checklist)</h2>
+      <p><strong>Concept.</strong> Bakx Renovaties controleert deze tekst nog. Gemarkeerde delen worden aangevuld.</p>
+      <h2>Wie zijn wij</h2>
+      <p>{site.legalName} in {b.city} is verantwoordelijk voor je gegevens op deze website. {b.kvk ? `KvK ${b.kvk}.` : <mark>KvK-nummer en adres volgen.</mark>} Vragen? Mail <a href={`mailto:${b.email}`}>{b.email}</a> of bel <a href={`tel:${b.phoneHref}`}>{b.phone}</a>.</p>
+      <h2>Welke gegevens we vragen</h2>
+      <p>In het aanvraagformulier vragen we het soort werk, je budget en planning, je naam, telefoonnummer, e-mailadres, postcode en woonplaats. Een omschrijving en foto's zijn optioneel. Voordat foto's worden verstuurd, maken we ze kleiner en verwijderen we verborgen gegevens zoals de locatie.</p>
+      <h2>Waarom</h2>
+      <p>We gebruiken deze gegevens om contact met je op te nemen, een bezoek te plannen en een offerte te maken. Dat is nodig om op jouw verzoek stappen te zetten vóór een overeenkomst. We gebruiken ze niet voor reclame en verkopen ze niet.</p>
+      <h2>Wie de gegevens verwerkt</h2>
       <ul>
-        <li>Welke gegevens het offerteformulier verzamelt: naam, adres, telefoon, e-mail, wensen en budgetindicatie</li>
-        <li>Doel: contact opnemen en een offerte opstellen</li>
-        <li>Bewaartermijn, bijvoorbeeld 12 maanden als er geen opdracht volgt</li>
-        <li>Verwerkers: hosting en formulieren (Netlify, VS, onder het EU-VS Data Privacy Framework) en de e-mailprovider</li>
-        <li>Geen tracking- of marketingcookies</li>
-        <li>Rechten van betrokkenen en klachtrecht bij de Autoriteit Persoonsgegevens</li>
+        <li>Netlify: hosting van de website en verwerking van het formulier</li>
+        <li>Resend: versturen van je aanvraag per e-mail aan ons</li>
+        <li>Cloudflare Turnstile: controle tegen spam in de laatste stap van het formulier. Cloudflare verwerkt daarvoor onder andere je IP-adres en gegevens over je browser</li>
+        <li><mark>De e-mailprovider van Bakx Renovaties</mark></li>
       </ul>
+      <p>Deze bedrijven kunnen gegevens buiten de Europese Unie verwerken, ook in de Verenigde Staten. <mark>Verwerkersovereenkomsten en waarborgen worden nog vastgelegd.</mark></p>
+      <h2>Hoe lang we gegevens bewaren</h2>
+      <p>De website zelf slaat je aanvraag niet op. We ontvangen die per e-mail. <mark>De bewaartermijn van aanvragen zonder opdracht volgt.</mark> Gegevens in onze administratie bewaren we zo lang als de wet vraagt.</p>
+      <h2>Cookies</h2>
+      <p>{site.analytics ? 'We gebruiken analytische cookies alleen als je daar toestemming voor geeft.' : 'We gebruiken geen analytische cookies en geen marketingcookies.'}</p>
+      <h2>Je rechten</h2>
+      <p>Je mag je gegevens inzien, laten aanpassen, laten verwijderen of meekrijgen, en je mag bezwaar maken tegen het gebruik. Mail ons en we reageren binnen een maand. Kom je er met ons niet uit? Dan kun je een klacht indienen bij de <a href="https://www.autoriteitpersoonsgegevens.nl/">Autoriteit Persoonsgegevens</a>.</p>
     </div>
   </section>
 </Base>

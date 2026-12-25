@@ -1,8 +1,7 @@
-# Homepage photos
+# Homepage images
 
-A real Bakx project (Dino, 25 December 2026: "his work"). Made from two phone photos supplied by the client.
+`hero`, `hero-staand`, `binnen` and `buiten` are all made from one image that Dino supplied on 25 December 2026. It looks computer-generated, inspired by a Bakx project: roof, dormer, chimney, pool and hedge differ from the real photos.
 
-Retouched: enlarged with an upscaler (Real-ESRGAN), colours calmed, clutter removed (pool cover, folding chairs, lawn sprinkler, stain on the deck). The pool edge and water under the cover were filled in. Nothing was added that is not part of the project.
+So it is a mood image (sfeerimpressie), not finished work. Keep the visible "Sfeerimpressie" label, and never show it under projects.
 
-Before go-live: written permission from Bakx and from the homeowner to use the photos.
-New photos? `python3 scripts/home-photos.py FOLDER` (see the script).
+The real project photos are in `public/images/projecten/`. They are retouched: enlarged, colours calmed, clutter removed, and the pool water and edge under the pool cover filled in.

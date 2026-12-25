@@ -6,8 +6,8 @@
   NODE_VERSION = "22"
 
 # Security headers for every response.
-# The Content-Security-Policy is set per page in src/layouts/Base.astro (meta tag),
-# so the CMS at /admin/ can run without weakening the policy for the public site.
+# The Content-Security-Policy is set per page in src/layouts/Base.astro (meta tag).
+# Netlify redirects HTTP to HTTPS by itself.
 [[headers]]
   for = "/*"
   [headers.values]
@@ -24,8 +24,3 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-[[headers]]
-  for = "/admin/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-    Cache-Control = "no-cache"
