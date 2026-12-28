@@ -1,42 +1,59 @@
 ---
+/**
+ * Consent for analytics. Shows nothing while site.analytics is null, because the site then sets no cookies.
+ * After consent it loads the script (Plausible style: data-domain) and counts clicks on the call to action, phone and email.
+ */
 import { site } from '../site.config';
 const a = site.analytics;
 ---
 {a && (
-  <div id="consent" class="consent" role="dialog" aria-live="polite" aria-label="Cookie-toestemming" hidden
-       data-src={a.scriptSrc} data-domain={a.domain}>
-    <p>
-      Wij gebruiken analytische cookies om de website te verbeteren. Lees meer in onze
-      <a href="/privacy/">privacyverklaring</a>.
-    </p>
+  <div id="consent" class="consent" role="region" aria-label="Cookie-toestemming" hidden data-src={a.scriptSrc} data-domain={a.domain}>
+    <p>Mogen we meten hoe bezoekers onze website gebruiken? Daarmee maken we de site beter. Lees meer in onze <a href="/privacy/">privacyverklaring</a>.</p>
     <div class="consent-actions">
-      <button type="button" data-consent="deny" class="btn btn-secondary">Weigeren</button>
-      <button type="button" data-consent="accept" class="btn">Accepteren</button>
+      <button type="button" data-consent="deny" class="btn btn-line">Weigeren</button>
+      <button type="button" data-consent="accept" class="btn btn-line">Accepteren</button>
     </div>
   </div>
-)}
-{a && (
   <script>
+    type Plausible = ((event: string, options?: { props: Record<string, string> }) => void) & { q?: unknown[] };
+    const w = window as unknown as { plausible?: Plausible };
     const KEY = 'consent-analytics-v1';
-    const box = document.getElementById('consent');
+    const box = document.getElementById('consent')!;
+    const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+    let loaded = false;
+
     function load() {
-      if (!box) return;
+      if (loaded) return;
+      loaded = true;
+      const queue: unknown[] = [];
+      w.plausible ??= Object.assign((...args: unknown[]) => void queue.push(args), { q: queue }) as Plausible;
       const s = document.createElement('script');
       s.defer = true;
+      s.dataset.domain = box.dataset.domain;
       s.src = box.dataset.src!;
-      s.dataset.domain = box.dataset.domain!;
-      document.head.appendChild(s);
+      document.head.append(s);
     }
-    const choice = localStorage.getItem(KEY);
+
+    const choice = read();
     if (choice === 'accept') load();
-    else if (!choice && box) box.hidden = false;
-    box?.querySelectorAll('button[data-consent]').forEach((btn) =>
-      btn.addEventListener('click', () => {
-        const v = (btn as HTMLElement).dataset.consent!;
-        localStorage.setItem(KEY, v);
-        box.hidden = true;
-        if (v === 'accept') load();
-      }),
-    );
+    else if (choice !== 'deny') box.hidden = false;
+
+    box.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach((btn) => btn.addEventListener('click', () => {
+      try { localStorage.setItem(KEY, btn.dataset.consent!); } catch { /* storage off: ask again next time */ }
+      box.hidden = true;
+      if (btn.dataset.consent === 'accept') load();
+      else if (loaded) location.reload(); // consent withdrawn: continue without the script
+    }));
+    document.querySelector('[data-consent-open]')?.addEventListener('click', () => {
+      box.hidden = false;
+      box.querySelector('button')?.focus();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!loaded) return;
+      const href = (e.target as Element).closest?.('a')?.getAttribute('href') ?? '';
+      const name = href === '/offerte-aanvragen/' ? 'Kennismaking' : href.startsWith('tel:') ? 'Telefoon' : href.startsWith('mailto:') ? 'E-mail' : '';
+      if (name) w.plausible?.(name, { props: { pagina: location.pathname } });
+    });
   </script>
 )}
