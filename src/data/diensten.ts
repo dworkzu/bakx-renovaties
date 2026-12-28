@@ -47,7 +47,7 @@ export const groepen: Groep[] = [
       eyebrow: 'Renovatie in Breda, Oosterhout en omgeving',
       heading: 'Je huis renoveren, <em>van klein tot compleet</em>.',
       intro: 'Een badkamer die aan vernieuwing toe is, of een huis dat van binnen en buiten een nieuwe start verdient. We kijken wat er nodig is en voeren het uit in één traject.',
-      kop: 'woonkamer', photo: 'oprit-met-grind/oprit',
+      kop: 'woonkamer', photo: 'houten-veranda/overdag',
       includesTitle: 'Wat we voor je doen',
       text: 'Elke renovatie begint met een kosteloos bezoek op locatie. Binnen 3 werkdagen heb je een offerte die per onderdeel is uitgewerkt.',
       includes: ['Badkamer- en toiletrenovatie', 'Stucwerk en wanden', 'Schilderwerk binnen en buiten', 'Binnentimmerwerk: wanden, kasten, aftimmeren', 'Deuren en kozijnen afhangen en herstellen', 'Onderhoud en reparaties', 'De tuin: terras, groen, overkapping en schutting'],

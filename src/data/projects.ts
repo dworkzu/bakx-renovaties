@@ -16,6 +16,8 @@ export interface Project {
   /** Town only, never a street. Leave out if unknown. */
   place?: string;
   text: string;
+  /** What the photos show, for the project page */
+  details?: string[];
   /** Service pages that show this project (addresses from src/data/diensten.ts) */
   diensten: string[];
   /** Photo at the top of the project page */
@@ -32,6 +34,7 @@ export const projects: Project[] = [
   {
     slug: 'tuin-met-zwembad', title: 'Tuin met zwembad', tag: 'Tuinen', featured: true,
     text: 'Een verhoogd zwembad met vlonder, een terras in lichte tegels en een ruim gazon, bij een huis met rieten kap.',
+    details: ['Verhoogd zwembad met een vlonder ernaast', 'Terras in grote, lichte tegels', 'Ruim gazon tot aan de borders', 'Slingerend pad van licht grind'],
     diensten: ['/tuin/', '/tuin/tuinaanleg/', '/tuin/bestrating/', '/tuin/gazon/'], kop: 'tuin-met-zwembad',
     photos: [
       { name: 'overzicht', ratio: 1.5, max: 1200, alt: 'Gazon, terras met eettafel en zwembad achter een huis met rieten kap' },
@@ -44,6 +47,7 @@ export const projects: Project[] = [
   {
     slug: 'houten-veranda', title: 'Houten veranda', tag: 'Overkapping', featured: true,
     text: 'Een ruime veranda in hout met een zithoek, een lamellenwand aan de zijkant en verlichting voor de avond.',
+    details: ['Houten balken en schoren in het zicht', 'Lamellenwand aan de zijkant', 'Verlichting onder het dak', 'Terras en gras die op elkaar aansluiten'],
     diensten: ['/tuin/overkapping/'], kop: 'houten-veranda-overdag',
     photos: [
       { name: 'avond', ratio: 1.533, alt: 'Verlichte houten veranda met zithoek in de avond' },
@@ -53,6 +57,7 @@ export const projects: Project[] = [
   {
     slug: 'stadstuin-met-overkapping', title: 'Stadstuin met overkapping', tag: 'Overkapping', featured: true,
     text: 'Een lange stadstuin met achterin een overkapping in licht en zwart hout. Lichte tegels en verhoogde borders lopen langs het gras.',
+    details: ['Overkapping in licht en zwart hout, met wandlampen', 'Verhoogde borders over de lengte van de tuin', 'Pad en terras in lichte tegels', 'Gras in het midden'],
     diensten: ['/tuin/overkapping/', '/tuin/gazon/', '/tuin/schutting/'], kop: 'tuin-met-schutting',
     photos: [
       { name: 'overzicht', ratio: 1.55, alt: 'Lange stadstuin met gras, verhoogde borders en achterin een houten overkapping' },
@@ -63,6 +68,7 @@ export const projects: Project[] = [
   {
     slug: 'tuin-met-pergola', title: "Tuin met pergola's", tag: 'Tuinen', featured: true,
     text: "Een pad met houtnerf loopt onder verlichte pergola's door, langs grind en borders, naar een vlonder met loungebank.",
+    details: ["Twee houten pergola's met verlichting", 'Breed pad met houtnerf en grind ernaast', 'Vlonder met plek voor een loungebank', 'Lampen langs het pad'],
     diensten: ['/tuin/', '/tuin/tuinaanleg/', '/tuin/gazon/'], kop: 'verlichte-pergola',
     photos: [
       { name: 'avond', ratio: 1.434, alt: "Pad onder twee verlichte houten pergola's in de avond" },
@@ -74,6 +80,7 @@ export const projects: Project[] = [
   {
     slug: 'tuin-met-vijver', title: 'Tuin met vijver', tag: 'Tuinen', featured: true,
     text: 'Een verhoogde vijver, een overkapt terras en een eethoek op een vlonder, met een roestbruine wand en verlichting in de vloer.',
+    details: ['Verhoogde vijver met verlichting', 'Eethoek op een vlonder', 'Overkapt terras met uitzicht op de vijver', 'Spots in de vloer en een verlichte wand'],
     diensten: ['/tuin/', '/tuin/tuinaanleg/', '/tuin/bestrating/', '/tuin/overkapping/'], kop: 'terras-met-verlichting',
     photos: [
       { name: 'avond', ratio: 1.549, max: 1286, alt: 'Eethoek op een vlonder in de avond, voor een verlichte roestbruine wand' },
@@ -85,6 +92,7 @@ export const projects: Project[] = [
   {
     slug: 'oprit-met-grind', title: 'Oprit met licht grind', tag: 'Oprit', featured: true,
     text: 'Een ruime oprit van licht grind voor een wit huis met rieten kap.',
+    details: ['Licht grind over de hele oprit', 'Eén rustig vlak tot aan de voordeur'],
     diensten: ['/tuin/bestrating/'], kop: 'oprit-met-grind',
     photos: [
       { name: 'voorgevel', ratio: 1.778, max: 1168, alt: 'Wit huis met houten accenten en een oprit van licht grind' },

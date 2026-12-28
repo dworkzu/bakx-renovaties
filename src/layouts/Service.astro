@@ -23,9 +23,9 @@ const crumbs = overzicht ? [{ label: g.label }] : [{ label: g.label, href: `/${g
   <PageHero kop={d.kop} eyebrow={d.eyebrow} heading={d.heading} lead={d.intro} crumbs={crumbs} cta />
 
   <section>
-    <div class:list={['container', { feature: img }]}>
+    <div class:list={['container', img ? 'feature' : 'feature-plain']}>
       {img && <Picture dir={`projecten/${slug}`} name={img.name} widths={widthsOf(img)} ratio={img.ratio} alt={img.alt} sizes="(max-width: 860px) 100vw, 50vw" />}
-      <div class:list={['feature-text', { 'max-w-3xl': !img }]}>
+      <div class="feature-text">
         <h2>{d.includesTitle}</h2>
         <p>{d.text}</p>
         <ul>{d.includes.map((i) => <li>{i}</li>)}</ul>
@@ -93,5 +93,5 @@ const crumbs = overzicht ? [{ label: g.label }] : [{ label: g.label, href: `/${g
       </div>
     </section>
   )}
-  <CtaBand />
+  <CtaBand title={g.slug === 'tuin' ? 'Laten we samen je tuin vormgeven' : undefined} />
 </Base>
