@@ -1,0 +1,16 @@
+---
+/** Photo tiles that link to the projects */
+import Picture from './Picture.astro';
+import { projectHref, widthsOf, type Project } from '../data/projects';
+interface Props { projects: Project[]; /** Positions of the wide tiles */ wide?: number[] }
+const { projects, wide = [] } = Astro.props;
+---
+<div class="mosaic">
+  {projects.map((p, i) => (
+    <a class:list={['tile-card', { wide: wide.includes(i) }]} href={projectHref(p)}>
+      <Picture dir={`projecten/${p.slug}`} name={p.photos[0].name} widths={widthsOf(p.photos[0])} ratio={p.photos[0].ratio} alt={p.photos[0].alt}
+        sizes={wide.includes(i) ? '(max-width: 560px) 100vw, 66vw' : '(max-width: 560px) 100vw, (max-width: 860px) 50vw, 33vw'} />
+      <div class="tile-meta"><span class="badge">{p.tag}</span><h3>{p.title}</h3>{p.place && <p>{p.place}</p>}</div>
+    </a>
+  ))}
+</div>

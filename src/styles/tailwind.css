@@ -1,0 +1,16 @@
+/* Tailwind next to the existing styles: brand tokens and utilities, no reset. */
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css';
+/* Class names that already exist in global.css */
+@source not inline("{container,process,prose}");
+@theme {
+  --color-deep: #13241c;
+  --color-green: #1e3b2f;
+  --color-sand: #c9a96e;
+  --color-cream: #f4efe6;
+  --color-paper: #fbf9f5;
+  --color-ink: #1a1f1c;
+  --color-muted: #5a625d;
+  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}

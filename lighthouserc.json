@@ -4,7 +4,9 @@
       "staticDistDir": "./dist",
       "url": [
         "http://localhost/",
-        "http://localhost/contact/"
+        "http://localhost/offerte-aanvragen/",
+        "http://localhost/renovatie/badkamer/",
+        "http://localhost/tuin/"
       ],
       "numberOfRuns": 1,
       "settings": {

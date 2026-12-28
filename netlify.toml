@@ -6,14 +6,15 @@
   NODE_VERSION = "22"
 
 # Security headers for every response.
-# The Content-Security-Policy is set per page in src/layouts/Base.astro (meta tag),
-# so the CMS at /admin/ can run without weakening the policy for the public site.
+# The rest of the Content-Security-Policy is set per page in src/layouts/Base.astro (meta tag, which cannot hold frame-ancestors).
+# Netlify redirects HTTP to HTTPS by itself.
 [[headers]]
   for = "/*"
   [headers.values]
     Strict-Transport-Security = "max-age=31536000"
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "DENY"
+    Content-Security-Policy = "frame-ancestors 'none'"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
     Cross-Origin-Opener-Policy = "same-origin"
@@ -24,8 +25,65 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-[[headers]]
-  for = "/admin/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-    Cache-Control = "no-cache"
+
+
+# Addresses of the old WordPress site, then those of earlier versions of this site
+[[redirects]]
+  from = "/binnenrenovaties/"
+  to = "/renovatie/"
+  status = 301
+
+[[redirects]]
+  from = "/schilderwerk/"
+  to = "/renovatie/schilderwerk/"
+  status = 301
+
+[[redirects]]
+  from = "/timmerwerk/"
+  to = "/renovatie/binnentimmerwerk/"
+  status = 301
+
+[[redirects]]
+  from = "/diverse-klussen/"
+  to = "/renovatie/onderhoud/"
+  status = 301
+
+[[redirects]]
+  from = "/bestrating/"
+  to = "/tuin/bestrating/"
+  status = 301
+
+[[redirects]]
+  from = "/schuttingen-en-overkappingen/"
+  to = "/tuin/overkapping/"
+  status = 301
+
+[[redirects]]
+  from = "/privacybeleid/"
+  to = "/privacy/"
+  status = 301
+
+[[redirects]]
+  from = "/tuinaanleg/bestrating-en-terrassen/"
+  to = "/tuin/bestrating/"
+  status = 301
+
+[[redirects]]
+  from = "/tuinaanleg/overkappingen-en-schuttingen/"
+  to = "/tuin/overkapping/"
+  status = 301
+
+[[redirects]]
+  from = "/tuinaanleg/gazon-en-kunstgras/"
+  to = "/tuin/gazon/"
+  status = 301
+
+[[redirects]]
+  from = "/tuinaanleg/"
+  to = "/tuin/tuinaanleg/"
+  status = 301
+
+[[redirects]]
+  from = "/werkwijze/"
+  to = "/over-ons/#werkwijze"
+  status = 301

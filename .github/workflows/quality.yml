@@ -22,6 +22,8 @@ jobs:
         run: npm run audit
       - name: Type and content check
         run: npx astro check
+      - name: Form tests
+        run: npm test
       - run: npm run build
       - name: Lighthouse (performance, accessibility, SEO, best practices)
         run: npm run lhci

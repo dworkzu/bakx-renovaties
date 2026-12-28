@@ -1,0 +1,6 @@
+---
+import Service from '../../layouts/Service.astro';
+import { groepen } from '../../data/diensten';
+const groep = groepen.find((g) => g.slug === 'tuin')!;
+---
+<Service groep={groep} dienst={groep.overzicht} />

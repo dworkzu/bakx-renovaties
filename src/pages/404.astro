@@ -1,6 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
 ---
-<Base title="Pagina niet gevonden" noindex>
-  <section><div class="container"><h1>Pagina niet gevonden</h1><p>Deze pagina bestaat niet (meer).</p><p><a class="btn" href="/">Naar home</a></p></div></section>
+<Base title="Pagina niet gevonden" description="Deze pagina van Bakx Renovaties bestaat niet (meer)." noindex>
+  <PageHero kop="verlichte-pergola" eyebrow="404" heading="Deze pagina <em>bestaat niet</em>." lead="Misschien is het adres veranderd. Kijk bij onze diensten of ga terug naar de homepage.">
+    <div class="btn-row"><a class="btn btn-sand" href="/">Naar home</a><a class="btn btn-line-light" href="/renovatie/">Renovatie</a><a class="btn btn-line-light" href="/tuin/">Tuin</a></div>
+  </PageHero>
 </Base>

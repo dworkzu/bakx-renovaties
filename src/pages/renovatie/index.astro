@@ -1,0 +1,7 @@
+---
+import Service from '../../layouts/Service.astro';
+import { groepen } from '../../data/diensten';
+// TODO: confirm with Matthijs which work Bakx does itself and which goes through partners
+const groep = groepen.find((g) => g.slug === 'renovatie')!;
+---
+<Service groep={groep} dienst={groep.overzicht} />
